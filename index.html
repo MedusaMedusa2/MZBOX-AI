@@ -1,391 +1,180 @@
+
 <!DOCTYPE html>
-<html lang="ru">
+<html>
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101114">
-<meta name="description" content="INJECTUM — личный штаб MZBOX AI: заметки, события, имущество, финансы, COCOS и DEBTWISE.">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="INJECTUM">
-<meta property="og:title" content="INJECTUM · MZBOX AI">
-<meta property="og:description" content="Личный штаб: заметки, даты, имущество, финансы и MZBOX AI.">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="ru_RU">
-<title>INJECTUM · MZBOX AI</title>
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/app.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Учет башмаков</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 15px;
+  background: #171717;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+h2 { font-size: 23px; }
+.path {
+  background: #292929;
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+}
+button {
+  border: 0;
+  border-radius: 8px;
+  padding: 14px;
+  margin: 4px;
+  font-size: 17px;
+  background: #444;
+  color: white;
+}
+button.active {
+  background: #b69b63;
+  color: black;
+}
+.numbers button {
+  width: 65px;
+  height: 55px;
+}
+#total {
+  color: #d7bd85;
+  font-size: 24px;
+}
+</style>
 </head>
+
 <body>
-<a class="skip-link" href="#home">К содержанию</a>
-<div class="app">
-<header class="topbar">
-  <div class="brand">
-    <button type="button" class="logo" id="logo" onclick="window.__injHome && window.__injHome(event)" title="На главную">INJECTUM</button>
-  </div>
-  <div class="header-actions">
-    <button class="small-btn" id="settingsBtn" onclick="window.__injSettings && window.__injSettings(event)" type="button" aria-label="Настройки" title="Настройки">
-      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-        <path d="M4 7h16M4 12h16M4 17h16"></path>
-        <circle cx="8" cy="7" r="2.2" fill="currentColor" stroke="none"></circle>
-        <circle cx="15" cy="12" r="2.2" fill="currentColor" stroke="none"></circle>
-        <circle cx="10" cy="17" r="2.2" fill="currentColor" stroke="none"></circle>
-      </svg>
-    </button>
-    <input type="file" id="importFile" accept=".json,application/json" class="hidden">
-  </div>
-</header>
 
-<main>
-<section id="home" class="screen active" aria-labelledby="logo">
-  <div class="info-panel" id="welcomeStrip">
-    <div class="info-panel-inner">
-      <div class="info-hero">
-        <span class="sticker-slot" data-sticker="welcome"></span>
-        <div class="info-copy">
-          <div class="info-greet" id="homeGreet">—</div>
-          <div class="info-line">
-            <div class="info-week" id="homeWeek">—</div>
-            <div class="info-date" id="homeDate">—</div>
-          </div>
-        </div>
-        <div class="info-time" id="homeTime">--:--</div>
-      </div>
-      <div class="quote-block">
-        <div class="info-quote" id="homeQuote"></div>
-      </div>
-    </div>
-  </div>
+<h2>УЧЕТ БАШМАКОВ</h2>
+<p>Выбери путь:</p>
 
-  <div class="home-split">
-    <div class="briefing" id="blockBriefing">
-      <div class="panel-head">
-        <span class="sticker-slot" data-sticker="dates"></span>
-        <div>
-          <h2>BRIEFING</h2>
-          <p class="panel-note">Ближайшие даты и дедлайны</p>
-        </div>
-      </div>
-      <div id="briefDates"></div>
-    </div>
+<div id="paths"></div>
 
-    <div class="finance-panel" id="financePanel">
-      <div class="panel-head">
-        <span class="sticker-slot" data-sticker="money"></span>
-        <div>
-          <h2>Финансы</h2>
-          <p class="panel-note">Доход, расход и напряжённость месяца</p>
-        </div>
-      </div>
-      <div class="finance-overview-wrap">
-        <div class="metric-grid" id="financeOverview">
-          <div class="metric"><span>Доход</span><strong id="totalIncome">0 ₽</strong></div>
-          <div class="metric"><span>Расход</span><strong id="totalExpenses">0 ₽</strong></div>
-          <div class="metric"><span>Остаток</span><strong id="balance">0 ₽</strong></div>
-        </div>
-      </div>
-      <button type="button" class="brief-credit hidden" id="briefCreditLine"></button>
-      <div class="tension-block" id="briefTensionBlock">
-        <div class="finance-block-title">
-          <span class="tension-title"><i class="live-dot" id="briefTensionLive"></i>Напряжённость</span>
-          <span id="briefTensionLabel">—</span>
-        </div>
-        <div class="tension-wrap">
-          <div class="tension-bar">
-            <div class="tension-fill" id="briefTensionFill" style="width:0%"></div>
-          </div>
-          <div class="tension-scale"><span>0</span><span>50</span><span>100</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
+<h3 id="selected">Выбери путь</h3>
+<div class="numbers" id="numbers"></div>
 
-  <div class="dashboard" id="dashboard"></div>
-</section>
+<p>Всего башмаков: <b id="total">0</b></p>
 
-<section id="sectionScreen" class="screen" aria-labelledby="sectionTitle" aria-hidden="true">
-  <div class="section-top">
-    <div class="section-heading">
-      <div class="section-mark" id="sectionMark"></div>
-      <div>
-        <h1 id="sectionTitle">NOTES</h1>
-        <p class="section-hint" id="sectionHint"></p>
-      </div>
-    </div>
-    <div class="section-actions">
-      <button class="icon-btn-sq" id="backBtn" type="button" aria-label="Назад" onclick="window.__injBack && window.__injBack(event)">
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6 9 12l6 6"></path></svg>
-      </button>
-      <button class="icon-btn-sq" id="searchToggleBtn" type="button" aria-label="Поиск" onclick="window.__injSearch && window.__injSearch(event)">
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6"></circle><path d="m16 16 4 4"></path></svg>
-      </button>
-      <button class="icon-btn-sq primary" id="addBtn" type="button" aria-label="Добавить" onclick="window.__injAdd && window.__injAdd(event)">
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 6v12M6 12h12"></path></svg>
-      </button>
-      <button class="icon-btn-sq hidden" id="sectionMzboxBtn" type="button" aria-label="MZBOX AI" title="MZBOX AI" onclick="window.__injMzbox && window.__injMzbox(event)">AI</button>
-    </div>
-  </div>
+<button onclick="clearPath()">Очистить путь</button>
+<button onclick="clearAll()">Сбросить всё</button>
 
-  <div id="formPanel" class="form-panel">
-    <h3 id="formTitle">Новая запись</h3>
-    <form id="entryForm">
-      <div class="form-grid" id="formFields"></div>
-      <div class="form-actions">
-        <button class="primary-btn" type="submit">Сохранить</button>
-        <button class="ghost-btn" type="button" id="cancelBtn" onclick="window.__injCancel && window.__injCancel(event)">Отмена</button>
-      </div>
-    </form>
-  </div>
+<script>
+var data = {};
+var currentPath = 0;
 
-  <div class="toolbar search-toolbar hidden" id="searchToolbar">
-    <label class="visually-hidden" for="searchInput" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Поиск</label>
-    <input class="search" id="searchInput" placeholder="Поиск…" autocomplete="off">
-  </div>
-  <div class="entries" id="entries"></div>
-  <div id="debtwiseView" class="debtwise-view hidden"></div>
-  <div id="financesView" class="finances-panel hidden"></div>
-  <div id="mzboxView" class="mzbox-panel hidden">
-    <div id="mzboxOverlay" class="mzbox-stage hidden" aria-hidden="true">
-      <iframe id="mzboxFrame" class="mzbox-frame" title="MZBOX AI"></iframe>
-      <button type="button" id="mzboxCloseBtn" class="mzbox-fallback-close" onclick="window.__injMzboxClose && window.__injMzboxClose(event)">Закрыть MZBOX AI</button>
-    </div>
-  </div>
-</section>
-</main>
+function save() {
+  try {
+    localStorage.setItem("shoesData", JSON.stringify(data));
+  } catch(e) {}
+}
 
-</div>
+function load() {
+  try {
+    var saved = localStorage.getItem("shoesData");
+    if (saved) data = JSON.parse(saved);
+  } catch(e) {
+    data = {};
+  }
+}
 
-<nav class="sticker-strip" id="stickerStrip" aria-label="Разделы">
-  <div class="sticker-strip-scroll">
-    <button type="button" class="sticker-link" data-go="home" title="Главная"><span class="sticker-slot" data-sticker="home"></span><span class="sticker-cap">Главная</span></button>
-    <button type="button" class="sticker-link" data-go="NOTES" title="NOTES"><span class="sticker-slot" data-sticker="NOTES"></span><span class="sticker-cap">Заметки</span></button>
-    <button type="button" class="sticker-link" data-go="ASSETS" title="ASSETS"><span class="sticker-slot" data-sticker="ASSETS"></span><span class="sticker-cap">Имущество</span></button>
-    <button type="button" class="sticker-link" data-go="EVENTS" title="EVENTS"><span class="sticker-slot" data-sticker="EVENTS"></span><span class="sticker-cap">События</span></button>
-    <button type="button" class="sticker-link" data-go="REFLECTION" title="REFLECTION"><span class="sticker-slot" data-sticker="REFLECTION"></span><span class="sticker-cap">Мысли</span></button>
-    <button type="button" class="sticker-link" data-go="FINANCES" title="FINANCES"><span class="sticker-slot" data-sticker="FINANCES"></span><span class="sticker-cap">Финансы</span></button>
-    <button type="button" class="sticker-link" data-go="COCOS" title="COCOS"><span class="sticker-slot" data-sticker="COCOS"></span><span class="sticker-cap">COCOS</span></button>
-    <button type="button" class="sticker-link" data-go="DEBTWISE" title="DEBTWISE"><span class="sticker-slot" data-sticker="DEBTWISE"></span><span class="sticker-cap">DEBTWISE</span></button>
-    <button type="button" class="sticker-link" data-go="MZBOX" title="MZBOX AI"><span class="sticker-slot" data-sticker="MZBOX"></span><span class="sticker-cap">MZBOX</span></button>
-  </div>
-</nav>
+function countAll() {
+  var count = 0;
+  var key;
+  for (key in data) {
+    count += data[key].length;
+  }
+  document.getElementById("total").innerHTML = count;
+}
 
-<div id="archiveModal" class="archive-modal hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="archiveModalTitle" onclick="if(event.target===this)closeArchiveView()">
-  <div class="archive-sheet" onclick="event.stopPropagation()">
-    <h3 id="archiveModalTitle">Архив</h3>
-    <div class="arch-grid" id="archiveModalGrid"></div>
-    <div class="arch-temps" id="archiveModalTemps"></div>
-    <button type="button" class="ghost-btn arch-close" id="archiveModalClose" onclick="event.preventDefault();event.stopPropagation();closeArchiveView();">Закрыть</button>
-  </div>
-</div>
+function drawPaths() {
+  var html = "";
+  var i;
 
-<div id="newsModal" class="settings-modal hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="newsTitle" onclick="if(event.target===this)closeNews()">
-  <div class="settings-sheet" onclick="event.stopPropagation()">
-    <div class="settings-top">
-      <div>
-        <div class="settings-kicker">ОБНОВЛЕНИЕ · V9.7</div>
-        <h3 id="newsTitle">Что нового</h3>
-      </div>
-      <button type="button" class="icon-btn-sq" id="newsClose" aria-label="Закрыть">×</button>
-    </div>
-    <div class="settings-body">
-      <ul class="news-list">
-        <li>Секунды на часах включены.</li>
-        <li>Цвет плашек, новый счёт и заметки.</li>
-        <li>Записи при обновлении не сбрасываются.</li>
-      </ul>
-    </div>
-  </div>
-</div>
+  for (i = 1; i <= 8; i++) {
+    if (!data[i]) data[i] = [];
 
-<div id="settingsModal" class="settings-modal hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" onclick="if(event.target===this)window.__injSettingsClose&&window.__injSettingsClose()">
-  <div class="settings-sheet" onclick="event.stopPropagation()">
-    <div class="settings-top">
-      <div>
-        <div class="settings-kicker">INJECTUM</div>
-        <h3 id="settingsTitle">Настройки</h3>
-      </div>
-      <button type="button" class="icon-btn-sq" onclick="window.__injSettingsClose&&window.__injSettingsClose()" aria-label="Закрыть">×</button>
-    </div>
-    <div class="settings-body">
-      <section class="settings-block">
-        <div class="settings-block-title">Профиль</div>
-        <div class="set-field">
-          <label class="settings-label" for="setDisplayName">Имя в приветствии</label>
-          <input type="text" id="setDisplayName" maxlength="40" placeholder="Дмитрий" autocomplete="name">
-        </div>
-        <div class="set-field">
-          <span class="settings-label">Формат времени</span>
-          <div class="settings-seg" id="setTimeFormat" role="group" aria-label="Формат времени">
-            <button type="button" data-tf="24" class="on">24 часа</button>
-            <button type="button" data-tf="12">12 часов</button>
-          </div>
-        </div>
-        <div class="set-field">
-          <label class="settings-label" for="setTimeZone">Часовой пояс</label>
-          <select id="setTimeZone" class="settings-select">
-            <option value="Europe/Moscow">Москва</option>
-            <option value="Asia/Yekaterinburg">Екатеринбург</option>
-          </select>
-        </div>
-      </section>
+    html += '<div class="path">';
+    html += '<button onclick="choosePath(' + i + ')">';
+    html += 'ПУТЬ ' + i;
+    html += '</button>';
+    html += 'Башмаков: ' + data[i].length;
+    html += '</div>';
+  }
 
-      <section class="settings-block">
-        <div class="settings-block-title">Главный экран</div>
-        <div class="settings-blocks" id="setHomeRow">
-          <label class="block-toggle on" id="labWelcome">
-            <input type="checkbox" id="setShowWelcome" checked>
-            <div class="block-toggle-left">
-              <span class="block-toggle-num">1</span>
-              <span class="block-toggle-name">Приветствие</span>
-            </div>
-            <span class="block-toggle-mark">вкл</span>
-          </label>
-          <label class="block-toggle on" id="labQuote">
-            <input type="checkbox" id="setShowQuote" checked>
-            <div class="block-toggle-left">
-              <span class="block-toggle-num">2</span>
-              <span class="block-toggle-name">Цитата</span>
-            </div>
-            <span class="block-toggle-mark">вкл</span>
-          </label>
-          <label class="block-toggle on" id="labFinance">
-            <input type="checkbox" id="setShowFinance" checked>
-            <div class="block-toggle-left">
-              <span class="block-toggle-num">3</span>
-              <span class="block-toggle-name">Финансы</span>
-            </div>
-            <span class="block-toggle-mark">вкл</span>
-          </label>
-          <label class="block-toggle on" id="labTension">
-            <input type="checkbox" id="setShowTension" checked>
-            <div class="block-toggle-left">
-              <span class="block-toggle-num">4</span>
-              <span class="block-toggle-name">Напряжённость</span>
-            </div>
-            <span class="block-toggle-mark">вкл</span>
-          </label>
-        </div>
-      </section>
+  document.getElementById("paths").innerHTML = html;
+  countAll();
+}
 
-      <section class="settings-block">
-        <div class="settings-block-title">Разделы</div>
-        <div class="settings-blocks" id="setBlocksRow"></div>
-      </section>
+function choosePath(number) {
+  currentPath = number;
 
-      <section class="settings-block">
-        <div class="settings-block-title">Уведомления</div>
-        <button type="button" class="primary-btn" id="setNotifyBtn">Разрешить</button>
-        <p class="settings-hint" id="setNotifyState"></p>
-      </section>
+  document.getElementById("selected").innerHTML =
+    "Путь " + number + " — выбери номер башмака";
 
-      <section class="settings-block">
-        <div class="settings-block-title">Тема и текст</div>
-        <div class="set-field">
-          <span class="settings-label">Тема</span>
-          <div class="settings-seg" id="setThemeMode" role="group" aria-label="Тема">
-            <button type="button" data-theme="dark" class="on">Тёмная</button>
-            <button type="button" data-theme="light">Светлая</button>
-            <button type="button" data-theme="rose">Роза</button>
-          </div>
-        </div>
-        <div class="set-field">
-          <span class="settings-label">Шрифт всего текста</span>
-          <div class="settings-seg" id="setFont" role="group" aria-label="Шрифт">
-            <button type="button" data-font="sans" class="on font-sans">Системный</button>
-            <button type="button" data-font="serif" class="font-serif">Антиква</button>
-            <button type="button" data-font="mono" class="font-mono">Моно</button>
-          </div>
-        </div>
-        <div class="set-field">
-          <span class="settings-label">Плотность</span>
-          <div class="settings-seg" id="setDensity" role="group" aria-label="Плотность">
-            <button type="button" data-density="compact">Компакт</button>
-            <button type="button" data-density="normal" class="on">Обычный</button>
-            <button type="button" data-density="super">Сверхкомпакт</button>
-          </div>
-        </div>
-      </section>
+  drawNumbers();
+}
 
-      <section class="settings-block">
-        <div class="settings-block-title">Цвет и форма</div>
-        <div class="set-field">
-          <span class="settings-label">Фон</span>
-          <div class="settings-color-custom">
-            <input type="color" id="setBgColor" value="#000000" aria-label="Фон">
-            <span>Свой цвет</span>
-            <button type="button" class="ghost-btn" id="setBgReset">По умолчанию</button>
-          </div>
-        </div>
-        <div class="set-field">
-          <span class="settings-label">Плашки</span>
-          <div class="settings-color-custom">
-            <input type="color" id="setCardColor" value="#161616" aria-label="Плашки">
-            <span>Свой цвет</span>
-            <button type="button" class="ghost-btn" id="setCardReset">По умолчанию</button>
-          </div>
-        </div>
-        <div class="set-field">
-          <span class="settings-label">Акцент</span>
-          <div class="settings-color-custom">
-            <input type="color" id="setAccentCustom" value="#c8c2b0" aria-label="Акцент">
-            <span>Свой цвет</span>
-            <button type="button" class="ghost-btn" id="setAccentReset">По умолчанию</button>
-          </div>
-        </div>
-        <div class="set-field">
-          <span class="settings-label">Углы плашек</span>
-          <div class="settings-seg" id="setCorners" role="group" aria-label="Углы плашек">
-            <button type="button" data-corners="sharp">Прямые</button>
-            <button type="button" data-corners="soft" class="on">Мягкие</button>
-            <button type="button" data-corners="round">Круглые</button>
-          </div>
-        </div>
-        <div class="set-field">
-          <span class="settings-label">Границы плашек</span>
-          <div class="settings-seg" id="setFrame" role="group" aria-label="Границы плашек">
-            <button type="button" data-frame="0">Нет</button>
-            <button type="button" data-frame="1" class="on">1</button>
-            <button type="button" data-frame="2">2</button>
-          </div>
-          <div class="settings-color-custom">
-            <input type="color" id="setFrameColor" value="#3a3a3a" aria-label="Рамка">
-            <span>Цвет рамки</span>
-            <button type="button" class="ghost-btn" id="setFrameReset">По умолчанию</button>
-          </div>
-        </div>
-      </section>
+function drawNumbers() {
+  var html = "";
+  var i;
 
-      <section class="settings-block">
-        <div class="settings-block-title">Данные</div>
-        <div class="settings-seg" id="setDataRow">
-          <button type="button" id="exportBtn" onclick="window.__injExport && window.__injExport(event)">Экспорт</button>
-          <button type="button" id="importBtn" onclick="window.__injImport && window.__injImport(event)">Импорт</button>
-        </div>
-        <button type="button" class="ghost-btn" id="setCopyHtml">Скопировать код</button>
-        <button type="button" class="ghost-btn" id="setReloadApp">Обновить программное обеспечение</button>
-      </section>
+  for (i = 1; i <= 30; i++) {
+    var active = "";
+    if (data[currentPath].indexOf(i) >= 0) {
+      active = "active";
+    }
 
-      <div id="settingsConfirm" class="settings-confirm">
-        <div class="settings-confirm-box">
-          <p>Сохранить настройки?</p>
-          <div>
-            <button type="button" class="primary-btn" id="setConfirmYes">Да</button>
-            <button type="button" class="ghost-btn" id="setConfirmNo">Нет</button>
-          </div>
-        </div>
-      </div>
-      <div class="settings-actions">
-        <button type="button" class="primary-btn" id="setSaveBtn">Сохранить настройки</button>
-        <button type="button" class="ghost-btn" id="setResetBtn">Сбросить настройки</button>
-      </div>
-      <button type="button" class="ghost-btn danger-btn" id="setWipeBtn">Удалить все данные</button>
-      <div class="settings-egg">Одобрено кокосом</div>
-    </div>
-  </div>
-</div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<noscript><p class="noscript">INJECTUM работает с JavaScript: включите его, чтобы открыть записи, финансы и MZBOX AI.</p></noscript>
-<script src="js/mzbox-chart.js"></script>
-<script src="js/app.js" defer></script>
-<script src="js/enhance.js" defer></script>
+    html += '<button class="' + active +
+      '" onclick="toggleNumber(' + i + ')">' +
+      i + '</button>';
+  }
+
+  document.getElementById("numbers").innerHTML = html;
+}
+
+function toggleNumber(number) {
+  if (currentPath === 0) return;
+
+  var index = data[currentPath].indexOf(number);
+
+  if (index >= 0) {
+    data[currentPath].splice(index, 1);
+  } else {
+    data[currentPath].push(number);
+  }
+
+  save();
+  drawPaths();
+  drawNumbers();
+}
+
+function clearPath() {
+  if (currentPath === 0) return;
+
+  data[currentPath] = [];
+  save();
+  drawPaths();
+  drawNumbers();
+}
+
+function clearAll() {
+  if (!confirm("Удалить все отметки?")) return;
+
+  var i;
+  for (i = 1; i <= 8; i++) {
+    data[i] = [];
+  }
+
+  save();
+  drawPaths();
+  drawNumbers();
+}
+
+load();
+drawPaths();
+</script>
+
 </body>
 </html>
