@@ -3,177 +3,459 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Учет башмаков</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>INJECTUM — Station</title>
 
 <style>
+* { box-sizing:border-box; }
+
 body {
-  margin: 0;
-  padding: 15px;
-  background: #171717;
-  color: white;
-  font-family: Arial, sans-serif;
+ margin:0;
+ background:#151615;
+ color:#f1f0eb;
+ font-family:Arial,sans-serif;
+ padding:16px;
 }
-h2 { font-size: 23px; }
-.path {
-  background: #292929;
-  padding: 15px;
-  margin-bottom: 10px;
-  border-radius: 10px;
+
+.header {
+ padding:12px 2px 20px;
+ border-bottom:1px solid #383a36;
 }
-button {
-  border: 0;
-  border-radius: 8px;
-  padding: 14px;
-  margin: 4px;
-  font-size: 17px;
-  background: #444;
-  color: white;
+
+.brand {
+ color:#c6ae7b;
+ font-size:12px;
+ letter-spacing:3px;
 }
-button.active {
-  background: #b69b63;
-  color: black;
+
+h1 {
+ font-size:25px;
+ margin:10px 0 4px;
+ font-weight:normal;
 }
-.numbers button {
-  width: 65px;
-  height: 55px;
+
+.sub {
+ color:#898b84;
+ font-size:12px;
 }
-#total {
-  color: #d7bd85;
-  font-size: 24px;
+
+.stats {
+ display:flex;
+ gap:10px;
+ margin:18px 0;
 }
+
+.stat {
+ flex:1;
+ background:#222421;
+ border:1px solid #343630;
+ border-radius:12px;
+ padding:15px 12px;
+}
+
+.stat small {
+ color:#999b91;
+ font-size:11px;
+}
+
+.stat strong {
+ display:block;
+ font-size:27px;
+ margin-top:7px;
+ color:#d5bd8a;
+}
+
+.section-title {
+ font-size:12px;
+ color:#a9aa9f;
+ letter-spacing:2px;
+ margin:25px 0 12px;
+}
+
+.station {
+ background:#20221f;
+ border:1px solid #383a34;
+ border-radius:14px;
+ padding:16px 12px;
+}
+
+.track {
+ display:flex;
+ align-items:center;
+ margin:9px 0;
+ min-height:38px;
+}
+
+.track-name {
+ width:65px;
+ color:#aaa99e;
+ font-size:12px;
+}
+
+.rail {
+ flex:1;
+ height:30px;
+ position:relative;
+ border-top:2px solid #77796e;
+ border-bottom:2px solid #77796e;
+ background:repeating-linear-gradient(
+  90deg,
+  transparent 0px,
+  transparent 13px,
+  #44463e 14px,
+  #44463e 16px
+ );
+}
+
+.track button {
+ position:absolute;
+ width:100%;
+ height:34px;
+ top:-3px;
+ left:0;
+ opacity:0;
+}
+
+.track.selected .rail {
+ border-top:3px solid #d5bd8a;
+ border-bottom:3px solid #d5bd8a;
+ background-color:#48402e;
+}
+
+.track.selected .track-name {
+ color:#e0c895;
+}
+
+.track-count {
+ width:32px;
+ text-align:right;
+ color:#d5bd8a;
+ font-size:13px;
+}
+
+.panel {
+ margin-top:15px;
+ background:#222421;
+ border:1px solid #383a34;
+ border-radius:14px;
+ padding:16px;
+}
+
+.panel-head {
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+
+.panel-head strong {
+ font-size:19px;
+ font-weight:normal;
+}
+
+.counter {
+ color:#d5bd8a;
+ font-size:12px;
+}
+
+.search {
+ width:100%;
+ margin-top:16px;
+ padding:14px;
+ background:#171917;
+ border:1px solid #46483f;
+ border-radius:9px;
+ color:white;
+ font-size:16px;
+ outline:none;
+}
+
+.numbers {
+ display:grid;
+ grid-template-columns:repeat(5,1fr);
+ gap:8px;
+ margin-top:14px;
+}
+
+.num {
+ min-height:53px;
+ background:#30322e;
+ border:1px solid #44463f;
+ border-radius:9px;
+ color:#e9e7df;
+ font-size:17px;
+}
+
+.num.active {
+ background:#c5aa75;
+ color:#191a17;
+ border-color:#c5aa75;
+ font-weight:bold;
+}
+
+button { cursor:pointer; }
+
+.actions {
+ display:flex;
+ gap:8px;
+ margin-top:15px;
+}
+
+.action {
+ flex:1;
+ padding:14px 5px;
+ border-radius:9px;
+ border:1px solid #4a4b43;
+ background:#30322e;
+ color:#ddd;
+ font-size:13px;
+}
+
+.action.danger {
+ color:#d9a09a;
+}
+
+.list {
+ margin-top:15px;
+}
+
+.item {
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ background:#292b27;
+ border-radius:8px;
+ padding:12px;
+ margin-top:7px;
+ font-size:14px;
+}
+
+.remove {
+ background:transparent;
+ border:1px solid #55564c;
+ color:#d9a09a;
+ border-radius:7px;
+ padding:7px 12px;
+}
+
+.footer {
+ text-align:center;
+ padding:30px 0 12px;
+ color:#777970;
+ font-size:10px;
+ letter-spacing:2px;
+}
+
 </style>
 </head>
 
 <body>
 
-<h2>УЧЕТ БАШМАКОВ</h2>
-<p>Выбери путь:</p>
+<div class="header">
+ <div class="brand">INJECTUM / RAILWAY</div>
+ <h1>Учёт тормозных башмаков</h1>
+ <div class="sub">Станционный рабочий интерфейс · DEMO</div>
+</div>
 
-<div id="paths"></div>
+<div class="stats">
+ <div class="stat">
+  <small>ВСЕГО БАШМАКОВ</small>
+  <strong id="total">0</strong>
+ </div>
+ <div class="stat">
+  <small>ЗАДЕЙСТВОВАНО ПУТЕЙ</small>
+  <strong id="used">0</strong>
+ </div>
+</div>
 
-<h3 id="selected">Выбери путь</h3>
-<div class="numbers" id="numbers"></div>
+<div class="section-title">01 / СХЕМА СТАНЦИИ</div>
 
-<p>Всего башмаков: <b id="total">0</b></p>
+<div class="station" id="station"></div>
 
-<button onclick="clearPath()">Очистить путь</button>
-<button onclick="clearAll()">Сбросить всё</button>
+<div class="section-title">02 / УПРАВЛЕНИЕ ПУТЁМ</div>
+
+<div class="panel">
+
+ <div class="panel-head">
+  <strong id="pathTitle">Путь не выбран</strong>
+  <span class="counter" id="pathCount">0 башмаков</span>
+ </div>
+
+ <input class="search" id="search"
+ type="number" placeholder="Поиск номера башмака">
+
+ <div class="numbers" id="numbers"></div>
+
+ <div class="actions">
+  <button class="action" onclick="showAll()">Все номера</button>
+  <button class="action danger" onclick="clearPath()">Очистить путь</button>
+ </div>
+
+ <div class="section-title">УСТАНОВЛЕННЫЕ БАШМАКИ</div>
+ <div class="list" id="list"></div>
+
+</div>
+
+<div class="footer">
+ INJECTUM © 2026 · STATION SYSTEM
+</div>
 
 <script>
+
 var data = {};
-var currentPath = 0;
+var current = 0;
+var maxNumber = 100;
+var searchMode = false;
+
+function init() {
+ var i;
+ for(i=1;i<=8;i++) {
+  data[i]=[];
+ }
+ try {
+  var saved=localStorage.getItem("injectum_station");
+  if(saved) data=JSON.parse(saved);
+ } catch(e) {}
+}
 
 function save() {
-  try {
-    localStorage.setItem("shoesData", JSON.stringify(data));
-  } catch(e) {}
+ try {
+  localStorage.setItem("injectum_station",JSON.stringify(data));
+ } catch(e) {}
 }
 
-function load() {
-  try {
-    var saved = localStorage.getItem("shoesData");
-    if (saved) data = JSON.parse(saved);
-  } catch(e) {
-    data = {};
-  }
+function totalCount() {
+ var total=0;
+ var used=0;
+ var i;
+ for(i=1;i<=8;i++) {
+  if(!data[i]) data[i]=[];
+  total+=data[i].length;
+  if(data[i].length>0) used++;
+ }
+ document.getElementById("total").innerHTML=total;
+ document.getElementById("used").innerHTML=used;
 }
 
-function countAll() {
-  var count = 0;
-  var key;
-  for (key in data) {
-    count += data[key].length;
-  }
-  document.getElementById("total").innerHTML = count;
+function drawStation() {
+ var html="";
+ var i;
+
+ for(i=1;i<=8;i++) {
+  var selected=(current===i)?"selected":"";
+  var count=data[i].length;
+
+  html+='<div class="track '+selected+'">';
+  html+='<div class="track-name">ПУТЬ '+i+'</div>';
+  html+='<div class="rail">';
+  html+='<button onclick="selectPath('+i+')"></button>';
+  html+='</div>';
+  html+='<div class="track-count">'+count+'</div>';
+  html+='</div>';
+ }
+
+ document.getElementById("station").innerHTML=html;
+ totalCount();
 }
 
-function drawPaths() {
-  var html = "";
-  var i;
-
-  for (i = 1; i <= 8; i++) {
-    if (!data[i]) data[i] = [];
-
-    html += '<div class="path">';
-    html += '<button onclick="choosePath(' + i + ')">';
-    html += 'ПУТЬ ' + i;
-    html += '</button>';
-    html += 'Башмаков: ' + data[i].length;
-    html += '</div>';
-  }
-
-  document.getElementById("paths").innerHTML = html;
-  countAll();
-}
-
-function choosePath(number) {
-  currentPath = number;
-
-  document.getElementById("selected").innerHTML =
-    "Путь " + number + " — выбери номер башмака";
-
-  drawNumbers();
+function selectPath(n) {
+ current=n;
+ document.getElementById("search").value="";
+ drawStation();
+ drawNumbers();
+ drawList();
 }
 
 function drawNumbers() {
-  var html = "";
-  var i;
+ var html="";
+ var i;
+ var query=document.getElementById("search").value;
 
-  for (i = 1; i <= 30; i++) {
-    var active = "";
-    if (data[currentPath].indexOf(i) >= 0) {
-      active = "active";
-    }
+ for(i=1;i<=maxNumber;i++) {
+  if(query && String(i).indexOf(query)!==0) continue;
 
-    html += '<button class="' + active +
-      '" onclick="toggleNumber(' + i + ')">' +
-      i + '</button>';
-  }
+  var active=data[current].indexOf(i)>=0;
+  html+='<button class="num '+(active?'active':'')+
+  '" onclick="toggle('+i+')">'+
+  (i<10?"00":i<100?"0":"")+i+
+  '</button>';
+ }
 
-  document.getElementById("numbers").innerHTML = html;
+ document.getElementById("numbers").innerHTML=html;
+
+ document.getElementById("pathTitle").innerHTML=
+  current?"Путь № "+current:"Путь не выбран";
+
+ document.getElementById("pathCount").innerHTML=
+  current?data[current].length+" башмаков":"—";
 }
 
-function toggleNumber(number) {
-  if (currentPath === 0) return;
+function toggle(n) {
+ if(!current) return;
 
-  var index = data[currentPath].indexOf(number);
+ var index=data[current].indexOf(n);
 
-  if (index >= 0) {
-    data[currentPath].splice(index, 1);
-  } else {
-    data[currentPath].push(number);
-  }
+ if(index>=0) {
+  data[current].splice(index,1);
+ } else {
+  data[current].push(n);
+ }
 
-  save();
-  drawPaths();
-  drawNumbers();
+ save();
+ drawStation();
+ drawNumbers();
+ drawList();
+}
+
+function drawList() {
+ var html="";
+ if(!current) {
+  document.getElementById("list").innerHTML="Выбери путь";
+  return;
+ }
+
+ var arr=data[current].slice();
+ arr.sort(function(a,b){return a-b;});
+
+ if(arr.length===0) {
+  html='<div class="sub">На этом пути отметок пока нет</div>';
+ }
+
+ var i;
+ for(i=0;i<arr.length;i++) {
+  html+='<div class="item">';
+  html+='<span>Башмак № '+("000"+arr[i]).slice(-3)+'</span>';
+  html+='<button class="remove" onclick="toggle('+arr[i]+')">Убрать</button>';
+  html+='</div>';
+ }
+
+ document.getElementById("list").innerHTML=html;
 }
 
 function clearPath() {
-  if (currentPath === 0) return;
+ if(!current) return;
+ if(!confirm("Очистить все отметки пути "+current+"?")) return;
 
-  data[currentPath] = [];
-  save();
-  drawPaths();
-  drawNumbers();
+ data[current]=[];
+ save();
+ drawStation();
+ drawNumbers();
+ drawList();
 }
 
-function clearAll() {
-  if (!confirm("Удалить все отметки?")) return;
-
-  var i;
-  for (i = 1; i <= 8; i++) {
-    data[i] = [];
-  }
-
-  save();
-  drawPaths();
-  drawNumbers();
+function showAll() {
+ document.getElementById("search").value="";
+ drawNumbers();
 }
 
-load();
-drawPaths();
+document.getElementById("search").onkeyup=function() {
+ drawNumbers();
+};
+
+init();
+drawStation();
+drawNumbers();
+drawList();
+
 </script>
 
 </body>
