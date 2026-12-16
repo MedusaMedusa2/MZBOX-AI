@@ -1,393 +1,1379 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Railway Control</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>RAILWAY CONTROL</title>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#17191b;color:#eee;
- font-family:Arial,sans-serif;
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  height: 100%;
+  background: #1a1c1e;
+  color: #e8e6e3;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  overflow: hidden;
 }
-header{
- padding:20px;background:#202326;
- border-bottom:1px solid #393d40;
+button {
+  font-family: inherit;
+  font-size: inherit;
+  border: none;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
 }
-.logo{font-size:12px;letter-spacing:3px;color:#c5b47c}
-h1{font-size:23px;margin:9px 0 3px}
-.sub{font-size:12px;color:#969b9e}
-main{padding:14px;max-width:900px;margin:auto}
-.panel{
- background:#222629;border:1px solid #383d40;
- border-radius:12px;padding:14px;margin-bottom:14px;
+input {
+  font-family: inherit;
+  font-size: inherit;
+  -webkit-appearance: none;
+  appearance: none;
+  border-radius: 0;
 }
-.label{
- color:#a5aaad;font-size:11px;
- text-transform:uppercase;letter-spacing:1px;
- margin-bottom:9px;display:block;
+ul { list-style: none; }
+
+/* ===== LAYOUT ===== */
+#app {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  height: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
 }
-select,input{
- background:#171a1c;color:white;
- border:1px solid #454b4f;border-radius:8px;
- padding:13px;font-size:16px;width:100%;
+
+/* ===== HEADER ===== */
+.header {
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+  padding: 12px 16px;
+  background: #121416;
+  border-bottom: 1px solid #2a2d30;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  gap: 12px;
 }
-.park-grid{
- display:grid;grid-template-columns:1fr 1fr;
- gap:8px;
+.header-left {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
 }
-.park{
- background:#303538;border:1px solid #454b4f;
- color:#ddd;border-radius:8px;padding:13px 8px;
- font-size:12px;min-height:53px;
+.logo {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #c9b896;
+  white-space: nowrap;
 }
-.park.active{
- border-color:#c5b47c;
- background:#39372e;color:#e5d6a4;
+.logo span {
+  color: #8a8e93;
+  font-weight: 400;
+  margin-left: 6px;
+  font-size: 11px;
 }
-.stats{
- display:flex;gap:8px;
+.header-title {
+  font-size: 14px;
+  color: #b0b4b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.stat{
- flex:1;background:#191d1f;border-radius:8px;
- padding:12px;text-align:center;
+.btn-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: #25282c;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  color: #c9b896;
+  font-size: 18px;
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
 }
-.stat strong{display:block;font-size:22px;color:#e0d1a0}
-.stat span{font-size:10px;color:#999}
-.track{
- background:#24292c;border:1px solid #3c4245;
- border-radius:10px;padding:12px;margin:9px 0;
+.btn-icon:active { background: #32363b; }
+
+/* ===== SCREENS ===== */
+.screen {
+  display: none;
+  -webkit-flex: 1;
+  flex: 1;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
 }
-.track-head{
- display:flex;justify-content:space-between;
- align-items:center;margin-bottom:10px;
+.screen.active {
+  display: -webkit-flex;
+  display: flex;
 }
-.track-name{font-size:15px;font-weight:bold}
-.track-count{font-size:11px;color:#aaa}
-.rail{
- height:43px;position:relative;
- display:flex;align-items:center;
- background:repeating-linear-gradient(
-  90deg,transparent 0,transparent 17px,
-  #555b5e 18px,#555b5e 20px
- );
- border-top:3px solid #a4a4a4;
- border-bottom:3px solid #a4a4a4;
- margin:7px 0;
+
+/* ===== PARKS SCREEN ===== */
+.parks-grid {
+  -webkit-flex: 1;
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 16px;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  gap: 12px;
+  -webkit-align-content: flex-start;
+  align-content: flex-start;
 }
-.rail:after{
- content:"";position:absolute;left:0;right:0;
- top:17px;border-top:2px solid #777;
+.park-card {
+  width: calc(50% - 6px);
+  min-height: 90px;
+  background: #222528;
+  border: 1px solid #2e3236;
+  border-radius: 10px;
+  padding: 16px;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  -webkit-justify-content: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: left;
 }
-.markers{
- display:flex;flex-wrap:wrap;gap:5px;
- margin-top:9px;
+.park-card:active { background: #2a2e32; border-color: #c9b896; }
+.park-card .name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #e8e6e3;
+  line-height: 1.3;
 }
-.marker{
- position:relative;z-index:2;
- border:1px solid #c5b47c;
- background:#4a4330;color:#ffe9a7;
- border-radius:5px;padding:6px 8px;
- font-size:11px;white-space:nowrap;
+.park-card .meta {
+  font-size: 12px;
+  color: #8a8e93;
 }
-.marker.bracket{
- background:#303f43;border-color:#83aeb5;
- color:#c5e9ee;
+@media (min-width: 600px) {
+  .park-card { width: calc(33.333% - 8px); }
 }
-.track-buttons{
- display:flex;gap:7px;margin-top:10px;
+
+/* ===== TRACKS SCREEN ===== */
+.tracks-list {
+  -webkit-flex: 1;
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 12px 16px 24px;
 }
-.smallbtn{
- background:#353b3e;color:#ddd;
- border:1px solid #50575b;
- border-radius:7px;padding:9px;
- font-size:12px;flex:1;
+.track-row {
+  background: #222528;
+  border: 1px solid #2e3236;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  gap: 12px;
 }
-.smallbtn.active{
- border-color:#c5b47c;color:#f0d99b;
+.track-row:active { background: #2a2e32; border-color: #c9b896; }
+.track-row .left {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
 }
-.primary{
- background:#c5b47c;color:#202020;
- border:0;border-radius:8px;
- padding:14px;width:100%;font-weight:bold;
- font-size:14px;
+.track-row .num {
+  font-size: 16px;
+  font-weight: 600;
+  color: #e8e6e3;
 }
-.secondary{
- background:#353b3e;color:#ddd;
- border:1px solid #50575b;
- border-radius:8px;padding:12px;width:100%;
+.track-row .stats {
+  font-size: 12px;
+  color: #8a8e93;
 }
-.hint{font-size:11px;color:#999;line-height:1.5}
-.hidden{display:none}
-footer{
- text-align:center;color:#666;font-size:10px;
- padding:20px;
+.track-row .arrow {
+  color: #5a5e63;
+  font-size: 18px;
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+}
+
+/* ===== PATH SCREEN ===== */
+.path-header {
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+  padding: 10px 16px;
+  background: #1e2124;
+  border-bottom: 1px solid #2a2d30;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  -webkit-align-items: center;
+  align-items: center;
+}
+.path-stats {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 12px;
+  color: #9a9eA3;
+}
+.path-stats b {
+  color: #e8e6e3;
+  font-weight: 600;
+}
+.path-actions {
+  margin-left: auto;
+  display: -webkit-flex;
+  display: flex;
+  gap: 8px;
+}
+.btn-sm {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #25282c;
+  font-size: 12px;
+  color: #c9b896;
+  white-space: nowrap;
+}
+.btn-sm:active { background: #32363b; }
+.btn-sm.danger { color: #d4a0a0; }
+
+/* Sequence area */
+.sequence-wrap {
+  -webkit-flex: 1;
+  flex: 1;
+  overflow: hidden;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  min-height: 0;
+  position: relative;
+}
+.sequence-label {
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+  padding: 8px 16px 4px;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: #6a6e73;
+  text-transform: uppercase;
+}
+.sequence-scroll {
+  -webkit-flex: 1;
+  flex: 1;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding: 8px 16px 20px;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  min-height: 100px;
+}
+.sequence {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 72px;
+  padding-right: 24px;
+}
+.seq-empty {
+  color: #5a5e63;
+  font-size: 14px;
+  padding: 20px 0;
+  white-space: nowrap;
+}
+
+/* Sequence items */
+.seq-item {
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+  min-width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  position: relative;
+  border: 2px solid transparent;
+  padding: 4px 8px;
+}
+.seq-item.wagon {
+  background: #2e3236;
+  color: #d0d4d8;
+  border-color: #3a3e42;
+}
+.seq-item.shoe {
+  background: #3a3428;
+  color: #d4c4a0;
+  border-color: #5a4e38;
+}
+.seq-item.clamp {
+  background: #283538;
+  color: #a0c4c8;
+  border-color: #385058;
+}
+.seq-item .side {
+  font-size: 10px;
+  font-weight: 500;
+  opacity: 0.85;
+}
+.seq-item.selected {
+  box-shadow: 0 0 0 2px #c9b896;
+}
+.seq-arrow {
+  color: #4a4e53;
+  font-size: 14px;
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+}
+
+/* Bottom panel */
+.bottom-panel {
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+  background: #121416;
+  border-top: 1px solid #2a2d30;
+  padding: 12px 16px 16px;
+  max-height: 55%;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Tabs */
+.tabs {
+  display: -webkit-flex;
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.tab {
+  -webkit-flex: 1;
+  flex: 1;
+  padding: 10px 8px;
+  border-radius: 8px;
+  background: #222528;
+  font-size: 13px;
+  font-weight: 600;
+  color: #8a8e93;
+  text-align: center;
+}
+.tab.active {
+  background: #2e3236;
+  color: #c9b896;
+}
+.tab:active { background: #32363b; }
+
+/* Wagon count */
+.wagon-setup {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+}
+.wagon-setup label {
+  font-size: 13px;
+  color: #9a9eA3;
+}
+.wagon-setup input {
+  width: 72px;
+  padding: 10px 12px;
+  background: #25282c;
+  border: 1px solid #3a3e42;
+  border-radius: 8px;
+  color: #e8e6e3;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+}
+.wagon-setup input:focus {
+  outline: none;
+  border-color: #c9b896;
+}
+.btn-apply {
+  padding: 10px 16px;
+  background: #3a3428;
+  color: #d4c4a0;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.btn-apply:active { background: #4a4438; }
+
+/* Side selector */
+.side-row {
+  display: -webkit-flex;
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.side-btn {
+  -webkit-flex: 1;
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  background: #222528;
+  font-size: 13px;
+  color: #8a8e93;
+  text-align: center;
+  border: 1px solid transparent;
+}
+.side-btn.active {
+  background: #2e3236;
+  color: #c9b896;
+  border-color: #5a4e38;
+}
+.side-btn:active { background: #32363b; }
+
+/* Number grid */
+.num-grid {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.num-btn {
+  width: calc(20% - 7px);
+  min-width: 52px;
+  height: 48px;
+  border-radius: 8px;
+  background: #25282c;
+  font-size: 15px;
+  font-weight: 600;
+  color: #c8ccd0;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+}
+.num-btn:active { background: #3a3e42; }
+.num-btn.used {
+  opacity: 0.35;
+  pointer-events: none;
+}
+.num-btn.shoe-style { color: #d4c4a0; }
+.num-btn.clamp-style { color: #a0c4c8; }
+
+/* Item actions when selected */
+.item-actions {
+  display: none;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #2a2d30;
+}
+.item-actions.visible {
+  display: -webkit-flex;
+  display: flex;
+}
+.item-actions .btn-act {
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #25282c;
+  font-size: 13px;
+  color: #c9b896;
+}
+.item-actions .btn-act:active { background: #32363b; }
+.item-actions .btn-act.danger { color: #d4a0a0; }
+
+/* ===== MODAL ===== */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 100;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal-overlay.visible {
+  display: -webkit-flex;
+  display: flex;
+}
+.modal {
+  background: #1e2124;
+  border: 1px solid #2e3236;
+  border-radius: 12px;
+  padding: 20px;
+  width: 100%;
+  max-width: 360px;
+  max-height: 80%;
+  overflow-y: auto;
+}
+.modal h3 {
+  font-size: 16px;
+  margin-bottom: 12px;
+  color: #e8e6e3;
+}
+.modal p {
+  font-size: 14px;
+  color: #9a9eA3;
+  margin-bottom: 16px;
+  line-height: 1.4;
+}
+.modal-btns {
+  display: -webkit-flex;
+  display: flex;
+  gap: 10px;
+  -webkit-justify-content: flex-end;
+  justify-content: flex-end;
+}
+.modal-btns button {
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.modal-btns .cancel {
+  background: #25282c;
+  color: #9a9eA3;
+}
+.modal-btns .confirm {
+  background: #3a3428;
+  color: #d4c4a0;
+}
+.modal-btns .confirm.danger {
+  background: #3a2828;
+  color: #d4a0a0;
+}
+
+/* Backup panel */
+.backup-area {
+  margin-top: 12px;
+}
+.backup-area textarea {
+  width: 100%;
+  height: 100px;
+  background: #121416;
+  border: 1px solid #2e3236;
+  border-radius: 8px;
+  color: #c8ccd0;
+  padding: 10px;
+  font-size: 11px;
+  font-family: monospace;
+  resize: none;
+  margin-bottom: 10px;
+}
+.backup-btns {
+  display: -webkit-flex;
+  display: flex;
+  gap: 8px;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+}
+
+/* Park summary */
+.park-summary {
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+  padding: 10px 16px;
+  background: #1e2124;
+  border-bottom: 1px solid #2a2d30;
+  font-size: 12px;
+  color: #8a8e93;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+.park-summary b { color: #e8e6e3; }
+
+/* Footer hint */
+.footer-hint {
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+  padding: 8px 16px;
+  font-size: 11px;
+  color: #5a5e63;
+  text-align: center;
+  background: #121416;
+  border-top: 1px solid #2a2d30;
 }
 </style>
 </head>
 <body>
-
-<header>
- <div class="logo">INJECTUM / RAILWAY</div>
- <h1>Учёт закрепления</h1>
- <div class="sub">Схема парков и путей</div>
-</header>
-
-<main>
-
- <div class="panel">
-  <span class="label">Выбери парк</span>
-  <div class="park-grid" id="parks"></div>
- </div>
-
- <div class="panel">
-  <span class="label">Сводка выбранного парка</span>
-  <div class="stats">
-   <div class="stat">
-    <strong id="shoeTotal">0</strong>
-    <span>БАШМАКОВ</span>
-   </div>
-   <div class="stat">
-    <strong id="bracketTotal">0</strong>
-    <span>СКОБ</span>
-   </div>
-   <div class="stat">
-    <strong id="trackTotal">0</strong>
-    <span>ЗАДЕЙСТВОВАНО ПУТЕЙ</span>
-   </div>
-  </div>
- </div>
-
- <div class="panel">
-  <span class="label">Добавление объекта</span>
-
-  <span class="label">Тип объекта</span>
-  <div class="track-buttons">
-   <button class="smallbtn active" id="shoeBtn"
-    onclick="setType('Башмак')">▣ Башмак</button>
-   <button class="smallbtn" id="bracketBtn"
-    onclick="setType('Скоба')">⌑ Скоба</button>
+<div id="app">
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-left">
+      <button class="btn-icon" id="btnBack" style="display:none;" title="Назад">←</button>
+      <div>
+        <div class="logo">RAILWAY CONTROL <span>LOCAL</span></div>
+        <div class="header-title" id="headerTitle">Выбор парка</div>
+      </div>
+    </div>
+    <button class="btn-icon" id="btnMenu" title="Меню">☰</button>
   </div>
 
-  <div style="height:13px"></div>
-  <span class="label">Номер объекта</span>
-  <input id="objectNumber" type="text"
-   placeholder="Например: 014">
+  <!-- SCREEN: PARKS -->
+  <div class="screen active" id="screenParks">
+    <div class="parks-grid" id="parksGrid"></div>
+    <div class="footer-hint">Вспомогательный инструмент визуального учёта · Данные хранятся только на устройстве</div>
+  </div>
 
-  <div style="height:12px"></div>
-  <span class="label">Путь</span>
-  <select id="trackSelect">
-   <option value="1">Путь 1</option>
-   <option value="2">Путь 2</option>
-   <option value="3">Путь 3</option>
-   <option value="4">Путь 4</option>
-   <option value="5">Путь 5</option>
-   <option value="6">Путь 6</option>
-   <option value="7">Путь 7</option>
-   <option value="8">Путь 8</option>
-  </select>
+  <!-- SCREEN: TRACKS -->
+  <div class="screen" id="screenTracks">
+    <div class="park-summary" id="parkSummary"></div>
+    <div class="tracks-list" id="tracksList"></div>
+  </div>
 
-  <div style="height:12px"></div>
-  <button class="primary" onclick="addObject()">
-   ДОБАВИТЬ НА СХЕМУ
-  </button>
-  <p class="hint">
-   Выбери тип, введи номер и путь. Объект появится
-   непосредственно на схеме выбранного пути.
-  </p>
- </div>
+  <!-- SCREEN: PATH -->
+  <div class="screen" id="screenPath">
+    <div class="path-header">
+      <div class="path-stats" id="pathStats"></div>
+      <div class="path-actions">
+        <button class="btn-sm" id="btnClearPath">Очистить путь</button>
+      </div>
+    </div>
+    <div class="sequence-wrap">
+      <div class="sequence-label">Последовательность объектов</div>
+      <div class="sequence-scroll">
+        <div class="sequence" id="sequence"></div>
+      </div>
+    </div>
+    <div class="bottom-panel">
+      <div class="tabs">
+        <button class="tab active" data-tab="wagons">Вагоны</button>
+        <button class="tab" data-tab="shoes">Башмаки</button>
+        <button class="tab" data-tab="clamps">Скобы</button>
+      </div>
 
- <div class="panel">
-  <span class="label">Схема путей</span>
-  <div id="scheme"></div>
- </div>
+      <!-- WAGONS TAB -->
+      <div id="tabWagons">
+        <div class="wagon-setup">
+          <label>Количество вагонов:</label>
+          <input type="number" id="wagonCount" min="0" max="200" value="0" inputmode="numeric">
+          <button class="btn-apply" id="btnApplyWagons">Применить</button>
+        </div>
+        <div class="num-grid" id="wagonGrid"></div>
+      </div>
 
- <div class="panel">
-  <span class="label">Действия</span>
-  <button class="secondary" onclick="clearPark()">
-   Очистить выбранный парк
-  </button>
-  <p class="hint">
-   Удалить отдельный объект можно нажатием на его обозначение.
-  </p>
- </div>
+      <!-- SHOES TAB -->
+      <div id="tabShoes" style="display:none;">
+        <div class="side-row">
+          <button class="side-btn active" data-side="even">Чётная сторона</button>
+          <button class="side-btn" data-side="odd">Нечётная сторона</button>
+        </div>
+        <div class="num-grid" id="shoeGrid"></div>
+      </div>
 
-</main>
+      <!-- CLAMPS TAB -->
+      <div id="tabClamps" style="display:none;">
+        <div class="side-row">
+          <button class="side-btn active" data-side="even">Чётная сторона</button>
+          <button class="side-btn" data-side="odd">Нечётная сторона</button>
+        </div>
+        <div class="num-grid" id="clampGrid"></div>
+      </div>
 
-<footer>
-RAILWAY CONTROL · ДЕМОНСТРАЦИОННЫЙ ПРОТОТИП
-</footer>
+      <!-- Item actions (when selected) -->
+      <div class="item-actions" id="itemActions">
+        <button class="btn-act" id="btnMoveLeft">← Влево</button>
+        <button class="btn-act" id="btnMoveRight">Вправо →</button>
+        <button class="btn-act danger" id="btnDeleteItem">Удалить</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <h3 id="modalTitle">Подтверждение</h3>
+    <p id="modalText"></p>
+    <div id="modalExtra"></div>
+    <div class="modal-btns">
+      <button class="cancel" id="modalCancel">Отмена</button>
+      <button class="confirm" id="modalConfirm">Подтвердить</button>
+    </div>
+  </div>
+</div>
 
 <script>
-var parkNames=[
- "Чётный пассажирский парк",
- "Нечётный пассажирский парк",
- "Северный парк",
- "Южный парк",
- "Западный парк",
- "Горнозаводской парк"
-];
+(function () {
+  'use strict';
 
-var selectedPark=0;
-var selectedType="Башмак";
-var data={};
+  /* ===== CONSTANTS ===== */
+  var PARKS = [
+    { id: 'even_pass', name: 'Чётный пассажирский парк' },
+    { id: 'odd_pass', name: 'Нечётный пассажирский парк' },
+    { id: 'north', name: 'Северный парк' },
+    { id: 'south', name: 'Южный парк' },
+    { id: 'west', name: 'Западный парк' },
+    { id: 'gornozavod', name: 'Горнозаводской парк' }
+  ];
+  var TRACK_COUNT = 8;
+  var SHOE_MAX = 10;
+  var CLAMP_MAX = 10;
+  var STORAGE_KEY = 'railway_control_v1';
 
-function loadData(){
- try{
-  var saved=localStorage.getItem("railway_parks_v1");
-  if(saved){data=JSON.parse(saved);}
- }catch(e){data={};}
-}
+  /* ===== STATE ===== */
+  var state = {
+    parks: {},
+    currentPark: null,
+    currentTrack: null,
+    selectedIdx: -1,
+    activeTab: 'wagons',
+    shoeSide: 'even',
+    clampSide: 'even'
+  };
 
-function saveData(){
- try{
-  localStorage.setItem("railway_parks_v1",JSON.stringify(data));
- }catch(e){}
-}
-
-function key(){
- return "park_"+selectedPark;
-}
-
-function getParkData(){
- if(!data[key()]){data[key()]={};}
- return data[key()];
-}
-
-function setType(type){
- selectedType=type;
- document.getElementById("shoeBtn").className=
-  type==="Башмак"?"smallbtn active":"smallbtn";
- document.getElementById("bracketBtn").className=
-  type==="Скоба"?"smallbtn active":"smallbtn";
-}
-
-function renderParks(){
- var html="";
- var i;
- for(i=0;i<parkNames.length;i++){
-  html+='<button class="park '+
-   (i===selectedPark?'active':'')+
-   '" onclick="choosePark('+i+')">'+
-   parkNames[i]+'</button>';
- }
- document.getElementById("parks").innerHTML=html;
-}
-
-function choosePark(i){
- selectedPark=i;
- renderParks();
- renderScheme();
-}
-
-function addObject(){
- var number=document.getElementById("objectNumber").value;
- var track=document.getElementById("trackSelect").value;
-
- number=number.replace(/^\s+|\s+$/g,"");
-
- if(!number){
-  alert("Введи номер объекта");
-  return;
- }
-
- var p=getParkData();
- if(!p[track]){p[track]=[];}
-
- var i;
- for(i=0;i<p[track].length;i++){
-  if(p[track][i].type===selectedType &&
-     p[track][i].number===number){
-   alert("Такой объект уже есть на этом пути");
-   return;
-  }
- }
-
- p[track].push({
-  type:selectedType,
-  number:number
- });
-
- saveData();
- document.getElementById("objectNumber").value="";
- renderScheme();
-}
-
-function removeObject(track,index){
- if(!confirm("Убрать этот объект со схемы?")){return;}
- var p=getParkData();
- if(p[track]){
-  p[track].splice(index,1);
- }
- saveData();
- renderScheme();
-}
-
-function renderScheme(){
- var p=getParkData();
- var html="";
- var shoes=0;
- var brackets=0;
- var used=0;
- var t,i;
-
- for(t=1;t<=8;t++){
-  var arr=p[String(t)]||[];
-  if(arr.length>0){used++;}
-
-  html+='<div class="track">';
-  html+='<div class="track-head">';
-  html+='<div class="track-name">ПУТЬ '+t+'</div>';
-  html+='<div class="track-count">'+
-   arr.length+' объектов</div>';
-  html+='</div>';
-
-  html+='<div class="rail"></div>';
-  html+='<div class="markers">';
-
-  if(arr.length===0){
-   html+='<span class="hint">Путь свободен от отметок</span>';
+  /* ===== STORAGE ===== */
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        var data = JSON.parse(raw);
+        if (data && data.parks) {
+          state.parks = data.parks;
+          return;
+        }
+      }
+    } catch (e) {}
+    initEmpty();
   }
 
-  for(i=0;i<arr.length;i++){
-   var isShoe=arr[i].type==="Башмак";
-   if(isShoe){shoes++;}else{brackets++;}
-
-   html+='<button class="marker '+
-    (isShoe?'':'bracket')+
-    '" onclick="removeObject('+t+','+i+')" title="Нажми для удаления">'+
-    (isShoe?'▣ БМ-':'⌑ СК-')+
-    escapeHTML(arr[i].number)+'</button>';
+  function initEmpty() {
+    state.parks = {};
+    for (var i = 0; i < PARKS.length; i++) {
+      var p = PARKS[i];
+      state.parks[p.id] = { tracks: {} };
+      for (var t = 1; t <= TRACK_COUNT; t++) {
+        state.parks[p.id].tracks[t] = {
+          wagonCount: 0,
+          sequence: []
+        };
+      }
+    }
   }
 
-  html+='</div>';
-  html+='</div>';
- }
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ parks: state.parks, version: 1 }));
+    } catch (e) {
+      console.warn('Save failed', e);
+    }
+  }
 
- document.getElementById("scheme").innerHTML=html;
- document.getElementById("shoeTotal").innerHTML=shoes;
- document.getElementById("bracketTotal").innerHTML=brackets;
- document.getElementById("trackTotal").innerHTML=used;
-}
+  function getTrack() {
+    if (!state.currentPark || !state.currentTrack) return null;
+    return state.parks[state.currentPark].tracks[state.currentTrack];
+  }
 
-function escapeHTML(s){
- return String(s).replace(/&/g,"&amp;")
-  .replace(/</g,"&lt;")
-  .replace(/>/g,"&gt;")
-  .replace(/"/g,"&quot;");
-}
+  /* ===== HELPERS ===== */
+  function parkName(id) {
+    for (var i = 0; i < PARKS.length; i++) {
+      if (PARKS[i].id === id) return PARKS[i].name;
+    }
+    return id;
+  }
 
-function clearPark(){
- if(!confirm("Очистить все отметки этого парка?")){return;}
- data[key()]={};
- saveData();
- renderScheme();
-}
+  function countByType(seq, type) {
+    var n = 0;
+    for (var i = 0; i < seq.length; i++) {
+      if (seq[i].type === type) n++;
+    }
+    return n;
+  }
 
-loadData();
-renderParks();
-renderScheme();
+  function countBySide(seq, side) {
+    var n = 0;
+    for (var i = 0; i < seq.length; i++) {
+      if (seq[i].side === side) n++;
+    }
+    return n;
+  }
+
+  function usedWagonNums(seq) {
+    var map = {};
+    for (var i = 0; i < seq.length; i++) {
+      if (seq[i].type === 'wagon') map[seq[i].num] = true;
+    }
+    return map;
+  }
+
+  function usedNums(seq, type) {
+    var map = {};
+    for (var i = 0; i < seq.length; i++) {
+      if (seq[i].type === type) map[seq[i].num] = true;
+    }
+    return map;
+  }
+
+  function sideLabel(side) {
+    return side === 'even' ? 'чёт.' : 'нечёт.';
+  }
+
+  /* ===== RENDER: PARKS ===== */
+  function renderParks() {
+    var grid = document.getElementById('parksGrid');
+    var html = '';
+    for (var i = 0; i < PARKS.length; i++) {
+      var p = PARKS[i];
+      var total = 0;
+      var tracks = state.parks[p.id] ? state.parks[p.id].tracks : {};
+      for (var t = 1; t <= TRACK_COUNT; t++) {
+        if (tracks[t] && tracks[t].sequence) total += tracks[t].sequence.length;
+      }
+      html += '<button class="park-card" data-park="' + p.id + '">' +
+        '<div class="name">' + p.name + '</div>' +
+        '<div class="meta">' + TRACK_COUNT + ' путей · ' + total + ' объектов</div>' +
+        '</button>';
+    }
+    grid.innerHTML = html;
+  }
+
+  /* ===== RENDER: TRACKS ===== */
+  function renderTracks() {
+    var list = document.getElementById('tracksList');
+    var sumEl = document.getElementById('parkSummary');
+    var park = state.parks[state.currentPark];
+    var totalW = 0, totalS = 0, totalC = 0, totalAll = 0;
+
+    var html = '';
+    for (var t = 1; t <= TRACK_COUNT; t++) {
+      var tr = park.tracks[t];
+      var seq = tr.sequence || [];
+      var w = countByType(seq, 'wagon');
+      var s = countByType(seq, 'shoe');
+      var c = countByType(seq, 'clamp');
+      totalW += w; totalS += s; totalC += c; totalAll += seq.length;
+      var stats = '';
+      if (tr.wagonCount > 0 || seq.length > 0) {
+        stats = (tr.wagonCount || 0) + ' ваг. · ' + s + ' башм. · ' + c + ' скоб.';
+      } else {
+        stats = 'пусто';
+      }
+      html += '<button class="track-row" data-track="' + t + '">' +
+        '<div class="left"><div class="num">Путь № ' + t + '</div><div class="stats">' + stats + '</div></div>' +
+        '<div class="arrow">›</div></button>';
+    }
+    list.innerHTML = html;
+
+    sumEl.innerHTML = '<span>Вагонов: <b>' + totalW + '</b></span>' +
+      '<span>Башмаков: <b>' + totalS + '</b></span>' +
+      '<span>Скоб: <b>' + totalC + '</b></span>' +
+      '<span>Всего объектов: <b>' + totalAll + '</b></span>';
+  }
+
+  /* ===== RENDER: PATH ===== */
+  function renderPath() {
+    var tr = getTrack();
+    if (!tr) return;
+
+    var seq = tr.sequence || [];
+    var w = countByType(seq, 'wagon');
+    var s = countByType(seq, 'shoe');
+    var c = countByType(seq, 'clamp');
+    var even = countBySide(seq, 'even');
+    var odd = countBySide(seq, 'odd');
+
+    document.getElementById('pathStats').innerHTML =
+      '<span>Вагонов: <b>' + (tr.wagonCount || 0) + '</b> (в схеме: ' + w + ')</span>' +
+      '<span>Башмаки: <b>' + s + '</b></span>' +
+      '<span>Скобы: <b>' + c + '</b></span>' +
+      '<span>Всего: <b>' + seq.length + '</b></span>' +
+      '<span>Чёт.: <b>' + even + '</b></span>' +
+      '<span>Нечёт.: <b>' + odd + '</b></span>';
+
+    /* sequence */
+    var seqEl = document.getElementById('sequence');
+    if (seq.length === 0) {
+      seqEl.innerHTML = '<div class="seq-empty">Нет объектов — добавьте вагоны, башмаки или скобы</div>';
+    } else {
+      var h = '';
+      for (var i = 0; i < seq.length; i++) {
+        if (i > 0) h += '<span class="seq-arrow">→</span>';
+        var item = seq[i];
+        var cls = 'seq-item ' + item.type;
+        if (state.selectedIdx === i) cls += ' selected';
+        var label = '';
+        if (item.type === 'wagon') label = 'В' + item.num;
+        else if (item.type === 'shoe') label = 'Б №' + item.num;
+        else label = 'С №' + item.num;
+        var sideHtml = '';
+        if (item.side) sideHtml = '<span class="side">' + sideLabel(item.side) + '</span>';
+        h += '<button class="' + cls + '" data-idx="' + i + '">' +
+          '<span>' + label + '</span>' + sideHtml + '</button>';
+      }
+      seqEl.innerHTML = h;
+    }
+
+    /* wagon count input */
+    document.getElementById('wagonCount').value = tr.wagonCount || 0;
+
+    /* grids */
+    renderWagonGrid();
+    renderShoeGrid();
+    renderClampGrid();
+
+    /* item actions */
+    var act = document.getElementById('itemActions');
+    if (state.selectedIdx >= 0 && state.selectedIdx < seq.length) {
+      act.className = 'item-actions visible';
+    } else {
+      act.className = 'item-actions';
+    }
+  }
+
+  function renderWagonGrid() {
+    var tr = getTrack();
+    var count = tr.wagonCount || 0;
+    var used = usedWagonNums(tr.sequence || []);
+    var grid = document.getElementById('wagonGrid');
+    if (count === 0) {
+      grid.innerHTML = '<div style="color:#5a5e63;font-size:13px;padding:8px 0;">Укажите количество вагонов и нажмите «Применить»</div>';
+      return;
+    }
+    var h = '';
+    for (var n = 1; n <= count; n++) {
+      var cls = 'num-btn' + (used[n] ? ' used' : '');
+      h += '<button class="' + cls + '" data-num="' + n + '">В' + n + '</button>';
+    }
+    grid.innerHTML = h;
+  }
+
+  function renderShoeGrid() {
+    var tr = getTrack();
+    var used = usedNums(tr.sequence || [], 'shoe');
+    var grid = document.getElementById('shoeGrid');
+    var h = '';
+    for (var n = 1; n <= SHOE_MAX; n++) {
+      var cls = 'num-btn shoe-style' + (used[n] ? ' used' : '');
+      h += '<button class="' + cls + '" data-num="' + n + '">Б' + n + '</button>';
+    }
+    grid.innerHTML = h;
+  }
+
+  function renderClampGrid() {
+    var tr = getTrack();
+    var used = usedNums(tr.sequence || [], 'clamp');
+    var grid = document.getElementById('clampGrid');
+    var h = '';
+    for (var n = 1; n <= CLAMP_MAX; n++) {
+      var cls = 'num-btn clamp-style' + (used[n] ? ' used' : '');
+      h += '<button class="' + cls + '" data-num="' + n + '">С' + n + '</button>';
+    }
+    grid.innerHTML = h;
+  }
+
+  /* ===== NAVIGATION ===== */
+  function showScreen(id) {
+    var screens = document.querySelectorAll('.screen');
+    for (var i = 0; i < screens.length; i++) {
+      screens[i].className = 'screen' + (screens[i].id === id ? ' active' : '');
+    }
+    var back = document.getElementById('btnBack');
+    if (id === 'screenParks') {
+      back.style.display = 'none';
+      document.getElementById('headerTitle').textContent = 'Выбор парка';
+      state.currentPark = null;
+      state.currentTrack = null;
+      state.selectedIdx = -1;
+      renderParks();
+    } else if (id === 'screenTracks') {
+      back.style.display = '';
+      document.getElementById('headerTitle').textContent = parkName(state.currentPark);
+      state.currentTrack = null;
+      state.selectedIdx = -1;
+      renderTracks();
+    } else if (id === 'screenPath') {
+      back.style.display = '';
+      document.getElementById('headerTitle').textContent =
+        parkName(state.currentPark) + ' · Путь № ' + state.currentTrack;
+      state.selectedIdx = -1;
+      renderPath();
+    }
+  }
+
+  /* ===== ACTIONS ===== */
+  function addItem(type, num, side) {
+    var tr = getTrack();
+    if (!tr) return;
+    /* prevent duplicate wagons / shoes / clamps by number */
+    var seq = tr.sequence;
+    for (var i = 0; i < seq.length; i++) {
+      if (seq[i].type === type && seq[i].num === num) return;
+    }
+    var item = { type: type, num: num };
+    if (side) item.side = side;
+    seq.push(item);
+    state.selectedIdx = seq.length - 1;
+    saveState();
+    renderPath();
+    /* scroll to end */
+    var scroll = document.querySelector('.sequence-scroll');
+    if (scroll) {
+      setTimeout(function () {
+        scroll.scrollLeft = scroll.scrollWidth;
+      }, 50);
+    }
+  }
+
+  function deleteSelected() {
+    var tr = getTrack();
+    if (!tr || state.selectedIdx < 0) return;
+    tr.sequence.splice(state.selectedIdx, 1);
+    state.selectedIdx = -1;
+    saveState();
+    renderPath();
+  }
+
+  function moveSelected(dir) {
+    var tr = getTrack();
+    if (!tr || state.selectedIdx < 0) return;
+    var idx = state.selectedIdx;
+    var newIdx = idx + dir;
+    if (newIdx < 0 || newIdx >= tr.sequence.length) return;
+    var tmp = tr.sequence[idx];
+    tr.sequence[idx] = tr.sequence[newIdx];
+    tr.sequence[newIdx] = tmp;
+    state.selectedIdx = newIdx;
+    saveState();
+    renderPath();
+  }
+
+  function applyWagonCount() {
+    var tr = getTrack();
+    if (!tr) return;
+    var input = document.getElementById('wagonCount');
+    var val = parseInt(input.value, 10);
+    if (isNaN(val) || val < 0) val = 0;
+    if (val > 200) val = 200;
+    tr.wagonCount = val;
+    /* remove wagons with num > new count */
+    var newSeq = [];
+    for (var i = 0; i < tr.sequence.length; i++) {
+      var it = tr.sequence[i];
+      if (it.type === 'wagon' && it.num > val) continue;
+      newSeq.push(it);
+    }
+    tr.sequence = newSeq;
+    if (state.selectedIdx >= newSeq.length) state.selectedIdx = -1;
+    saveState();
+    renderPath();
+  }
+
+  function clearPath() {
+    var tr = getTrack();
+    if (!tr) return;
+    tr.sequence = [];
+    tr.wagonCount = 0;
+    state.selectedIdx = -1;
+    saveState();
+    renderPath();
+  }
+
+  function clearPark() {
+    var park = state.parks[state.currentPark];
+    if (!park) return;
+    for (var t = 1; t <= TRACK_COUNT; t++) {
+      park.tracks[t] = { wagonCount: 0, sequence: [] };
+    }
+    saveState();
+    renderTracks();
+  }
+
+  /* ===== MODAL ===== */
+  var modalCallback = null;
+
+  function showModal(title, text, confirmText, isDanger, extraHtml, cb) {
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalText').textContent = text;
+    document.getElementById('modalExtra').innerHTML = extraHtml || '';
+    var conf = document.getElementById('modalConfirm');
+    conf.textContent = confirmText || 'Подтвердить';
+    conf.className = 'confirm' + (isDanger ? ' danger' : '');
+    modalCallback = cb;
+    document.getElementById('modal').className = 'modal-overlay visible';
+  }
+
+  function hideModal() {
+    document.getElementById('modal').className = 'modal-overlay';
+    modalCallback = null;
+  }
+
+  /* ===== MENU / BACKUP ===== */
+  function openMenu() {
+    var extra =
+      '<div class="backup-area">' +
+      '<p style="font-size:12px;color:#8a8e93;margin-bottom:8px;">Резервная копия (экспорт / импорт)</p>' +
+      '<textarea id="backupText" placeholder="Здесь появится JSON для копирования, или вставьте данные для импорта"></textarea>' +
+      '<div class="backup-btns">' +
+      '<button class="btn-sm" id="btnExport">Экспорт</button>' +
+      '<button class="btn-sm" id="btnImport">Импорт</button>' +
+      '</div></div>';
+
+    if (state.currentPark) {
+      extra += '<div style="margin-top:16px;"><button class="btn-sm danger" id="btnClearPark" style="width:100%;">Очистить весь парк</button></div>';
+    }
+
+    showModal('Меню', 'RAILWAY CONTROL · локальное хранение', 'Закрыть', false, extra, function () {
+      hideModal();
+    });
+
+    setTimeout(function () {
+      var exp = document.getElementById('btnExport');
+      var imp = document.getElementById('btnImport');
+      var clr = document.getElementById('btnClearPark');
+      if (exp) {
+        exp.onclick = function () {
+          var data = JSON.stringify({ parks: state.parks, version: 1, exported: new Date().toISOString() });
+          document.getElementById('backupText').value = data;
+        };
+      }
+      if (imp) {
+        imp.onclick = function () {
+          var raw = document.getElementById('backupText').value;
+          try {
+            var data = JSON.parse(raw);
+            if (!data || !data.parks) throw new Error('bad');
+            state.parks = data.parks;
+            /* ensure structure */
+            for (var i = 0; i < PARKS.length; i++) {
+              var pid = PARKS[i].id;
+              if (!state.parks[pid]) state.parks[pid] = { tracks: {} };
+              for (var t = 1; t <= TRACK_COUNT; t++) {
+                if (!state.parks[pid].tracks[t]) {
+                  state.parks[pid].tracks[t] = { wagonCount: 0, sequence: [] };
+                }
+              }
+            }
+            saveState();
+            hideModal();
+            if (state.currentTrack) renderPath();
+            else if (state.currentPark) renderTracks();
+            else renderParks();
+            alert('Данные импортированы');
+          } catch (e) {
+            alert('Ошибка импорта. Проверьте данные.');
+          }
+        };
+      }
+      if (clr) {
+        clr.onclick = function () {
+          hideModal();
+          showModal(
+            'Очистить парк',
+            'Удалить все данные по всем 8 путям парка «' + parkName(state.currentPark) + '»?',
+            'Очистить',
+            true,
+            '',
+            function () {
+              clearPark();
+              hideModal();
+            }
+          );
+        };
+      }
+    }, 50);
+  }
+
+  /* ===== EVENT BINDING ===== */
+  function bind() {
+    /* parks */
+    document.getElementById('parksGrid').onclick = function (e) {
+      var btn = e.target;
+      while (btn && btn !== this && !btn.getAttribute('data-park')) btn = btn.parentNode;
+      if (btn && btn.getAttribute('data-park')) {
+        state.currentPark = btn.getAttribute('data-park');
+        showScreen('screenTracks');
+      }
+    };
+
+    /* tracks */
+    document.getElementById('tracksList').onclick = function (e) {
+      var btn = e.target;
+      while (btn && btn !== this && !btn.getAttribute('data-track')) btn = btn.parentNode;
+      if (btn && btn.getAttribute('data-track')) {
+        state.currentTrack = parseInt(btn.getAttribute('data-track'), 10);
+        showScreen('screenPath');
+      }
+    };
+
+    /* back */
+    document.getElementById('btnBack').onclick = function () {
+      if (state.currentTrack) {
+        showScreen('screenTracks');
+      } else {
+        showScreen('screenParks');
+      }
+    };
+
+    /* menu */
+    document.getElementById('btnMenu').onclick = openMenu;
+
+    /* tabs */
+    var tabs = document.querySelectorAll('.tab');
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].onclick = function () {
+        var tab = this.getAttribute('data-tab');
+        state.activeTab = tab;
+        for (var j = 0; j < tabs.length; j++) {
+          tabs[j].className = 'tab' + (tabs[j].getAttribute('data-tab') === tab ? ' active' : '');
+        }
+        document.getElementById('tabWagons').style.display = tab === 'wagons' ? '' : 'none';
+        document.getElementById('tabShoes').style.display = tab === 'shoes' ? '' : 'none';
+        document.getElementById('tabClamps').style.display = tab === 'clamps' ? '' : 'none';
+        state.selectedIdx = -1;
+        renderPath();
+      };
+    }
+
+    /* side buttons for shoes */
+    document.getElementById('tabShoes').onclick = function (e) {
+      var t = e.target;
+      if (t.className && t.className.indexOf('side-btn') !== -1) {
+        var side = t.getAttribute('data-side');
+        state.shoeSide = side;
+        var btns = this.querySelectorAll('.side-btn');
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].className = 'side-btn' + (btns[i].getAttribute('data-side') === side ? ' active' : '');
+        }
+      } else if (t.getAttribute('data-num')) {
+        var num = parseInt(t.getAttribute('data-num'), 10);
+        addItem('shoe', num, state.shoeSide);
+      }
+    };
+
+    /* side buttons for clamps */
+    document.getElementById('tabClamps').onclick = function (e) {
+      var t = e.target;
+      if (t.className && t.className.indexOf('side-btn') !== -1) {
+        var side = t.getAttribute('data-side');
+        state.clampSide = side;
+        var btns = this.querySelectorAll('.side-btn');
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].className = 'side-btn' + (btns[i].getAttribute('data-side') === side ? ' active' : '');
+        }
+      } else if (t.getAttribute('data-num')) {
+        var num = parseInt(t.getAttribute('data-num'), 10);
+        addItem('clamp', num, state.clampSide);
+      }
+    };
+
+    /* wagon grid */
+    document.getElementById('wagonGrid').onclick = function (e) {
+      var t = e.target;
+      if (t.getAttribute('data-num')) {
+        var num = parseInt(t.getAttribute('data-num'), 10);
+        addItem('wagon', num, null);
+      }
+    };
+
+    /* apply wagons */
+    document.getElementById('btnApplyWagons').onclick = applyWagonCount;
+
+    /* sequence select */
+    document.getElementById('sequence').onclick = function (e) {
+      var t = e.target;
+      while (t && t !== this && !t.getAttribute('data-idx')) t = t.parentNode;
+      if (t && t.getAttribute('data-idx')) {
+        var idx = parseInt(t.getAttribute('data-idx'), 10);
+        state.selectedIdx = (state.selectedIdx === idx) ? -1 : idx;
+        renderPath();
+      }
+    };
+
+    /* item actions */
+    document.getElementById('btnMoveLeft').onclick = function () { moveSelected(-1); };
+    document.getElementById('btnMoveRight').onclick = function () { moveSelected(1); };
+    document.getElementById('btnDeleteItem').onclick = function () {
+      showModal(
+        'Удалить объект',
+        'Удалить выбранный объект из последовательности?',
+        'Удалить',
+        true,
+        '',
+        function () {
+          deleteSelected();
+          hideModal();
+        }
+      );
+    };
+
+    /* clear path */
+    document.getElementById('btnClearPath').onclick = function () {
+      showModal(
+        'Очистить путь',
+        'Удалить все объекты и сбросить количество вагонов на этом пути?',
+        'Очистить',
+        true,
+        '',
+        function () {
+          clearPath();
+          hideModal();
+        }
+      );
+    };
+
+    /* modal */
+    document.getElementById('modalCancel').onclick = hideModal;
+    document.getElementById('modalConfirm').onclick = function () {
+      if (modalCallback) modalCallback();
+      else hideModal();
+    };
+    document.getElementById('modal').onclick = function (e) {
+      if (e.target === this) hideModal();
+    };
+  }
+
+  /* ===== INIT ===== */
+  loadState();
+  bind();
+  showScreen('screenParks');
+})();
 </script>
 </body>
 </html>
