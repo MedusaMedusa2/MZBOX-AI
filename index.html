@@ -8,15 +8,15 @@
 <style>
 html,body{margin:0;padding:0;background:#181a1b;color:#e8e8e8;font:15px/1.3 -apple-system,BlinkMacSystemFont,sans-serif;-webkit-text-size-adjust:100%;touch-action:pan-y;overflow-x:hidden}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{padding:8px 10px 40px}
+body{padding:8px 10px 36px}
 .w{max-width:480px;margin:0 auto}
 .head{display:flex;align-items:center;justify-content:space-between;margin-bottom:2px}
 .head h1{margin:0;font-size:18px;font-weight:600;color:#e8e4d9}
-.head-btns{display:flex;gap:6px}
-.head-btns button{background:#2a2c2e;border:1px solid #444;color:#bbb;border-radius:8px;padding:5px 9px;font-size:11px}
+.hb{display:flex;gap:6px}
+.hb button{background:#2a2c2e;border:1px solid #444;color:#bbb;border-radius:8px;padding:5px 9px;font-size:11px}
 .d{text-align:center;font-size:12px;color:#888;margin:0 0 10px}
 .c{background:#222426;border:1px solid #333;border-radius:10px;padding:10px;margin-bottom:8px}
-.l{font-size:9px;text-transform:uppercase;letter-spacing:.5px;color:#666;margin-bottom:5px}
+.l{font-size:9px;text-transform:uppercase;letter-spacing:.4px;color:#666;margin-bottom:5px}
 .pr{display:flex;align-items:center}
 .pi{font-size:22px;font-weight:700;color:#e8e4d9;min-width:50px}
 .pt b{font-size:14px}
@@ -28,19 +28,19 @@ input[type=number]{width:46px}
 input[type=text]{width:50px}
 .sh{display:flex;align-items:center;justify-content:space-between;margin:12px 0 4px}
 .sh h2{margin:0;font-size:14px;color:#e8e4d9}
-.ba{background:0;border:1px solid #555;color:#c9c4b5;border-radius:12px;padding:3px 9px;font-size:12px}
+.ba{background:0;border:1px solid #555;color:#c9c4b5;border-radius:12px;padding:4px 10px;font-size:12px}
 .item{background:#222426;border:1px solid #333;border-radius:9px;padding:6px 8px;margin-bottom:5px}
 .item.ok{border-color:#3d7a3d;background:#1a261a}
 .item.ok .nm{color:#8fbf8a}
 .top{display:flex;align-items:center}
-.ck{width:28px;height:28px;border:2px solid #777;border-radius:7px;margin-right:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:transparent;cursor:pointer}
+.ck{width:28px;height:28px;border:2px solid #777;border-radius:7px;margin-right:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:transparent}
 .ck.on{background:#3d7a3d;border-color:#3d7a3d;color:#fff}
 .bd{flex:1;min-width:0}
 .nm{font-size:13px;font-weight:560;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row{display:flex;align-items:center;margin-top:4px;flex-wrap:nowrap}
+.row{display:flex;align-items:center;margin-top:4px}
 .row label{font-size:9px;color:#666;margin:0 2px 0 0}
 .row input{margin-right:4px}
-.del{background:0;border:0;color:#b87a7a;font-size:14px;padding:0 2px;margin-left:auto;line-height:1}
+.del{background:0;border:0;color:#b87a7a;font-size:14px;padding:0 2px;margin-left:auto}
 .rc{border-color:#3f3d36}
 .rl{list-style:none;margin:0;padding:0}
 .rl li{display:flex;align-items:center;padding:6px 0;border-bottom:1px solid #2c2c2c}
@@ -57,12 +57,7 @@ input[type=text]{width:50px}
 .next .info b{color:#8fbf8a;font-size:14px}
 .next .info span{display:block;font-size:11px;color:#999;margin-top:1px}
 .btn-done{background:#3d7a3d;color:#fff;border:0;border-radius:8px;padding:7px 11px;font-size:13px;font-weight:600;flex-shrink:0;margin-left:8px}
-.bt{display:flex;margin-top:10px}
-.bt button{flex:1;border:0;border-radius:9px;padding:10px;font-size:13px;font-weight:560}
-.bt button+button{margin-left:6px}
-.bs{background:0;border:1px solid #444!important;color:#999}
-.bdg{background:0;border:1px solid #7a4545!important;color:#c08080}
-.mb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:40;align-items:flex-end;justify-content:center}
+.mb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:50;align-items:flex-end;justify-content:center}
 .mb.on{display:flex}
 .md{background:#222426;width:100%;max-width:480px;border-radius:12px 12px 0 0;padding:14px 12px 22px;border:1px solid #444;border-bottom:0}
 .md h3{margin:0 0 8px;font-size:15px;color:#e8e4d9}
@@ -79,9 +74,9 @@ input[type=text]{width:50px}
 <div class="w">
   <div class="head">
     <h1>Медкомиссия</h1>
-    <div class="head-btns">
+    <div class="hb">
       <button type="button" id="btnReload">↻</button>
-      <button type="button" id="btnResetTop">Сброс</button>
+      <button type="button" id="btnReset">Сброс</button>
     </div>
   </div>
   <div class="d">Пятница, 18 декабря 2026</div>
@@ -98,9 +93,9 @@ input[type=text]{width:50px}
   <div class="sh"><h2>Маршрут</h2></div>
   <div id="nx"></div>
   <div class="c rc">
-    <div class="l">Порядок (кто раньше закрывается)</div>
+    <div class="l">Кто раньше закрывается — выше</div>
     <ul class="rl" id="rt"></ul>
-    <p class="ht">Терапевт — всегда последний. Время = то, что вы указали.</p>
+    <p class="ht">Терапевт всегда последний среди врачей. Время = ваше.</p>
   </div>
 
   <div class="sh"><h2>Врачи</h2><button class="ba" type="button" id="ad">+ Врач</button></div>
@@ -111,367 +106,393 @@ input[type=text]{width:50px}
 
   <div class="sh"><h2>Финал</h2></div>
   <div id="fl"></div>
-
-  <div class="bt">
-    <button class="bs" type="button" id="rb">Обновить маршрут</button>
-    <button class="bdg" type="button" id="rs">Полный сброс</button>
-  </div>
 </div>
 
-<div class="mb" id="md">
+<div class="mb" id="modal">
   <div class="md">
-    <h3 id="mt">Добавить</h3>
-    <div class="r"><label>Название</label><input type="text" id="mn" placeholder="Гинеколог" style="width:100%"></div>
+    <h3 id="mtitle">Добавить</h3>
+    <div class="r"><label>Название</label><input type="text" id="mname" placeholder="Гинеколог" style="width:100%"></div>
     <div class="r" style="display:flex;gap:6px;align-items:flex-end">
-      <div><label>Каб.</label><input type="text" id="mc" placeholder="214" style="width:54px"></div>
-      <div><label>С</label><input type="time" id="ms" value="08:00"></div>
-      <div><label>До</label><input type="time" id="me" value="15:00"></div>
+      <div><label>Каб.</label><input type="text" id="mcab" placeholder="214" style="width:54px"></div>
+      <div><label>С</label><input type="time" id="mstart" value="08:00"></div>
+      <div><label>До</label><input type="time" id="mend" value="15:00"></div>
       <div><label>Мин</label><input type="number" id="mdur" value="15" min="5" max="90"></div>
     </div>
     <div class="mb2">
-      <button class="clb" type="button" id="mx">Отмена</button>
-      <button class="okb" type="button" id="mo">Добавить</button>
+      <button class="clb" type="button" id="mcancel">Отмена</button>
+      <button class="okb" type="button" id="mok">Добавить</button>
     </div>
   </div>
 </div>
 
 <script>
-(function(){
-/* запрет зума */
-document.addEventListener('gesturestart',function(e){e.preventDefault()},false);
-document.addEventListener('gesturechange',function(e){e.preventDefault()},false);
-document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
+(function () {
+  document.addEventListener('gesturestart', function (e) { e.preventDefault(); }, false);
+  document.addEventListener('gesturechange', function (e) { e.preventDefault(); }, false);
+  document.addEventListener('touchmove', function (e) {
+    if (e.touches && e.touches.length > 1) e.preventDefault();
+  }, { passive: false });
 
-var K='mk6';
-var DD=[
-  {id:'s',n:'Хирург',d:15},{id:'n',n:'Невролог',d:15},{id:'o',n:'Офтальмолог',d:15},
-  {id:'l',n:'ЛОР',d:15},{id:'dv',n:'Дерматовенеролог',d:15},{id:'p',n:'Психиатр',d:20},
-  {id:'na',n:'Нарколог',d:15},{id:'t',n:'Терапевт',d:20,th:1}
-];
-var DE=[
-  {id:'u',n:'Анализ мочи',d:10},{id:'b',n:'Анализ крови',d:10},{id:'f',n:'Флюорография',d:10},
-  {id:'e',n:'ЭКГ',d:15},{id:'g',n:'ЭЭГ',d:20}
-];
-var DF=[{id:'c',n:'Заключение',d:10}];
-var S={st:'08:00',i:{},cd:[],ce:[]};
-var addType='d';
+  var KEY = 'mk7';
+  var DOCS = [
+    { id: 's', n: 'Хирург', d: 15 },
+    { id: 'n', n: 'Невролог', d: 15 },
+    { id: 'o', n: 'Офтальмолог', d: 15 },
+    { id: 'l', n: 'ЛОР', d: 15 },
+    { id: 'dv', n: 'Дерматовенеролог', d: 15 },
+    { id: 'p', n: 'Психиатр', d: 20 },
+    { id: 'na', n: 'Нарколог', d: 15 },
+    { id: 't', n: 'Терапевт', d: 20, th: 1 }
+  ];
+  var EXAMS = [
+    { id: 'u', n: 'Анализ мочи', d: 10 },
+    { id: 'b', n: 'Анализ крови', d: 10 },
+    { id: 'f', n: 'Флюорография', d: 10 },
+    { id: 'e', n: 'ЭКГ', d: 15 },
+    { id: 'g', n: 'ЭЭГ', d: 20 }
+  ];
+  var FINAL = [{ id: 'c', n: 'Заключение', d: 10 }];
 
-function def(b){return{s:'08:00',e:'15:00',d:b.d||15,c:'',ok:false}}
+  var state = { st: '08:00', i: {}, cd: [], ce: [] };
+  var addType = 'd';
 
-function load(){
-  try{
-    var r=localStorage.getItem(K);
-    if(r){
-      var p=JSON.parse(r);
-      S.st=p.st||'08:00';
-      S.i=p.i||{};
-      S.cd=p.cd||[];
-      S.ce=p.ce||[];
+  function defItem(base) {
+    return { s: '08:00', e: '15:00', d: base.d || 15, c: '', ok: false };
+  }
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var p = JSON.parse(raw);
+        state.st = p.st || '08:00';
+        state.i = p.i || {};
+        state.cd = p.cd || [];
+        state.ce = p.ce || [];
+      }
+    } catch (e) {}
+    var all = DOCS.concat(EXAMS, FINAL, state.cd, state.ce);
+    for (var j = 0; j < all.length; j++) {
+      if (!state.i[all[j].id]) state.i[all[j].id] = defItem(all[j]);
     }
-  }catch(e){}
-  var all=DD.concat(DE,DF,S.cd,S.ce), j;
-  for(j=0;j<all.length;j++){
-    if(!S.i[all[j].id]) S.i[all[j].id]=def(all[j]);
-  }
-}
-
-function save(){
-  try{ localStorage.setItem(K, JSON.stringify(S)); }catch(e){}
-}
-
-function pt(t){
-  if(!t) return 0;
-  var p=String(t).split(':');
-  return (parseInt(p[0],10)||0)*60 + (parseInt(p[1],10)||0);
-}
-
-function gd(){ return DD.concat(S.cd); }
-function ge(){ return DE.concat(S.ce); }
-
-function ga(){
-  var L=[], d=gd(), e=ge(), i;
-  for(i=0;i<d.length;i++) L.push({id:d[i].id, n:d[i].n, d:d[i].d, t:'d', th:!!d[i].th, cu:!!d[i].cu});
-  for(i=0;i<e.length;i++) L.push({id:e[i].id, n:e[i].n, d:e[i].d, t:'e', cu:!!e[i].cu});
-  for(i=0;i<DF.length;i++) L.push({id:DF[i].id, n:DF[i].n, d:DF[i].d, t:'f'});
-  return L;
-}
-
-function buildRoute(){
-  var a=ga(), left=[], i, x, s;
-  for(i=0;i<a.length;i++){
-    s=S.i[a[i].id];
-    if(s && !s.ok) left.push(a[i]);
-  }
-  if(!left.length) return [];
-
-  var docs=[], ther=null, exams=[], fin=[];
-  for(i=0;i<left.length;i++){
-    x=left[i];
-    if(x.t==='f') fin.push(x);
-    else if(x.t==='e') exams.push(x);
-    else if(x.th) ther=x;
-    else docs.push(x);
   }
 
-  function byClose(a,b){
-    var ae=pt(S.i[a.id].e), be=pt(S.i[b.id].e);
-    if(ae!==be) return ae-be;
-    return (S.i[a.id].d||15) - (S.i[b.id].d||15);
-  }
-  docs.sort(byClose);
-  exams.sort(byClose);
-
-  var seq=exams.concat(docs);
-  if(ther) seq.push(ther);
-  for(i=0;i<fin.length;i++) seq.push(fin[i]);
-
-  var R=[];
-  for(i=0;i<seq.length;i++){
-    x=seq[i];
-    s=S.i[x.id];
-    R.push({
-      id: x.id,
-      n: x.n,
-      t: x.t,
-      win: (s.s||'08:00')+'–'+(s.e||'15:00'),
-      cab: s.c||'',
-      d: s.d || x.d || 15
-    });
-  }
-  return R;
-}
-
-function renderProgress(){
-  var a=ga(), done=0, i;
-  for(i=0;i<a.length;i++) if(S.i[a[i].id] && S.i[a[i].id].ok) done++;
-  var t=a.length;
-  document.getElementById('pc').textContent = (t ? Math.round(done/t*100) : 0) + '%';
-  document.getElementById('cn').textContent = done + ' из ' + t;
-}
-
-function renderRoute(){
-  var R=buildRoute();
-  var ul=document.getElementById('rt');
-  var nx=document.getElementById('nx');
-  var h='', i, r, tl;
-
-  if(!R.length){
-    ul.innerHTML = '<li class="em">Все пункты пройдены ✓</li>';
-    nx.innerHTML = '';
-    return;
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
   }
 
-  var f=R[0];
-  nx.innerHTML =
-    '<div class="next">'+
-      '<div class="info">Дальше → <b>'+f.n+(f.cab?' · каб. '+f.cab:'')+'</b>'+
-      '<span>'+f.win+' · ~'+f.d+' мин</span></div>'+
-      '<button class="btn-done" type="button" id="btnDoneNext" data-id="'+f.id+'">Пройдено</button>'+
-    '</div>';
-
-  for(i=0;i<R.length;i++){
-    r=R[i];
-    tl = r.t==='e' ? 'анализ' : (r.t==='f' ? 'финал' : 'врач');
-    h += '<li>'+
-      '<div class="n">'+(i+1)+'</div>'+
-      '<div class="ri">'+
-        '<div class="rn">'+r.n+(r.cab?' · '+r.cab:'')+'</div>'+
-        '<div class="rt">'+r.win+' · '+r.d+' мин</div>'+
-      '</div>'+
-      '<span class="bg">'+tl+'</span>'+
-    '</li>';
+  function toMin(t) {
+    if (!t) return 0;
+    var p = String(t).split(':');
+    return (parseInt(p[0], 10) || 0) * 60 + (parseInt(p[1], 10) || 0);
   }
-  ul.innerHTML = h;
-}
 
-function makeItem(x, parent){
-  var s = S.i[x.id] || def(x);
-  var div = document.createElement('div');
-  div.className = 'item' + (s.ok ? ' ok' : '');
-  div.setAttribute('data-id', x.id);
+  function allDocs() { return DOCS.concat(state.cd); }
+  function allExams() { return EXAMS.concat(state.ce); }
 
-  var delBtn = x.cu ? '<button class="del" type="button" data-act="del">×</button>' : '';
+  function allItems() {
+    var L = [], d = allDocs(), e = allExams(), i;
+    for (i = 0; i < d.length; i++) L.push({ id: d[i].id, n: d[i].n, d: d[i].d, t: 'd', th: !!d[i].th, cu: !!d[i].cu });
+    for (i = 0; i < e.length; i++) L.push({ id: e[i].id, n: e[i].n, d: e[i].d, t: 'e', cu: !!e[i].cu });
+    for (i = 0; i < FINAL.length; i++) L.push({ id: FINAL[i].id, n: FINAL[i].n, d: FINAL[i].d, t: 'f' });
+    return L;
+  }
 
-  div.innerHTML =
-    '<div class="top">'+
-      '<div class="ck'+(s.ok?' on':'')+'" data-act="toggle">'+(s.ok?'✓':'')+'</div>'+
-      '<div class="bd">'+
-        '<div class="nm">'+x.n+'</div>'+
-        '<div class="row">'+
-          '<label>каб</label><input type="text" data-f="c" value="'+(s.c||'')+'">'+
-          '<label>с</label><input type="time" data-f="s" value="'+(s.s||'08:00')+'">'+
-          '<label>до</label><input type="time" data-f="e" value="'+(s.e||'15:00')+'">'+
-          '<label>мин</label><input type="number" data-f="d" min="5" max="90" value="'+(s.d||15)+'">'+
-          delBtn+
-        '</div>'+
-      '</div>'+
-    '</div>';
+  function buildRoute() {
+    var items = allItems();
+    var left = [];
+    var i, x, s;
 
-  parent.appendChild(div);
-}
+    for (i = 0; i < items.length; i++) {
+      s = state.i[items[i].id];
+      if (s && !s.ok) left.push(items[i]);
+    }
+    if (!left.length) return [];
 
-function renderLists(){
-  var dEl=document.getElementById('dl');
-  var eEl=document.getElementById('el');
-  var fEl=document.getElementById('fl');
-  dEl.innerHTML=''; eEl.innerHTML=''; fEl.innerHTML='';
+    var docs = [], ther = null, exams = [], fin = [];
+    for (i = 0; i < left.length; i++) {
+      x = left[i];
+      if (x.t === 'f') fin.push(x);
+      else if (x.t === 'e') exams.push(x);
+      else if (x.th) ther = x;
+      else docs.push(x);
+    }
 
-  var docs=gd(), exams=ge(), i;
-  for(i=0;i<docs.length;i++) makeItem(docs[i], dEl);
-  for(i=0;i<exams.length;i++) makeItem(exams[i], eEl);
-  for(i=0;i<DF.length;i++) makeItem(DF[i], fEl);
-}
+    function byEnd(a, b) {
+      var ae = toMin(state.i[a.id].e);
+      var be = toMin(state.i[b.id].e);
+      if (ae !== be) return ae - be;
+      return (state.i[a.id].d || 15) - (state.i[b.id].d || 15);
+    }
 
-function fullRender(){
-  renderProgress();
-  renderRoute();
-  renderLists();
-}
+    exams.sort(byEnd);
+    docs.sort(byEnd);
 
-function doReset(){
-  if(!confirm('Сбросить все отметки, кабинеты и время?')) return;
-  try{ localStorage.removeItem(K); }catch(e){}
-  S = {st:'08:00', i:{}, cd:[], ce:[]};
-  load();
-  document.getElementById('st').value = '08:00';
-  fullRender();
-}
+    var seq = exams.concat(docs);
+    if (ther) seq.push(ther);
+    for (i = 0; i < fin.length; i++) seq.push(fin[i]);
 
-function showModal(type){
-  addType = type;
-  document.getElementById('mt').textContent = type==='d' ? 'Добавить врача' : 'Добавить анализ';
-  document.getElementById('mn').value = '';
-  document.getElementById('mc').value = '';
-  document.getElementById('ms').value = '08:00';
-  document.getElementById('me').value = '15:00';
-  document.getElementById('mdur').value = '15';
-  document.getElementById('md').className = 'mb on';
-}
+    var route = [];
+    for (i = 0; i < seq.length; i++) {
+      x = seq[i];
+      s = state.i[x.id];
+      route.push({
+        id: x.id,
+        n: x.n,
+        t: x.t,
+        win: (s.s || '08:00') + '–' + (s.e || '15:00'),
+        cab: s.c || '',
+        d: s.d || x.d || 15
+      });
+    }
+    return route;
+  }
 
-function hideModal(){
-  document.getElementById('md').className = 'mb';
-}
+  function renderProgress() {
+    var items = allItems(), done = 0, i;
+    for (i = 0; i < items.length; i++) {
+      if (state.i[items[i].id] && state.i[items[i].id].ok) done++;
+    }
+    var total = items.length;
+    document.getElementById('pc').textContent = (total ? Math.round(done / total * 100) : 0) + '%';
+    document.getElementById('cn').textContent = done + ' из ' + total;
+  }
 
-function uid(){ return 'x' + Date.now().toString(36); }
+  function renderRoute() {
+    var route = buildRoute();
+    var ul = document.getElementById('rt');
+    var nx = document.getElementById('nx');
+    var html = '', i, r, label;
 
-/* === События === */
+    if (!route.length) {
+      ul.innerHTML = '<li class="em">Все пункты пройдены ✓</li>';
+      nx.innerHTML = '';
+      return;
+    }
 
-document.getElementById('st').addEventListener('change', function(){
-  S.st = this.value;
-  save();
-  renderRoute();
-});
+    var first = route[0];
+    nx.innerHTML =
+      '<div class="next">' +
+        '<div class="info">Дальше → <b>' + first.n + (first.cab ? ' · каб. ' + first.cab : '') + '</b>' +
+        '<span>' + first.win + ' · ~' + first.d + ' мин</span></div>' +
+        '<button class="btn-done" type="button" data-done="' + first.id + '">Пройдено</button>' +
+      '</div>';
 
-document.getElementById('rb').addEventListener('click', function(){
-  renderRoute();
-});
+    for (i = 0; i < route.length; i++) {
+      r = route[i];
+      label = r.t === 'e' ? 'анализ' : (r.t === 'f' ? 'финал' : 'врач');
+      html += '<li>' +
+        '<div class="n">' + (i + 1) + '</div>' +
+        '<div class="ri">' +
+          '<div class="rn">' + r.n + (r.cab ? ' · ' + r.cab : '') + '</div>' +
+          '<div class="rt">' + r.win + ' · ' + r.d + ' мин</div>' +
+        '</div>' +
+        '<span class="bg">' + label + '</span>' +
+      '</li>';
+    }
+    ul.innerHTML = html;
+  }
 
-document.getElementById('rs').addEventListener('click', doReset);
-document.getElementById('btnResetTop').addEventListener('click', doReset);
-document.getElementById('btnReload').addEventListener('click', function(){
-  location.reload();
-});
+  function makeItem(x, parent) {
+    var s = state.i[x.id] || defItem(x);
+    var div = document.createElement('div');
+    div.className = 'item' + (s.ok ? ' ok' : '');
+    div.setAttribute('data-id', x.id);
 
-document.getElementById('ad').addEventListener('click', function(){ showModal('d'); });
-document.getElementById('ae').addEventListener('click', function(){ showModal('e'); });
-document.getElementById('mx').addEventListener('click', hideModal);
+    var del = x.cu ? '<button class="del" type="button" data-act="del">×</button>' : '';
 
-document.getElementById('mo').addEventListener('click', function(){
-  var name = document.getElementById('mn').value.replace(/^\s+|\s+$/g,'');
-  if(!name){ alert('Введите название'); return; }
-  var id = uid();
-  var obj = {id:id, n:name, d: parseInt(document.getElementById('mdur').value,10)||15, cu:1};
-  S.i[id] = {
-    s: document.getElementById('ms').value || '08:00',
-    e: document.getElementById('me').value || '15:00',
-    d: obj.d,
-    c: document.getElementById('mc').value || '',
-    ok: false
-  };
-  if(addType==='d') S.cd.push(obj); else S.ce.push(obj);
-  save();
-  hideModal();
-  fullRender();
-});
+    div.innerHTML =
+      '<div class="top">' +
+        '<div class="ck' + (s.ok ? ' on' : '') + '" data-act="toggle">' + (s.ok ? '✓' : '') + '</div>' +
+        '<div class="bd">' +
+          '<div class="nm">' + x.n + '</div>' +
+          '<div class="row">' +
+            '<label>каб</label><input type="text" data-f="c" value="' + (s.c || '') + '">' +
+            '<label>с</label><input type="time" data-f="s" value="' + (s.s || '08:00') + '">' +
+            '<label>до</label><input type="time" data-f="e" value="' + (s.e || '15:00') + '">' +
+            '<label>мин</label><input type="number" data-f="d" min="5" max="90" value="' + (s.d || 15) + '">' +
+            del +
+          '</div>' +
+        '</div>' +
+      '</div>';
 
-/* Клики: галочка, удаление, кнопка «Пройдено» */
-document.body.addEventListener('click', function(ev){
-  var t = ev.target;
+    parent.appendChild(div);
+  }
 
-  /* кнопка «Пройдено» у следующего */
-  if(t.id === 'btnDoneNext' || (t.getAttribute && t.getAttribute('data-id') && t.className.indexOf('btn-done') > -1)){
-    var nid = t.getAttribute('data-id');
-    if(nid && S.i[nid]){
-      S.i[nid].ok = true;
+  function renderLists() {
+    var dEl = document.getElementById('dl');
+    var eEl = document.getElementById('el');
+    var fEl = document.getElementById('fl');
+    dEl.innerHTML = '';
+    eEl.innerHTML = '';
+    fEl.innerHTML = '';
+
+    var docs = allDocs(), exams = allExams(), i;
+    for (i = 0; i < docs.length; i++) makeItem(docs[i], dEl);
+    for (i = 0; i < exams.length; i++) makeItem(exams[i], eEl);
+    for (i = 0; i < FINAL.length; i++) makeItem(FINAL[i], fEl);
+  }
+
+  function fullRender() {
+    renderProgress();
+    renderRoute();
+    renderLists();
+  }
+
+  function doReset() {
+    if (!confirm('Сбросить все данные?')) return;
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    state = { st: '08:00', i: {}, cd: [], ce: [] };
+    load();
+    document.getElementById('st').value = '08:00';
+    fullRender();
+  }
+
+  function openModal(type) {
+    addType = type;
+    document.getElementById('mtitle').textContent = type === 'd' ? 'Добавить врача' : 'Добавить анализ';
+    document.getElementById('mname').value = '';
+    document.getElementById('mcab').value = '';
+    document.getElementById('mstart').value = '08:00';
+    document.getElementById('mend').value = '15:00';
+    document.getElementById('mdur').value = '15';
+    document.getElementById('modal').className = 'mb on';
+  }
+
+  function closeModal() {
+    document.getElementById('modal').className = 'mb';
+  }
+
+  function uid() {
+    return 'x' + Date.now().toString(36);
+  }
+
+  /* ——— События ——— */
+
+  document.getElementById('st').addEventListener('change', function () {
+    state.st = this.value;
+    save();
+    renderRoute();
+  });
+
+  document.getElementById('btnReload').addEventListener('click', function () {
+    location.reload();
+  });
+
+  document.getElementById('btnReset').addEventListener('click', doReset);
+
+  document.getElementById('ad').addEventListener('click', function () {
+    openModal('d');
+  });
+
+  document.getElementById('ae').addEventListener('click', function () {
+    openModal('e');
+  });
+
+  document.getElementById('mcancel').addEventListener('click', closeModal);
+
+  document.getElementById('mok').addEventListener('click', function () {
+    var name = document.getElementById('mname').value.replace(/^\s+|\s+$/g, '');
+    if (!name) {
+      alert('Введите название');
+      return;
+    }
+    var id = uid();
+    var dur = parseInt(document.getElementById('mdur').value, 10) || 15;
+    var obj = { id: id, n: name, d: dur, cu: 1 };
+
+    state.i[id] = {
+      s: document.getElementById('mstart').value || '08:00',
+      e: document.getElementById('mend').value || '15:00',
+      d: dur,
+      c: document.getElementById('mcab').value || '',
+      ok: false
+    };
+
+    if (addType === 'd') state.cd.push(obj);
+    else state.ce.push(obj);
+
+    save();
+    closeModal();
+    fullRender();
+  });
+
+  /* клики: галочка, удаление, «Пройдено» */
+  document.body.addEventListener('click', function (ev) {
+    var t = ev.target;
+
+    /* кнопка Пройдено */
+    var doneId = t.getAttribute('data-done');
+    if (doneId) {
+      if (state.i[doneId]) {
+        state.i[doneId].ok = true;
+        save();
+        fullRender();
+      }
+      return;
+    }
+
+    var act = t.getAttribute('data-act');
+    if (!act) {
+      var p = t;
+      while (p && p !== document.body) {
+        if (p.getAttribute && p.getAttribute('data-act')) {
+          act = p.getAttribute('data-act');
+          t = p;
+          break;
+        }
+        p = p.parentNode;
+      }
+    }
+    if (!act) return;
+
+    var el = t;
+    while (el && !el.getAttribute('data-id')) el = el.parentNode;
+    if (!el) return;
+    var id = el.getAttribute('data-id');
+
+    if (act === 'toggle') {
+      state.i[id].ok = !state.i[id].ok;
+      save();
+      fullRender();
+    } else if (act === 'del') {
+      if (!confirm('Удалить?')) return;
+      delete state.i[id];
+      state.cd = state.cd.filter(function (x) { return x.id !== id; });
+      state.ce = state.ce.filter(function (x) { return x.id !== id; });
       save();
       fullRender();
     }
-    return;
-  }
+  });
 
-  var act = t.getAttribute('data-act');
+  /* изменение времени/кабинета — сразу перестраиваем маршрут */
+  function onFieldChange(ev) {
+    var t = ev.target;
+    var f = t.getAttribute('data-f');
+    if (!f) return;
 
-  /* если кликнули по тексту внутри .ck */
-  if(!act){
-    var p = t;
-    while(p && p !== document.body){
-      if(p.getAttribute && p.getAttribute('data-act')){
-        act = p.getAttribute('data-act');
-        t = p;
-        break;
-      }
-      p = p.parentNode;
-    }
-  }
+    var el = t;
+    while (el && !el.getAttribute('data-id')) el = el.parentNode;
+    if (!el) return;
 
-  if(!act) return;
+    var id = el.getAttribute('data-id');
+    var v = t.value;
 
-  var el = t;
-  while(el && !el.getAttribute('data-id')) el = el.parentNode;
-  if(!el) return;
-  var id = el.getAttribute('data-id');
+    if (f === 'd') v = Math.max(5, parseInt(v, 10) || 15);
 
-  if(act === 'toggle'){
-    S.i[id].ok = !S.i[id].ok;
+    state.i[id][f] = v;
     save();
-    fullRender();
-  } else if(act === 'del'){
-    if(!confirm('Удалить этот пункт?')) return;
-    delete S.i[id];
-    S.cd = S.cd.filter(function(x){ return x.id !== id; });
-    S.ce = S.ce.filter(function(x){ return x.id !== id; });
-    save();
-    fullRender();
+    renderRoute();   /* сортировка заново */
+    renderProgress();
   }
-});
 
-/* Изменение времени / кабинета / длительности — сразу в маршрут */
-document.body.addEventListener('change', function(ev){
-  var t = ev.target;
-  var f = t.getAttribute('data-f');
-  if(!f) return;
+  document.body.addEventListener('change', onFieldChange);
+  document.body.addEventListener('input', onFieldChange); /* для старых iPad / Safari */
 
-  var el = t;
-  while(el && !el.getAttribute('data-id')) el = el.parentNode;
-  if(!el) return;
-
-  var id = el.getAttribute('data-id');
-  var v = t.value;
-
-  if(f === 'd') v = Math.max(5, parseInt(v,10) || 15);
-
-  S.i[id][f] = v;
-  save();
-
-  /* сразу обновляем маршрут и прогресс */
-  renderRoute();
-  renderProgress();
-});
-
-/* старт */
-load();
-document.getElementById('st').value = S.st || '08:00';
-fullRender();
+  /* старт */
+  load();
+  document.getElementById('st').value = state.st || '08:00';
+  fullRender();
 })();
 </script>
 </body>
