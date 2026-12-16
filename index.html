@@ -1,1379 +1,1273 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>RAILWAY CONTROL</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MICASA</title>
 <style>
-/* ===== RESET & BASE ===== */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html, body {
-  height: 100%;
-  background: #1a1c1e;
-  color: #e8e6e3;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  font-size: 16px;
-  -webkit-text-size-adjust: 100%;
-  -webkit-tap-highlight-color: transparent;
-  overflow: hidden;
-}
-button {
-  font-family: inherit;
-  font-size: inherit;
-  border: none;
-  background: none;
-  color: inherit;
-  cursor: pointer;
-  -webkit-appearance: none;
-  appearance: none;
-}
-input {
-  font-family: inherit;
-  font-size: inherit;
-  -webkit-appearance: none;
-  appearance: none;
-  border-radius: 0;
-}
-ul { list-style: none; }
-
-/* ===== LAYOUT ===== */
-#app {
-  display: -webkit-flex;
-  display: flex;
-  -webkit-flex-direction: column;
-  flex-direction: column;
-  height: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  position: relative;
-}
-
-/* ===== HEADER ===== */
-.header {
-  -webkit-flex-shrink: 0;
-  flex-shrink: 0;
-  padding: 12px 16px;
-  background: #121416;
-  border-bottom: 1px solid #2a2d30;
-  display: -webkit-flex;
-  display: flex;
-  -webkit-align-items: center;
-  align-items: center;
-  -webkit-justify-content: space-between;
-  justify-content: space-between;
-  gap: 12px;
-}
-.header-left {
-  display: -webkit-flex;
-  display: flex;
-  -webkit-align-items: center;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-}
-.logo {
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: #c9b896;
-  white-space: nowrap;
-}
-.logo span {
-  color: #8a8e93;
-  font-weight: 400;
-  margin-left: 6px;
-  font-size: 11px;
-}
-.header-title {
-  font-size: 14px;
-  color: #b0b4b8;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.btn-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 8px;
-  background: #25282c;
-  display: -webkit-flex;
-  display: flex;
-  -webkit-align-items: center;
-  align-items: center;
-  -webkit-justify-content: center;
-  justify-content: center;
-  color: #c9b896;
-  font-size: 18px;
-  -webkit-flex-shrink: 0;
-  flex-shrink: 0;
-}
-.btn-icon:active { background: #32363b; }
-
-/* ===== SCREENS ===== */
-.screen {
-  display: none;
-  -webkit-flex: 1;
-  flex: 1;
-  -webkit-flex-direction: column;
-  flex-direction: column;
-  overflow: hidden;
-  min-height: 0;
-}
-.screen.active {
-  display: -webkit-flex;
-  display: flex;
-}
-
-/* ===== PARKS SCREEN ===== */
-.parks-grid {
-  -webkit-flex: 1;
-  flex: 1;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  padding: 16px;
-  display: -webkit-flex;
-  display: flex;
-  -webkit-flex-wrap: wrap;
-  flex-wrap: wrap;
-  gap: 12px;
-  -webkit-align-content: flex-start;
-  align-content: flex-start;
-}
-.park-card {
-  width: calc(50% - 6px);
-  min-height: 90px;
-  background: #222528;
-  border: 1px solid #2e3236;
-  border-radius: 10px;
-  padding: 16px;
-  display: -webkit-flex;
-  display: flex;
-  -webkit-flex-direction: column;
-  flex-direction: column;
-  -webkit-justify-content: center;
-  justify-content: center;
-  gap: 6px;
-  text-align: left;
-}
-.park-card:active { background: #2a2e32; border-color: #c9b896; }
-.park-card .name {
-  font-size: 15px;
-  font-weight: 600;
-  color: #e8e6e3;
-  line-height: 1.3;
-}
-.park-card .meta {
-  font-size: 12px;
-  color: #8a8e93;
-}
-@media (min-width: 600px) {
-  .park-card { width: calc(33.333% - 8px); }
-}
-
-/* ===== TRACKS SCREEN ===== */
-.tracks-list {
-  -webkit-flex: 1;
-  flex: 1;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  padding: 12px 16px 24px;
-}
-.track-row {
-  background: #222528;
-  border: 1px solid #2e3236;
-  border-radius: 10px;
-  padding: 14px 16px;
-  margin-bottom: 10px;
-  display: -webkit-flex;
-  display: flex;
-  -webkit-align-items: center;
-  align-items: center;
-  -webkit-justify-content: space-between;
-  justify-content: space-between;
-  gap: 12px;
-}
-.track-row:active { background: #2a2e32; border-color: #c9b896; }
-.track-row .left {
-  display: -webkit-flex;
-  display: flex;
-  -webkit-flex-direction: column;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-.track-row .num {
-  font-size: 16px;
-  font-weight: 600;
-  color: #e8e6e3;
-}
-.track-row .stats {
-  font-size: 12px;
-  color: #8a8e93;
-}
-.track-row .arrow {
-  color: #5a5e63;
-  font-size: 18px;
-  -webkit-flex-shrink: 0;
-  flex-shrink: 0;
-}
-
-/* ===== PATH SCREEN ===== */
-.path-header {
-  -webkit-flex-shrink: 0;
-  flex-shrink: 0;
-  padding: 10px 16px;
-  background: #1e2124;
-  border-bottom: 1px solid #2a2d30;
-  display: -webkit-flex;
-  display: flex;
-  -webkit-flex-wrap: wrap;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  -webkit-align-items: center;
-  align-items: center;
-}
-.path-stats {
-  display: -webkit-flex;
-  display: flex;
-  -webkit-flex-wrap: wrap;
-  flex-wrap: wrap;
-  gap: 8px 14px;
-  font-size: 12px;
-  color: #9a9eA3;
-}
-.path-stats b {
-  color: #e8e6e3;
-  font-weight: 600;
-}
-.path-actions {
-  margin-left: auto;
-  display: -webkit-flex;
-  display: flex;
-  gap: 8px;
-}
-.btn-sm {
-  padding: 8px 12px;
-  border-radius: 8px;
-  background: #25282c;
-  font-size: 12px;
-  color: #c9b896;
-  white-space: nowrap;
-}
-.btn-sm:active { background: #32363b; }
-.btn-sm.danger { color: #d4a0a0; }
-
-/* Sequence area */
-.sequence-wrap {
-  -webkit-flex: 1;
-  flex: 1;
-  overflow: hidden;
-  display: -webkit-flex;
-  display: flex;
-  -webkit-flex-direction: column;
-  flex-direction: column;
-  min-height: 0;
-  position: relative;
-}
-.sequence-label {
-  -webkit-flex-shrink: 0;
-  flex-shrink: 0;
-  padding: 8px 16px 4px;
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  color: #6a6e73;
-  text-transform: uppercase;
-}
-.sequence-scroll {
-  -webkit-flex: 1;
-  flex: 1;
-  overflow-x: auto;
-  overflow-y: hidden;
-  -webkit-overflow-scrolling: touch;
-  padding: 8px 16px 20px;
-  display: -webkit-flex;
-  display: flex;
-  -webkit-align-items: center;
-  align-items: center;
-  min-height: 100px;
-}
-.sequence {
-  display: -webkit-flex;
-  display: flex;
-  -webkit-align-items: center;
-  align-items: center;
-  gap: 8px;
-  min-height: 72px;
-  padding-right: 24px;
-}
-.seq-empty {
-  color: #5a5e63;
-  font-size: 14px;
-  padding: 20px 0;
-  white-space: nowrap;
-}
-
-/* Sequence items */
-.seq-item {
-  -webkit-flex-shrink: 0;
-  flex-shrink: 0;
-  min-width: 64px;
-  height: 64px;
-  border-radius: 10px;
-  display: -webkit-flex;
-  display: flex;
-  -webkit-flex-direction: column;
-  flex-direction: column;
-  -webkit-align-items: center;
-  align-items: center;
-  -webkit-justify-content: center;
-  justify-content: center;
-  gap: 2px;
-  font-size: 13px;
-  font-weight: 600;
-  position: relative;
-  border: 2px solid transparent;
-  padding: 4px 8px;
-}
-.seq-item.wagon {
-  background: #2e3236;
-  color: #d0d4d8;
-  border-color: #3a3e42;
-}
-.seq-item.shoe {
-  background: #3a3428;
-  color: #d4c4a0;
-  border-color: #5a4e38;
-}
-.seq-item.clamp {
-  background: #283538;
-  color: #a0c4c8;
-  border-color: #385058;
-}
-.seq-item .side {
-  font-size: 10px;
-  font-weight: 500;
-  opacity: 0.85;
-}
-.seq-item.selected {
-  box-shadow: 0 0 0 2px #c9b896;
-}
-.seq-arrow {
-  color: #4a4e53;
-  font-size: 14px;
-  -webkit-flex-shrink: 0;
-  flex-shrink: 0;
-}
-
-/* Bottom panel */
-.bottom-panel {
-  -webkit-flex-shrink: 0;
-  flex-shrink: 0;
-  background: #121416;
-  border-top: 1px solid #2a2d30;
-  padding: 12px 16px 16px;
-  max-height: 55%;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-}
-
-/* Tabs */
-.tabs {
-  display: -webkit-flex;
-  display: flex;
-  gap: 6px;
-  margin-bottom: 12px;
-}
-.tab {
-  -webkit-flex: 1;
-  flex: 1;
-  padding: 10px 8px;
-  border-radius: 8px;
-  background: #222528;
-  font-size: 13px;
-  font-weight: 600;
-  color: #8a8e93;
-  text-align: center;
-}
-.tab.active {
-  background: #2e3236;
-  color: #c9b896;
-}
-.tab:active { background: #32363b; }
-
-/* Wagon count */
-.wagon-setup {
-  display: -webkit-flex;
-  display: flex;
-  -webkit-align-items: center;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 12px;
-  -webkit-flex-wrap: wrap;
-  flex-wrap: wrap;
-}
-.wagon-setup label {
-  font-size: 13px;
-  color: #9a9eA3;
-}
-.wagon-setup input {
-  width: 72px;
-  padding: 10px 12px;
-  background: #25282c;
-  border: 1px solid #3a3e42;
-  border-radius: 8px;
-  color: #e8e6e3;
-  text-align: center;
-  font-size: 16px;
-  font-weight: 600;
-}
-.wagon-setup input:focus {
-  outline: none;
-  border-color: #c9b896;
-}
-.btn-apply {
-  padding: 10px 16px;
-  background: #3a3428;
-  color: #d4c4a0;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 600;
-}
-.btn-apply:active { background: #4a4438; }
-
-/* Side selector */
-.side-row {
-  display: -webkit-flex;
-  display: flex;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-.side-btn {
-  -webkit-flex: 1;
-  flex: 1;
-  padding: 10px;
-  border-radius: 8px;
-  background: #222528;
-  font-size: 13px;
-  color: #8a8e93;
-  text-align: center;
-  border: 1px solid transparent;
-}
-.side-btn.active {
-  background: #2e3236;
-  color: #c9b896;
-  border-color: #5a4e38;
-}
-.side-btn:active { background: #32363b; }
-
-/* Number grid */
-.num-grid {
-  display: -webkit-flex;
-  display: flex;
-  -webkit-flex-wrap: wrap;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.num-btn {
-  width: calc(20% - 7px);
-  min-width: 52px;
-  height: 48px;
-  border-radius: 8px;
-  background: #25282c;
-  font-size: 15px;
-  font-weight: 600;
-  color: #c8ccd0;
-  display: -webkit-flex;
-  display: flex;
-  -webkit-align-items: center;
-  align-items: center;
-  -webkit-justify-content: center;
-  justify-content: center;
-}
-.num-btn:active { background: #3a3e42; }
-.num-btn.used {
-  opacity: 0.35;
-  pointer-events: none;
-}
-.num-btn.shoe-style { color: #d4c4a0; }
-.num-btn.clamp-style { color: #a0c4c8; }
-
-/* Item actions when selected */
-.item-actions {
-  display: none;
-  -webkit-flex-wrap: wrap;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px solid #2a2d30;
-}
-.item-actions.visible {
-  display: -webkit-flex;
-  display: flex;
-}
-.item-actions .btn-act {
-  padding: 10px 14px;
-  border-radius: 8px;
-  background: #25282c;
-  font-size: 13px;
-  color: #c9b896;
-}
-.item-actions .btn-act:active { background: #32363b; }
-.item-actions .btn-act.danger { color: #d4a0a0; }
-
-/* ===== MODAL ===== */
-.modal-overlay {
-  display: none;
-  position: fixed;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(0,0,0,0.7);
-  z-index: 100;
-  -webkit-align-items: center;
-  align-items: center;
-  -webkit-justify-content: center;
-  justify-content: center;
-  padding: 20px;
-}
-.modal-overlay.visible {
-  display: -webkit-flex;
-  display: flex;
-}
-.modal {
-  background: #1e2124;
-  border: 1px solid #2e3236;
-  border-radius: 12px;
-  padding: 20px;
-  width: 100%;
-  max-width: 360px;
-  max-height: 80%;
-  overflow-y: auto;
-}
-.modal h3 {
-  font-size: 16px;
-  margin-bottom: 12px;
-  color: #e8e6e3;
-}
-.modal p {
-  font-size: 14px;
-  color: #9a9eA3;
-  margin-bottom: 16px;
-  line-height: 1.4;
-}
-.modal-btns {
-  display: -webkit-flex;
-  display: flex;
-  gap: 10px;
-  -webkit-justify-content: flex-end;
-  justify-content: flex-end;
-}
-.modal-btns button {
-  padding: 10px 18px;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 600;
-}
-.modal-btns .cancel {
-  background: #25282c;
-  color: #9a9eA3;
-}
-.modal-btns .confirm {
-  background: #3a3428;
-  color: #d4c4a0;
-}
-.modal-btns .confirm.danger {
-  background: #3a2828;
-  color: #d4a0a0;
-}
-
-/* Backup panel */
-.backup-area {
-  margin-top: 12px;
-}
-.backup-area textarea {
-  width: 100%;
-  height: 100px;
-  background: #121416;
-  border: 1px solid #2e3236;
-  border-radius: 8px;
-  color: #c8ccd0;
-  padding: 10px;
-  font-size: 11px;
-  font-family: monospace;
-  resize: none;
-  margin-bottom: 10px;
-}
-.backup-btns {
-  display: -webkit-flex;
-  display: flex;
-  gap: 8px;
-  -webkit-flex-wrap: wrap;
-  flex-wrap: wrap;
-}
-
-/* Park summary */
-.park-summary {
-  -webkit-flex-shrink: 0;
-  flex-shrink: 0;
-  padding: 10px 16px;
-  background: #1e2124;
-  border-bottom: 1px solid #2a2d30;
-  font-size: 12px;
-  color: #8a8e93;
-  display: -webkit-flex;
-  display: flex;
-  -webkit-flex-wrap: wrap;
-  flex-wrap: wrap;
-  gap: 8px 14px;
-}
-.park-summary b { color: #e8e6e3; }
-
-/* Footer hint */
-.footer-hint {
-  -webkit-flex-shrink: 0;
-  flex-shrink: 0;
-  padding: 8px 16px;
-  font-size: 11px;
-  color: #5a5e63;
-  text-align: center;
-  background: #121416;
-  border-top: 1px solid #2a2d30;
-}
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #000; color: #f2f2f2; font-family: Manrope, ui-sans-serif, system-ui, sans-serif; }
+  canvas.face { position: fixed; inset: 0; width: 100%; height: 100%; height: 100dvh; touch-action: none; object-fit: contain; }
+  .top { position: fixed; top: 1rem; left: 1rem; z-index: 2; pointer-events: none; max-width: 70vw; }
+  .top b { display: block; letter-spacing: 0.18em; font-size: 12px; font-weight: 500; pointer-events: auto; cursor: pointer; }
+  .top span { display: block; color: #8d8d8d; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gear, .panel button, .chip { font: inherit; color: inherit; cursor: pointer; }
+  .gear { position: fixed; top: 0; right: 0; z-index: 6; width: min(58vw, 16rem); height: 6.75rem; border: 0; background: transparent; color: transparent; opacity: 0; }
+  .gear.open { pointer-events: none; }
+  @media (orientation: landscape) and (max-height: 520px) { .gear { width: min(46vw, 14rem); height: 3.4rem; } }
+  .gear:focus-visible { opacity: 1; color: #f2f2f2; outline: 1px solid #f2f2f2; }
+  .back { display: none; position: fixed; inset: 0; z-index: 3; border: 0; padding: 0; background: transparent; }
+  .back.show { display: block; }
+  .panel { position: fixed; top: .65rem; right: .65rem; width: min(17.75rem, calc(100% - 1.3rem)); max-height: calc(100dvh - 1.3rem); height: auto; overflow: auto; background: #070707; border: 1px solid #242424; transform: translateX(calc(100% + 1.2rem)); transition: transform .2s ease; display: flex; flex-direction: column; z-index: 4; }
+  .panel.open { transform: none; }
+  .head, .body { padding: .5rem .6rem; }
+  .head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #242424; position: sticky; top: 0; background: #070707; z-index: 1; }
+  .body { overflow: visible; display: flex; flex-direction: column; gap: .4rem; }
+  .card { border: 1px solid #242424; background: #101010; padding: .45rem .5rem; display: flex; flex-direction: column; gap: .35rem; }
+  .card h3, summary, .note { margin: 0; color: #8d8d8d; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+  .note { letter-spacing: 0; text-transform: none; font-size: 12px; line-height: 1.35; }
+  .note:empty { display: none; }
+  summary { cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  .preview { display: none; }
+  .chip, .btn, .field { border: 1px solid #242424; background: #000; color: #f2f2f2; min-height: 1.7rem; font-size: 12px; }
+  .acts button.on, .chip.on, .btn.on { background: #f2f2f2; color: #000; }
+  .acts, .chips { display: flex; flex-wrap: wrap; gap: .3rem; }
+  .acts { display: grid; grid-template-columns: 1fr 1fr; }
+  #pace.acts { grid-template-columns: 1fr 1fr 1fr; }
+  #moods { display: grid; grid-template-columns: 1fr 1fr; }
+  #moods .chip, .acts .btn { width: 100%; }
+  .row { display: flex; justify-content: space-between; gap: .4rem; align-items: center; min-height: 2rem; font-size: 13px; }
+  .row input[type="checkbox"] { width: 1.05rem; height: 1.05rem; margin: 0; accent-color: #f2f2f2; }
+  .swatches { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: .35rem; }
+  .swatches label { display: flex; flex-direction: column; align-items: stretch; gap: .2rem; font-size: 11px; color: #8d8d8d; text-align: center; }
+  .swatches input { appearance: none; -webkit-appearance: none; width: 100%; height: 1.65rem; padding: 0; border: 1px solid #8d8d8d; background: transparent; box-sizing: border-box; display: block; }
+  .swatches input::-webkit-color-swatch-wrapper { padding: 0; }
+  .swatches input::-webkit-color-swatch, .swatches input::-moz-color-swatch { border: 0; }
+  .range { display: grid; grid-template-columns: 7.35rem minmax(0, 1fr) 1.35rem; align-items: center; column-gap: .55rem; min-height: 2rem; }
+  .range span { white-space: nowrap; line-height: 1; }
+  .range b { text-align: right; font-weight: 550; font-variant-numeric: tabular-nums; line-height: 1; }
+  input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 14px; margin: 0; padding: 0; background: transparent; }
+  input[type="range"]::-webkit-slider-runnable-track { height: 2px; background: #8a8a8a; }
+  input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -6px; border: 0; border-radius: 50%; background: #f2f2f2; }
+  input[type="range"]::-moz-range-track { height: 2px; background: #8a8a8a; border: 0; }
+  input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: #f2f2f2; }
+  .row input[type="checkbox"] { appearance: none; -webkit-appearance: none; width: 36px; height: 20px; margin: 0; border: 1px solid #3a3a3a; border-radius: 999px; background: #1a1a1a; position: relative; flex: none; }
+  .row input[type="checkbox"]::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 999px; background: #8d8d8d; }
+  .row input[type="checkbox"]:checked { background: #f2f2f2; border-color: #f2f2f2; }
+  .row input[type="checkbox"]:checked::after { transform: translateX(16px); background: #000; }
+  .btn { padding: .3rem .4rem; }
+  .field { width: 100%; padding: .35rem .45rem; }
+  .lab { width: 100%; height: 5.6rem; background: #000; border: 1px solid #242424; display: block; object-fit: contain; }
+  .labnav { display: grid; grid-template-columns: auto 1fr auto; gap: .3rem; align-items: center; }
+  .close { width: 1.8rem; height: 1.8rem; border: 1px solid #242424; background: #070707; color: #f2f2f2; }
+  @media (max-width: 800px) {
+    .panel { left: .65rem; width: auto; max-height: 42dvh; }
+    .back.show { background: rgb(0 0 0 / 0.28); }
+  }
 </style>
 </head>
 <body>
-<div id="app">
-  <!-- HEADER -->
-  <div class="header">
-    <div class="header-left">
-      <button class="btn-icon" id="btnBack" style="display:none;" title="Назад">←</button>
-      <div>
-        <div class="logo">RAILWAY CONTROL <span>LOCAL</span></div>
-        <div class="header-title" id="headerTitle">Выбор парка</div>
+<canvas class="face" id="face" aria-label="MICASA"></canvas>
+<button class="back" id="back" type="button" aria-label="Закрыть настройки"></button>
+<div class="top"><b id="nm">MICASA</b><span id="st">спокойствие · наблюдает</span></div>
+<button class="gear" id="open" type="button" aria-label="Настройки"></button>
+<aside class="panel" id="panel" data-mark="MICASA-FULL">
+  <div class="head"><strong>Настройки</strong><button class="close" id="close" type="button" aria-label="Закрыть">×</button></div>
+  <div class="body">
+    <section class="card"><input class="field" id="name" maxlength="16" aria-label="Имя" /></section>
+    <section class="card">
+      <h3>Цвет</h3>
+      <div class="swatches">
+        <label>Фон<input id="bg" type="color" /></label>
+        <label>Сетка<input id="gridInk" type="color" /></label>
+        <label>Лицо<input id="ink" type="color" /></label>
       </div>
-    </div>
-    <button class="btn-icon" id="btnMenu" title="Меню">☰</button>
+      <div class="range"><span>Кружки лица</span><input id="inkSize" type="range" min="1" max="10" step="1" aria-label="Кружки лица" /><b id="inkSizeL">5</b></div>
+      <div class="range"><span>Кружки сетки</span><input id="gridSize" type="range" min="1" max="10" step="1" aria-label="Кружки сетки" /><b id="gridSizeL">2</b></div>
+      <label class="row"><span>Сетка</span><input id="grid" type="checkbox" /></label>
+      <label class="row"><span>Квадратики</span><input id="squares" type="checkbox" /></label>
+    </section>
+    <section class="card">
+      <h3>Настроение</h3>
+      <div class="chips" id="moods">
+        <button class="chip" type="button" data-tone="calm">спокойствие</button>
+        <button class="chip" type="button" data-tone="anger">злость</button>
+        <button class="chip" type="button" data-tone="joy">радость</button>
+        <button class="chip" type="button" data-tone="sad">грусть</button>
+      </div>
+      <p class="note" id="holdnote"></p>
+    </section>
+    <section class="card">
+      <h3>Живость</h3>
+      <div class="acts" id="pace">
+        <button class="btn" type="button" data-a="0.7">Тише</button>
+        <button class="btn" type="button" data-a="1.2">Цветок</button>
+        <button class="btn" type="button" data-a="1.65">Живее</button>
+      </div>
+      <label class="row"><span>Сама засыпает</span><input id="sleep" type="checkbox" /></label>
+      <label class="row"><span>Мысли</span><input id="thoughts" type="checkbox" /></label>
+      <label class="row"><span>Тихие звуки</span><input id="sound" type="checkbox" /></label>
+      <label class="row"><span>Гляделки</span><input id="games" type="checkbox" /></label>
+      <label class="row"><span>Камера</span><input id="camera" type="checkbox" /></label>
+      <label class="row"><span>Музыка</span><input id="music" type="checkbox" /></label>
+      <p class="note" id="extra"></p>
+    </section>
+    <details class="card">
+      <summary>Тестирование</summary>
+      <canvas class="lab" id="labcv" width="320" height="140" aria-label="Проверка на маленьком экране"></canvas>
+      <div class="chips" id="labtabs">
+        <button class="chip" type="button" data-tab="mood">Эмоции</button>
+        <button class="chip" type="button" data-tab="music">Музыка</button>
+        <button class="chip" type="button" data-tab="sky">Мир</button>
+        <button class="chip" type="button" data-tab="anim">Анимации</button>
+      </div>
+      <div class="labnav">
+        <button class="chip" type="button" id="labprev" aria-label="Предыдущая">←</button>
+        <select id="labpick" class="field" aria-label="Выбор проверки"></select>
+        <button class="chip" type="button" id="labnext" aria-label="Следующая">→</button>
+      </div>
+      <p class="note" id="labnote"></p>
+    </details>
+    <details class="card">
+      <summary>Память</summary>
+      <p class="note" id="mem"></p>
+      <div class="acts">
+        <button class="btn" id="exp" type="button">Экспорт</button>
+        <button class="btn" id="imp" type="button">Импорт</button>
+        <button class="btn" id="rst" type="button">Сброс</button>
+        <button class="btn" id="html" type="button">Код HTML</button>
+      </div>
+      <input id="file" type="file" accept="application/json" hidden />
+    </details>
   </div>
-
-  <!-- SCREEN: PARKS -->
-  <div class="screen active" id="screenParks">
-    <div class="parks-grid" id="parksGrid"></div>
-    <div class="footer-hint">Вспомогательный инструмент визуального учёта · Данные хранятся только на устройстве</div>
-  </div>
-
-  <!-- SCREEN: TRACKS -->
-  <div class="screen" id="screenTracks">
-    <div class="park-summary" id="parkSummary"></div>
-    <div class="tracks-list" id="tracksList"></div>
-  </div>
-
-  <!-- SCREEN: PATH -->
-  <div class="screen" id="screenPath">
-    <div class="path-header">
-      <div class="path-stats" id="pathStats"></div>
-      <div class="path-actions">
-        <button class="btn-sm" id="btnClearPath">Очистить путь</button>
-      </div>
-    </div>
-    <div class="sequence-wrap">
-      <div class="sequence-label">Последовательность объектов</div>
-      <div class="sequence-scroll">
-        <div class="sequence" id="sequence"></div>
-      </div>
-    </div>
-    <div class="bottom-panel">
-      <div class="tabs">
-        <button class="tab active" data-tab="wagons">Вагоны</button>
-        <button class="tab" data-tab="shoes">Башмаки</button>
-        <button class="tab" data-tab="clamps">Скобы</button>
-      </div>
-
-      <!-- WAGONS TAB -->
-      <div id="tabWagons">
-        <div class="wagon-setup">
-          <label>Количество вагонов:</label>
-          <input type="number" id="wagonCount" min="0" max="200" value="0" inputmode="numeric">
-          <button class="btn-apply" id="btnApplyWagons">Применить</button>
-        </div>
-        <div class="num-grid" id="wagonGrid"></div>
-      </div>
-
-      <!-- SHOES TAB -->
-      <div id="tabShoes" style="display:none;">
-        <div class="side-row">
-          <button class="side-btn active" data-side="even">Чётная сторона</button>
-          <button class="side-btn" data-side="odd">Нечётная сторона</button>
-        </div>
-        <div class="num-grid" id="shoeGrid"></div>
-      </div>
-
-      <!-- CLAMPS TAB -->
-      <div id="tabClamps" style="display:none;">
-        <div class="side-row">
-          <button class="side-btn active" data-side="even">Чётная сторона</button>
-          <button class="side-btn" data-side="odd">Нечётная сторона</button>
-        </div>
-        <div class="num-grid" id="clampGrid"></div>
-      </div>
-
-      <!-- Item actions (when selected) -->
-      <div class="item-actions" id="itemActions">
-        <button class="btn-act" id="btnMoveLeft">← Влево</button>
-        <button class="btn-act" id="btnMoveRight">Вправо →</button>
-        <button class="btn-act danger" id="btnDeleteItem">Удалить</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- MODAL -->
-<div class="modal-overlay" id="modal">
-  <div class="modal">
-    <h3 id="modalTitle">Подтверждение</h3>
-    <p id="modalText"></p>
-    <div id="modalExtra"></div>
-    <div class="modal-btns">
-      <button class="cancel" id="modalCancel">Отмена</button>
-      <button class="confirm" id="modalConfirm">Подтвердить</button>
-    </div>
-  </div>
-</div>
-
+</aside>
 <script>
-(function () {
-  'use strict';
-
-  /* ===== CONSTANTS ===== */
-  var PARKS = [
-    { id: 'even_pass', name: 'Чётный пассажирский парк' },
-    { id: 'odd_pass', name: 'Нечётный пассажирский парк' },
-    { id: 'north', name: 'Северный парк' },
-    { id: 'south', name: 'Южный парк' },
-    { id: 'west', name: 'Западный парк' },
-    { id: 'gornozavod', name: 'Горнозаводской парк' }
-  ];
-  var TRACK_COUNT = 8;
-  var SHOE_MAX = 10;
-  var CLAMP_MAX = 10;
-  var STORAGE_KEY = 'railway_control_v1';
-
-  /* ===== STATE ===== */
-  var state = {
-    parks: {},
-    currentPark: null,
-    currentTrack: null,
-    selectedIdx: -1,
-    activeTab: 'wagons',
-    shoeSide: 'even',
-    clampSide: 'even'
+const BOOT = /*BOOT-START*/{"settings":{"grid":true,"sleep":true,"games":true,"speed":1,"whispers":true,"thoughts":true,"sound":false,"music":false,"camera":false,"squares":false,"name":"MICASA","bg":"#000000","ink":"#f4f4f4","gridInk":"#2c2c2c","dot":1,"inkSize":5,"gridSize":2,"activity":1.2},"memory":{"v":1,"name":"MICASA","traits":{"affection":42,"offense":6,"curiosity":52,"shyness":30},"drives":{"mood":57.70000000000002,"energy":71.88000000000002,"fatigue":16.239999999999995,"offense":5.928000000000003,"curiosity":52,"affection":42,"boredom":8.1},"episodes":[{"t":1797414467092,"kind":"arrive","note":"MICASA открыла глаза"}],"touches":0,"pets":0,"pokes":0,"born":1797414467091,"seen":1797414472450,"visits":1,"misses":0,"streak":0,"rude":0,"holdTone":"calm","holdUntil":0,"skyNext":{"ufo":1797440387091,"meteor":1797497987091,"rain":1797555587091,"snow":1797613187091,"wind":1797670787091,"flood":1797728387091}}}/*BOOT-END*/;
+const LAB = {"music":[{"id":"hop","name":"Прыжки"},{"id":"sway","name":"Качание"},{"id":"spring","name":"Пружина"},{"id":"orbit","name":"Круг"},{"id":"glide","name":"Скольжение"},{"id":"teleport","name":"Телепорт"},{"id":"sparks","name":"Искры"},{"id":"hearts","name":"Сердца"},{"id":"shiver","name":"Дрожь"},{"id":"rise","name":"Подъём"},{"id":"rush","name":"Рывок"},{"id":"bloom","name":"Цветение"},{"id":"widen","name":"Шире"},{"id":"crosses","name":"Крестики"},{"id":"ripple","name":"Круги"},{"id":"halo","name":"Ореол"},{"id":"diamond","name":"Ромб"},{"id":"burst","name":"Вспышка"},{"id":"wave","name":"Волна"},{"id":"zigzag","name":"Зигзаг"},{"id":"ladder","name":"Лесенка"},{"id":"twins","name":"Пара"},{"id":"pulse","name":"Пульс"},{"id":"sparkle","name":"Россыпь"},{"id":"sweep","name":"Прочёс"},{"id":"square","name":"Квадрат"},{"id":"drops","name":"Капли"},{"id":"spin","name":"Вертушка"},{"id":"echo","name":"Эхо"},{"id":"flare","name":"Лучи"},{"id":"stairs","name":"Ступени"},{"id":"comet","name":"Комета"}],"sky":[{"id":"ufo","name":"НЛО"},{"id":"meteor","name":"Метеор"},{"id":"rain","name":"Дождь"},{"id":"snow","name":"Снег"},{"id":"wind","name":"Ветер"},{"id":"flood","name":"Потоп"}],"anims":[{"id":"blink","name":"Моргание","emotion":"спокойствие","frames":[{"t":0,"lid":0,"lidL":null,"lidR":null,"gaze":null},{"t":160,"lid":1,"lidL":null,"lidR":null,"gaze":null},{"t":320,"lid":2,"lidL":null,"lidR":null,"gaze":null},{"t":544,"lid":2,"lidL":null,"lidR":null,"gaze":null},{"t":704,"lid":1,"lidL":null,"lidR":null,"gaze":null},{"t":864,"lid":0,"lidL":null,"lidR":null,"gaze":null}]},{"id":"blink-slow","name":"Медленное моргание","emotion":"покой","frames":[{"t":0,"lid":0,"lidL":null,"lidR":null,"gaze":null},{"t":120,"lid":1,"lidL":null,"lidR":null,"gaze":null},{"t":240,"lid":2,"lidL":null,"lidR":null,"gaze":null},{"t":408,"lid":2,"lidL":null,"lidR":null,"gaze":null},{"t":528,"lid":1,"lidL":null,"lidR":null,"gaze":null},{"t":648,"lid":0,"lidL":null,"lidR":null,"gaze":null}]},{"id":"blink-double","name":"Двойное моргание","emotion":"спокойствие","frames":[{"t":0,"lid":0,"lidL":null,"lidR":null,"gaze":null},{"t":130,"lid":1,"lidL":null,"lidR":null,"gaze":null},{"t":260,"lid":2,"lidL":null,"lidR":null,"gaze":null},{"t":442,"lid":2,"lidL":null,"lidR":null,"gaze":null},{"t":572,"lid":1,"lidL":null,"lidR":null,"gaze":null},{"t":702,"lid":0,"lidL":null,"lidR":null,"gaze":null},{"t":820,"lid":1,"lidL":null,"lidR":null,"gaze":null},{"t":980,"lid":2,"lidL":null,"lidR":null,"gaze":null},{"t":1220,"lid":1,"lidL":null,"lidR":null,"gaze":null},{"t":1380,"lid":0,"lidL":null,"lidR":null,"gaze":null}]},{"id":"wink-l","name":"Подмигивание","emotion":"игривость","frames":[{"t":0,"lid":null,"lidL":0,"lidR":null,"gaze":null},{"t":80,"lid":null,"lidL":1,"lidR":null,"gaze":null},{"t":160,"lid":null,"lidL":2,"lidR":null,"gaze":null},{"t":520,"lid":null,"lidL":2,"lidR":null,"gaze":null},{"t":600,"lid":null,"lidL":1,"lidR":null,"gaze":null},{"t":700,"lid":null,"lidL":0,"lidR":null,"gaze":null}]},{"id":"wink-r","name":"Подмигивание","emotion":"хитрость","frames":[{"t":0,"lid":null,"lidL":null,"lidR":0,"gaze":null},{"t":80,"lid":null,"lidL":null,"lidR":1,"gaze":null},{"t":160,"lid":null,"lidL":null,"lidR":2,"gaze":null},{"t":520,"lid":null,"lidL":null,"lidR":2,"gaze":null},{"t":600,"lid":null,"lidL":null,"lidR":1,"gaze":null},{"t":700,"lid":null,"lidL":null,"lidR":0,"gaze":null}]},{"id":"look-l","name":"Взгляд влево","emotion":"внимание","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]},{"t":160,"lid":null,"lidL":null,"lidR":null,"gaze":[-2,0]},{"t":1400,"lid":null,"lidL":null,"lidR":null,"gaze":[-2,0]},{"t":1680,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]}]},{"id":"look-r","name":"Взгляд вправо","emotion":"внимание","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]},{"t":160,"lid":null,"lidL":null,"lidR":null,"gaze":[2,0]},{"t":1400,"lid":null,"lidL":null,"lidR":null,"gaze":[2,0]},{"t":1680,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]}]},{"id":"look-up","name":"Взгляд вверх","emotion":"задумчивость","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]},{"t":160,"lid":null,"lidL":null,"lidR":null,"gaze":[0,-2]},{"t":1200,"lid":null,"lidL":null,"lidR":null,"gaze":[0,-2]},{"t":1480,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]}]},{"id":"look-down","name":"Взгляд вниз","emotion":"задумчивость","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]},{"t":160,"lid":null,"lidL":null,"lidR":null,"gaze":[0,1]},{"t":1100,"lid":null,"lidL":null,"lidR":null,"gaze":[0,1]},{"t":1380,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]}]},{"id":"glance","name":"Взгляд в сторону","emotion":"любопытство","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]},{"t":160,"lid":null,"lidL":null,"lidR":null,"gaze":[-1,-1]},{"t":700,"lid":null,"lidL":null,"lidR":null,"gaze":[-1,-1]},{"t":980,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]}]},{"id":"sigh","name":"Вздох","emotion":"облегчение","frames":[{"t":0,"lid":0,"lidL":null,"lidR":null,"gaze":null},{"t":180,"lid":1,"lidL":null,"lidR":null,"gaze":null},{"t":700,"lid":1,"lidL":null,"lidR":null,"gaze":null},{"t":980,"lid":0,"lidL":null,"lidR":null,"gaze":null}]},{"id":"yawn","name":"Зевота","emotion":"сонливость","frames":[{"t":0,"lid":0,"lidL":null,"lidR":null,"gaze":null},{"t":200,"lid":1,"lidL":null,"lidR":null,"gaze":null},{"t":480,"lid":2,"lidL":null,"lidR":null,"gaze":null},{"t":1400,"lid":2,"lidL":null,"lidR":null,"gaze":null},{"t":1750,"lid":0,"lidL":null,"lidR":null,"gaze":null}]},{"id":"doze","name":"Дрёма","emotion":"сон","frames":[{"t":0,"lid":1,"lidL":null,"lidR":null,"gaze":null},{"t":400,"lid":2,"lidL":null,"lidR":null,"gaze":null},{"t":2200,"lid":2,"lidL":null,"lidR":null,"gaze":null},{"t":2600,"lid":1,"lidL":null,"lidR":null,"gaze":null}]},{"id":"wake","name":"Пробуждение","emotion":"покой","frames":[{"t":0,"lid":2,"lidL":null,"lidR":null,"gaze":null},{"t":360,"lid":1,"lidL":null,"lidR":null,"gaze":null},{"t":780,"lid":0,"lidL":null,"lidR":null,"gaze":null},{"t":1100,"lid":1,"lidL":null,"lidR":null,"gaze":null},{"t":1360,"lid":0,"lidL":null,"lidR":null,"gaze":null}]},{"id":"cry","name":"Плач","emotion":"грусть","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":null},{"t":420,"lid":null,"lidL":null,"lidR":null,"gaze":null},{"t":900,"lid":null,"lidL":null,"lidR":null,"gaze":null},{"t":1500,"lid":null,"lidL":null,"lidR":null,"gaze":null},{"t":2100,"lid":null,"lidL":null,"lidR":null,"gaze":null}]},{"id":"sob","name":"Всхлип","emotion":"печаль","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":null},{"t":280,"lid":1,"lidL":null,"lidR":null,"gaze":null},{"t":520,"lid":null,"lidL":null,"lidR":null,"gaze":null},{"t":900,"lid":null,"lidL":null,"lidR":null,"gaze":null},{"t":1300,"lid":null,"lidL":null,"lidR":null,"gaze":null}]},{"id":"tear","name":"Слеза","emotion":"слёзы","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":null},{"t":640,"lid":null,"lidL":null,"lidR":null,"gaze":null},{"t":1200,"lid":null,"lidL":null,"lidR":null,"gaze":null}]},{"id":"mourn","name":"Тоска","emotion":"тоска","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":[0,1]},{"t":1800,"lid":null,"lidL":null,"lidR":null,"gaze":[0,1]}]},{"id":"smile","name":"Улыбка","emotion":"радость","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":null},{"t":1500,"lid":null,"lidL":null,"lidR":null,"gaze":null}]},{"id":"grin","name":"Ухмылка","emotion":"веселье","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":null},{"t":1300,"lid":null,"lidL":null,"lidR":null,"gaze":null}]},{"id":"laugh","name":"Смех","emotion":"веселье","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":[0,-1]},{"t":160,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]},{"t":320,"lid":null,"lidL":null,"lidR":null,"gaze":[0,-1]},{"t":480,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]},{"t":900,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]}]},{"id":"giggle","name":"Смешок","emotion":"игривость","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":[1,0]},{"t":180,"lid":null,"lidL":null,"lidR":null,"gaze":[-1,0]},{"t":360,"lid":null,"lidL":null,"lidR":null,"gaze":[0,-1]},{"t":700,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]}]},{"id":"joy","name":"Восторг","emotion":"восторг","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":[0,-1]},{"t":500,"lid":null,"lidL":null,"lidR":null,"gaze":[0,-1]},{"t":900,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]}]},{"id":"love","name":"Тепло","emotion":"любовь","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]},{"t":1700,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]}]},{"id":"shy","name":"Смущение","emotion":"смущение","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]},{"t":160,"lid":null,"lidL":null,"lidR":null,"gaze":[-2,1]},{"t":1500,"lid":null,"lidL":null,"lidR":null,"gaze":[-2,1]},{"t":1780,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]}]},{"id":"blush","name":"Застенчивость","emotion":"застенчивость","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]},{"t":160,"lid":null,"lidL":null,"lidR":null,"gaze":[2,1]},{"t":1400,"lid":null,"lidL":null,"lidR":null,"gaze":[2,1]},{"t":1680,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]}]},{"id":"angry","name":"Злость","emotion":"злость","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]},{"t":1600,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]}]},{"id":"glare","name":"Взгляд в упор","emotion":"раздражение","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":null},{"t":1400,"lid":null,"lidL":null,"lidR":null,"gaze":null}]},{"id":"fury","name":"Ярость","emotion":"ярость","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]},{"t":200,"lid":null,"lidL":null,"lidR":null,"gaze":[1,0]},{"t":400,"lid":null,"lidL":null,"lidR":null,"gaze":[-1,0]},{"t":900,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]}]},{"id":"disgust","name":"Неприязнь","emotion":"отвращение","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]},{"t":160,"lid":null,"lidL":null,"lidR":null,"gaze":[1,0]},{"t":1200,"lid":null,"lidL":null,"lidR":null,"gaze":[1,0]},{"t":1480,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]}]},{"id":"doubt","name":"Сомнение","emotion":"сомнение","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]},{"t":160,"lid":null,"lidL":null,"lidR":null,"gaze":[-1,-1]},{"t":1300,"lid":null,"lidL":null,"lidR":null,"gaze":[-1,-1]},{"t":1580,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]}]},{"id":"sly","name":"Хитрость","emotion":"хитрость","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":null},{"t":1400,"lid":null,"lidL":null,"lidR":null,"gaze":null}]},{"id":"smirk","name":"Усмешка","emotion":"усмешка","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":[1,0]},{"t":1200,"lid":null,"lidL":null,"lidR":null,"gaze":[1,0]}]},{"id":"surprise","name":"Удивление","emotion":"удивление","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":[0,-1]},{"t":1100,"lid":null,"lidL":null,"lidR":null,"gaze":[0,-1]}]},{"id":"shock","name":"Шок","emotion":"шок","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":[0,-1]},{"t":900,"lid":null,"lidL":null,"lidR":null,"gaze":[0,-1]}]},{"id":"fear","name":"Страх","emotion":"страх","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]},{"t":160,"lid":null,"lidL":null,"lidR":null,"gaze":[-2,-1]},{"t":1000,"lid":null,"lidL":null,"lidR":null,"gaze":[-2,-1]},{"t":1280,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]}]},{"id":"worry","name":"Тревога","emotion":"тревога","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]},{"t":160,"lid":null,"lidL":null,"lidR":null,"gaze":[0,-1]},{"t":1500,"lid":null,"lidL":null,"lidR":null,"gaze":[0,-1]},{"t":1780,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]}]},{"id":"curious","name":"Любопытство","emotion":"любопытство","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]},{"t":160,"lid":null,"lidL":null,"lidR":null,"gaze":[2,-1]},{"t":1200,"lid":null,"lidL":null,"lidR":null,"gaze":[2,-1]},{"t":1480,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]}]},{"id":"think","name":"Думает","emotion":"задумчивость","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]},{"t":160,"lid":null,"lidL":null,"lidR":null,"gaze":[0,-2]},{"t":1800,"lid":null,"lidL":null,"lidR":null,"gaze":[0,-2]},{"t":2080,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]}]},{"id":"confused","name":"Растерянность","emotion":"растерянность","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":[-1,0]},{"t":280,"lid":null,"lidL":null,"lidR":null,"gaze":[1,0]},{"t":560,"lid":null,"lidL":null,"lidR":null,"gaze":[0,-1]},{"t":1100,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]}]},{"id":"bored","name":"Скука","emotion":"скука","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]},{"t":160,"lid":null,"lidL":null,"lidR":null,"gaze":[2,0]},{"t":1800,"lid":null,"lidL":null,"lidR":null,"gaze":[2,0]},{"t":2080,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]}]},{"id":"tired","name":"Усталость","emotion":"усталость","frames":[{"t":0,"lid":0,"lidL":null,"lidR":null,"gaze":null},{"t":300,"lid":1,"lidL":null,"lidR":null,"gaze":null},{"t":1200,"lid":1,"lidL":null,"lidR":null,"gaze":null},{"t":1600,"lid":0,"lidL":null,"lidR":null,"gaze":null}]},{"id":"peek","name":"Подглядывание","emotion":"любопытство","frames":[{"t":0,"lid":2,"lidL":null,"lidR":null,"gaze":[0,0]},{"t":200,"lid":1,"lidL":null,"lidR":null,"gaze":[1,-1]},{"t":900,"lid":1,"lidL":null,"lidR":null,"gaze":[1,-1]},{"t":1100,"lid":0,"lidL":null,"lidR":null,"gaze":[0,0]}]},{"id":"hide","name":"Прячется","emotion":"настороженность","frames":[{"t":0,"lid":0,"lidL":null,"lidR":null,"gaze":null},{"t":160,"lid":2,"lidL":null,"lidR":null,"gaze":[-1,1]},{"t":900,"lid":2,"lidL":null,"lidR":null,"gaze":null},{"t":1200,"lid":0,"lidL":null,"lidR":null,"gaze":[0,0]}]},{"id":"hello","name":"Привет","emotion":"приветствие","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]},{"t":160,"lid":null,"lidL":null,"lidR":null,"gaze":[0,-1]},{"t":420,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]},{"t":900,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]}]},{"id":"nod","name":"Кивок","emotion":"уверенность","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]},{"t":140,"lid":null,"lidL":null,"lidR":null,"gaze":[0,1]},{"t":300,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]},{"t":440,"lid":null,"lidL":null,"lidR":null,"gaze":[0,1]},{"t":620,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]}]},{"id":"deny","name":"Отказ","emotion":"упрямство","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]},{"t":140,"lid":null,"lidL":null,"lidR":null,"gaze":[-1,0]},{"t":280,"lid":null,"lidL":null,"lidR":null,"gaze":[1,0]},{"t":420,"lid":null,"lidL":null,"lidR":null,"gaze":[-1,0]},{"t":620,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]}]},{"id":"dance","name":"Танец","emotion":"веселье","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]},{"t":180,"lid":null,"lidL":null,"lidR":null,"gaze":[1,0]},{"t":360,"lid":null,"lidL":null,"lidR":null,"gaze":[0,-1]},{"t":540,"lid":null,"lidL":null,"lidR":null,"gaze":[-1,0]},{"t":720,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]},{"t":980,"lid":null,"lidL":null,"lidR":null,"gaze":[1,0]},{"t":1200,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]}]},{"id":"party","name":"Праздник","emotion":"восторг","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":[1,-1]},{"t":200,"lid":null,"lidL":null,"lidR":null,"gaze":[-1,-1]},{"t":400,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]},{"t":700,"lid":null,"lidL":null,"lidR":null,"gaze":[1,0]},{"t":1000,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]}]},{"id":"bounce","name":"Прыжок","emotion":"игривость","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]},{"t":140,"lid":null,"lidL":null,"lidR":null,"gaze":[0,-1]},{"t":280,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]},{"t":420,"lid":null,"lidL":null,"lidR":null,"gaze":[0,-1]},{"t":620,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]}]},{"id":"listen","name":"Слушает","emotion":"внимание","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]},{"t":160,"lid":null,"lidL":null,"lidR":null,"gaze":[1,0]},{"t":1600,"lid":null,"lidL":null,"lidR":null,"gaze":[1,0]},{"t":1880,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]}]},{"id":"avert","name":"Отворачивается","emotion":"холодность","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]},{"t":160,"lid":null,"lidL":null,"lidR":null,"gaze":[-2,0]},{"t":1300,"lid":null,"lidL":null,"lidR":null,"gaze":[-2,0]},{"t":1580,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]}]},{"id":"fond","name":"Нежность","emotion":"нежность","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":null},{"t":1600,"lid":null,"lidL":null,"lidR":null,"gaze":null}]},{"id":"pout","name":"Обида","emotion":"обида","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":[1,1]},{"t":1500,"lid":null,"lidL":null,"lidR":null,"gaze":[1,1]}]},{"id":"hurt","name":"Боль","emotion":"обида","frames":[{"t":0,"lid":2,"lidL":null,"lidR":null,"gaze":null},{"t":700,"lid":2,"lidL":null,"lidR":null,"gaze":null},{"t":1100,"lid":1,"lidL":null,"lidR":null,"gaze":null},{"t":1400,"lid":0,"lidL":null,"lidR":null,"gaze":null}]},{"id":"forgive","name":"Прощение","emotion":"прощение","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":null},{"t":1600,"lid":null,"lidL":null,"lidR":null,"gaze":null}]},{"id":"proud","name":"Гордость","emotion":"гордость","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":[0,-1]},{"t":1400,"lid":null,"lidL":null,"lidR":null,"gaze":[0,-1]}]},{"id":"calm","name":"Спокойствие","emotion":"спокойствие","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":null},{"t":1400,"lid":null,"lidL":null,"lidR":null,"gaze":null}]},{"id":"focus","name":"Фокус","emotion":"сосредоточенность","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]},{"t":1500,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]}]},{"id":"dream","name":"Мечта","emotion":"мечтательность","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]},{"t":160,"lid":null,"lidL":null,"lidR":null,"gaze":[0,-1]},{"t":2000,"lid":null,"lidL":null,"lidR":null,"gaze":[0,-1]},{"t":2280,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]}]},{"id":"sneeze","name":"Чихание","emotion":"удивление","frames":[{"t":0,"lid":0,"lidL":null,"lidR":null,"gaze":null},{"t":80,"lid":2,"lidL":null,"lidR":null,"gaze":null},{"t":200,"lid":2,"lidL":null,"lidR":null,"gaze":null},{"t":360,"lid":0,"lidL":null,"lidR":null,"gaze":null}]},{"id":"stretch","name":"Потягивание","emotion":"облегчение","frames":[{"t":0,"lid":0,"lidL":null,"lidR":null,"gaze":[0,-1]},{"t":400,"lid":1,"lidL":null,"lidR":null,"gaze":[0,-1]},{"t":900,"lid":0,"lidL":null,"lidR":null,"gaze":[0,0]}]},{"id":"notice","name":"Заметила","emotion":"интерес","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]},{"t":160,"lid":null,"lidL":null,"lidR":null,"gaze":[1,-1]},{"t":900,"lid":null,"lidL":null,"lidR":null,"gaze":[1,-1]},{"t":1180,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]}]},{"id":"recall","name":"Воспоминание","emotion":"ностальгия","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]},{"t":160,"lid":null,"lidL":null,"lidR":null,"gaze":[-1,-1]},{"t":1700,"lid":null,"lidL":null,"lidR":null,"gaze":[-1,-1]},{"t":1980,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]}]},{"id":"side-eye","name":"Косой взгляд","emotion":"презрение","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]},{"t":160,"lid":null,"lidL":null,"lidR":null,"gaze":[2,0]},{"t":1200,"lid":null,"lidL":null,"lidR":null,"gaze":[2,0]},{"t":1480,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]}]},{"id":"jealous","name":"Ревность","emotion":"ревность","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]},{"t":160,"lid":null,"lidL":null,"lidR":null,"gaze":[-2,0]},{"t":1400,"lid":null,"lidL":null,"lidR":null,"gaze":[-2,0]},{"t":1680,"lid":null,"lidL":null,"lidR":null,"gaze":[0,0]}]},{"id":"tender","name":"Ласка","emotion":"ласка","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":null},{"t":1500,"lid":null,"lidL":null,"lidR":null,"gaze":null}]},{"id":"stubborn","name":"Упрямство","emotion":"упрямство","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":null},{"t":1300,"lid":null,"lidL":null,"lidR":null,"gaze":null}]},{"id":"relief","name":"Облегчение","emotion":"облегчение","frames":[{"t":0,"lid":1,"lidL":null,"lidR":null,"gaze":null},{"t":500,"lid":0,"lidL":null,"lidR":null,"gaze":null},{"t":1100,"lid":0,"lidL":null,"lidR":null,"gaze":null}]},{"id":"settle","name":"Успокоение","emotion":"покой","frames":[{"t":0,"lid":null,"lidL":null,"lidR":null,"gaze":null},{"t":1600,"lid":null,"lidL":null,"lidR":null,"gaze":null}]}]};
+const SK = "box.settings.v1";
+const MK = "box.memory.v1";
+const EYE = [[-1,-2],[0,-2],[-2,-1],[1,-1],[-2,0],[1,0],[-1,1],[0,1]];
+const EMOTIONS = [["радость",0.72,0.1,0.2,0.1,0.05],["веселье",0.84,0.05,0.4,0.2,0],["нежность",0.55,0.08,0.1,0.15,0.1],["любовь",0.78,0.04,0.12,0.1,0],["смущение",0.2,0.18,0.1,0.74,0.1],["застенчивость",0.12,0.15,0.08,0.78,0.15],["злость",0.08,0.82,0.12,0.05,0],["ярость",0.16,0.92,0.36,0,0],["раздражение",0.02,0.66,0.1,0.1,0],["обида",-0.62,0.28,0.05,0.1,0.1],["грусть",-0.74,0.12,0.05,0,0.15],["печаль",-0.82,0.16,0.04,0,0.2],["тоска",-0.58,0.1,0.04,0,0.25],["слёзы",-0.9,0.18,0.06,0,0.1],["страх",-0.22,0.2,0.88,0,0],["испуг",-0.05,0.15,0.9,0,0],["тревога",-0.12,0.38,0.62,0.1,0.1],["удивление",0.1,0.1,0.84,0,0],["шок",0.04,0.12,0.96,0,0],["любопытство",0.28,0.12,0.6,0.3,0],["интерес",0.5,0.12,0.32,0.2,0],["задумчивость",-0.08,0.16,0.1,0.2,0.28],["сомнение",0.05,0.28,0.12,0.7,0.05],["скепсис",0.08,0.58,0.1,0.72,0],["хитрость",0.32,0.2,0.1,0.84,0],["усмешка",0.52,0.18,0.12,0.74,0],["скука",-0.2,0.12,0.05,0.1,0.72],["усталость",-0.32,0.1,0.04,0,0.82],["сонливость",-0.4,0.06,0.02,0,0.9],["сон",-0.1,0,0,0,0.96],["опустошение",-0.66,0.08,0.02,0,0.4],["спокойствие",0.04,0.04,0.04,0.02,0.05],["умиротворение",0.22,0.04,0.06,0.05,0.2],["облегчение",0.58,0.08,0.16,0.1,0.15],["гордость",0.64,0.32,0.18,0.15,0],["уверенность",0.48,0.16,0.14,0.12,0],["благодарность",0.66,0.06,0.1,0.08,0.05],["ревность",-0.18,0.62,0.12,0.68,0],["холодность",-0.16,0.42,0.08,0.2,0.05],["приветствие",0.6,0.06,0.2,0.1,0],["внимание",0.12,0.14,0.58,0.15,0],["сосредоточенность",0.06,0.22,0.16,0.1,0.05],["мечтательность",0.24,0.05,0.12,0.12,0.68],["игривость",0.74,0.08,0.22,0.66,0],["восторг",0.88,0.04,0.6,0.1,0],["отвращение",-0.62,0.72,0.1,0.2,0],["презрение",0.06,0.6,0.08,0.7,0],["упрямство",0.1,0.74,0.08,0.2,0],["прощение",0.48,0.08,0.08,0.1,0.12],["вина",-0.58,0.22,0.06,0.05,0.15],["надежда",0.52,0.08,0.28,0.1,0.05],["ностальгия",-0.52,0.1,0.08,0.05,0.3],["тепло",0.68,0.05,0.1,0.08,0.08],["настороженность",0.02,0.36,0.82,0.1,0],["растерянность",-0.14,0.16,0.7,0.15,0.05],["решимость",0.5,0.42,0.16,0.1,0],["ласка",0.54,0.04,0.08,0.12,0.12],["покой",0.06,0.02,0.04,0.02,0.18],["недовольство",-0.08,0.64,0.1,0.15,0],["тихая печаль",-0.5,0.1,0.04,0,0.35]];
+const storedS = read(SK);
+const storedM = read(MK);
+let settings = Object.assign({ squares: false, thoughts: true, whispers: true, bg: "#000000", ink: "#f4f4f4", gridInk: "#2c2c2c", dot: 1, inkSize: 5, gridSize: 2, activity: 1.2 }, BOOT.settings, storedS || {});
+settings.thoughts = settings.thoughts !== false || settings.whispers !== false;
+settings.whispers = settings.thoughts;
+settings.inkSize = Math.max(1, Math.min(10, Math.round(Number(settings.inkSize) || 5)));
+settings.gridSize = Math.max(1, Math.min(10, Math.round(Number(settings.gridSize) || 2)));
+let memory = Object.assign({}, BOOT.memory, storedM || {});
+memory.drives = Object.assign({}, BOOT.memory.drives, (storedM && storedM.drives) || {});
+memory.traits = Object.assign({}, BOOT.memory.traits, (storedM && storedM.traits) || {});
+memory.episodes = (storedM && storedM.episodes) || BOOT.memory.episodes || [];
+if (!memory.born) memory.born = Date.now();
+if (!memory.holdTone) memory.holdTone = "calm";
+if (!memory.holdUntil) memory.holdUntil = 0;
+let gaze = [0, 0], target = [0, 0], lids = [0, 0], base = [0, 0], shape = { top: 0, bot: 0, flare: 0, squint: "none" };
+let parts = null, tears = [], zs = [], particles = [], asleep = false, wakeAt = 0, moodlet = 0;
+let cry = "L", shut = { L: 0, R: 0 }, lookLock = 0, thought = "", thoughtUntil = 0, whisper = "", whisperUntil = 0;
+let show = "none", showUntil = 0, showDots = [], showAt = 0, bassSince = 0, musicNoted = 0;
+let crossUntil = 0, shakePhase = 0, nextShake = 0, quarter = 0, spinLeft = 0, spinAt = 0;
+let waveUntil = 0, waveFrom = 0, waveStep = -1, waveDots = [], nextFlour = performance.now() + 9000;
+let waveOpen = 0, crossOpen = 0, showOpen = 0, waveKind = "ribbons", waveEye = "melt";
+let sparks = [], hear = "quiet", hearGuess = "quiet", hearAt = 0, gazeAt = 0;
+const chases = {}, flows = {};
+let labTab = "mood", labAt = 0, armReset = false;
+let hold = null, nextBlink = performance.now() + 2800, nextLook = performance.now() + 5200, nextZ = 0, nextGame = performance.now() + 30000, game = null;
+let cam = null, ear = null, watch = true, watchUntil = 0, face = false, motion = false;
+const faceCv = document.getElementById("face");
+const ctx = faceCv.getContext("2d");
+const nm = document.getElementById("nm");
+const st = document.getElementById("st");
+bindForm();
+saveAll();
+let wakeSentinel = null;
+requestAnimationFrame(frame);
+keepAwake();
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") keepAwake(); });
+async function keepAwake() {
+  try {
+    if (!navigator.wakeLock || document.visibilityState !== "visible") return;
+    if (wakeSentinel && !wakeSentinel.released) return;
+    wakeSentinel = await navigator.wakeLock.request("screen");
+  } catch (e) { wakeSentinel = null; }
+}
+function read(key) { try { return JSON.parse(localStorage.getItem(key) || "null"); } catch (e) { return null; } }
+function saveAll() {
+  settings.name = (settings.name || "MICASA").slice(0, 16);
+  memory.name = settings.name.trim() || "MICASA";
+  memory.seen = Date.now();
+  localStorage.setItem(SK, JSON.stringify(settings));
+  localStorage.setItem(MK, JSON.stringify(memory));
+  paintForm();
+}
+function bindForm() {
+  const shutPanel = () => {
+    document.getElementById("panel").classList.remove("open");
+    document.getElementById("back").classList.remove("show");
+    document.getElementById("open").classList.remove("open");
   };
-
-  /* ===== STORAGE ===== */
-  function loadState() {
-    try {
-      var raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        var data = JSON.parse(raw);
-        if (data && data.parks) {
-          state.parks = data.parks;
-          return;
-        }
-      }
-    } catch (e) {}
-    initEmpty();
+  const openPanel = () => {
+    document.getElementById("panel").classList.add("open");
+    document.getElementById("back").classList.add("show");
+    document.getElementById("open").classList.add("open");
+  };
+  document.getElementById("open").onclick = () => {
+    if (document.getElementById("panel").classList.contains("open")) shutPanel();
+    else openPanel();
+  };
+  document.getElementById("nm").onclick = openPanel;
+  document.getElementById("close").onclick = shutPanel;
+  document.getElementById("back").onclick = shutPanel;
+  document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") shutPanel(); });
+  document.getElementById("pace").onclick = (ev) => {
+    const btn = ev.target.closest("button");
+    if (!btn) return;
+    settings.activity = Number(btn.getAttribute("data-a")) || 1.2;
+    saveAll();
+  };
+  const name = document.getElementById("name");
+  name.oninput = () => { settings.name = name.value.slice(0, 16); saveAll(); };
+  for (const id of ["grid","sleep","thoughts","sound","games","camera","music","squares"]) {
+    document.getElementById(id).onchange = (ev) => {
+      settings[id] = ev.target.checked;
+      if (id === "thoughts") settings.whispers = ev.target.checked;
+      if (id === "camera") toggleCam(settings.camera);
+      if (id === "music") toggleMusic(settings.music);
+      if (!settings.music) { show = "none"; showDots = []; }
+      saveAll();
+    };
   }
-
-  function initEmpty() {
-    state.parks = {};
-    for (var i = 0; i < PARKS.length; i++) {
-      var p = PARKS[i];
-      state.parks[p.id] = { tracks: {} };
-      for (var t = 1; t <= TRACK_COUNT; t++) {
-        state.parks[p.id].tracks[t] = {
-          wagonCount: 0,
-          sequence: []
-        };
-      }
-    }
-  }
-
-  function saveState() {
+  document.getElementById("exp").onclick = () => {
+    const blob = new Blob([JSON.stringify(memory, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "micasa-memory.json";
+    a.click();
+  };
+  document.getElementById("imp").onclick = () => document.getElementById("file").click();
+  document.getElementById("file").onchange = async (ev) => {
+    const file = ev.target.files && ev.target.files[0];
+    ev.target.value = "";
+    if (!file) return;
+    try { memory = Object.assign(memory, JSON.parse(await file.text())); saveAll(); } catch (e) {}
+  };
+  document.getElementById("rst").onclick = () => {
+    if (!armReset) { armReset = true; document.getElementById("rst").textContent = "Точно стереть"; return; }
+    armReset = false;
+    document.getElementById("rst").textContent = "Сброс";
+    memory.episodes = [];
+    memory.touches = memory.pets = memory.pokes = memory.misses = memory.streak = memory.rude = 0;
+    memory.holdTone = "calm";
+    memory.holdUntil = 0;
+    memory.drives = { mood: 58, energy: 72, fatigue: 16, offense: 6, curiosity: 52, affection: 42, boredom: 8 };
+    saveAll();
+  };
+  document.getElementById("html").onclick = async () => {
+    const boot = JSON.stringify({ settings: settings, memory: memory }).replace(/</g, "\u003c");
+    const html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML.replace(/\/\*BOOT-START\*\/[\s\S]*?\/\*BOOT-END\*\//, "/*BOOT-START*/" + boot + "/*BOOT-END*/");
+    const btn = document.getElementById("html");
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ parks: state.parks, version: 1 }));
+      await navigator.clipboard.writeText(html);
+      btn.textContent = "Скопировано";
+      setTimeout(() => { btn.textContent = "Код HTML"; }, 1600);
     } catch (e) {
-      console.warn('Save failed', e);
+      const blob = new Blob([html], { type: "text/html" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "micasa.html";
+      a.click();
     }
+  };
+  for (const id of ["bg", "ink", "gridInk"]) {
+    const el = document.getElementById(id);
+    el.oninput = () => { settings[id] = el.value; saveAll(); };
   }
-
-  function getTrack() {
-    if (!state.currentPark || !state.currentTrack) return null;
-    return state.parks[state.currentPark].tracks[state.currentTrack];
+  for (const id of ["inkSize", "gridSize"]) {
+    const el = document.getElementById(id);
+    el.oninput = () => {
+      settings[id] = Number(el.value);
+      document.getElementById(id + "L").textContent = String(el.value);
+      saveAll();
+    };
   }
-
-  /* ===== HELPERS ===== */
-  function parkName(id) {
-    for (var i = 0; i < PARKS.length; i++) {
-      if (PARKS[i].id === id) return PARKS[i].name;
-    }
-    return id;
-  }
-
-  function countByType(seq, type) {
-    var n = 0;
-    for (var i = 0; i < seq.length; i++) {
-      if (seq[i].type === type) n++;
-    }
-    return n;
-  }
-
-  function countBySide(seq, side) {
-    var n = 0;
-    for (var i = 0; i < seq.length; i++) {
-      if (seq[i].side === side) n++;
-    }
-    return n;
-  }
-
-  function usedWagonNums(seq) {
-    var map = {};
-    for (var i = 0; i < seq.length; i++) {
-      if (seq[i].type === 'wagon') map[seq[i].num] = true;
-    }
-    return map;
-  }
-
-  function usedNums(seq, type) {
-    var map = {};
-    for (var i = 0; i < seq.length; i++) {
-      if (seq[i].type === type) map[seq[i].num] = true;
-    }
-    return map;
-  }
-
-  function sideLabel(side) {
-    return side === 'even' ? 'чёт.' : 'нечёт.';
-  }
-
-  /* ===== RENDER: PARKS ===== */
-  function renderParks() {
-    var grid = document.getElementById('parksGrid');
-    var html = '';
-    for (var i = 0; i < PARKS.length; i++) {
-      var p = PARKS[i];
-      var total = 0;
-      var tracks = state.parks[p.id] ? state.parks[p.id].tracks : {};
-      for (var t = 1; t <= TRACK_COUNT; t++) {
-        if (tracks[t] && tracks[t].sequence) total += tracks[t].sequence.length;
-      }
-      html += '<button class="park-card" data-park="' + p.id + '">' +
-        '<div class="name">' + p.name + '</div>' +
-        '<div class="meta">' + TRACK_COUNT + ' путей · ' + total + ' объектов</div>' +
-        '</button>';
-    }
-    grid.innerHTML = html;
-  }
-
-  /* ===== RENDER: TRACKS ===== */
-  function renderTracks() {
-    var list = document.getElementById('tracksList');
-    var sumEl = document.getElementById('parkSummary');
-    var park = state.parks[state.currentPark];
-    var totalW = 0, totalS = 0, totalC = 0, totalAll = 0;
-
-    var html = '';
-    for (var t = 1; t <= TRACK_COUNT; t++) {
-      var tr = park.tracks[t];
-      var seq = tr.sequence || [];
-      var w = countByType(seq, 'wagon');
-      var s = countByType(seq, 'shoe');
-      var c = countByType(seq, 'clamp');
-      totalW += w; totalS += s; totalC += c; totalAll += seq.length;
-      var stats = '';
-      if (tr.wagonCount > 0 || seq.length > 0) {
-        stats = (tr.wagonCount || 0) + ' ваг. · ' + s + ' башм. · ' + c + ' скоб.';
-      } else {
-        stats = 'пусто';
-      }
-      html += '<button class="track-row" data-track="' + t + '">' +
-        '<div class="left"><div class="num">Путь № ' + t + '</div><div class="stats">' + stats + '</div></div>' +
-        '<div class="arrow">›</div></button>';
-    }
-    list.innerHTML = html;
-
-    sumEl.innerHTML = '<span>Вагонов: <b>' + totalW + '</b></span>' +
-      '<span>Башмаков: <b>' + totalS + '</b></span>' +
-      '<span>Скоб: <b>' + totalC + '</b></span>' +
-      '<span>Всего объектов: <b>' + totalAll + '</b></span>';
-  }
-
-  /* ===== RENDER: PATH ===== */
-  function renderPath() {
-    var tr = getTrack();
-    if (!tr) return;
-
-    var seq = tr.sequence || [];
-    var w = countByType(seq, 'wagon');
-    var s = countByType(seq, 'shoe');
-    var c = countByType(seq, 'clamp');
-    var even = countBySide(seq, 'even');
-    var odd = countBySide(seq, 'odd');
-
-    document.getElementById('pathStats').innerHTML =
-      '<span>Вагонов: <b>' + (tr.wagonCount || 0) + '</b> (в схеме: ' + w + ')</span>' +
-      '<span>Башмаки: <b>' + s + '</b></span>' +
-      '<span>Скобы: <b>' + c + '</b></span>' +
-      '<span>Всего: <b>' + seq.length + '</b></span>' +
-      '<span>Чёт.: <b>' + even + '</b></span>' +
-      '<span>Нечёт.: <b>' + odd + '</b></span>';
-
-    /* sequence */
-    var seqEl = document.getElementById('sequence');
-    if (seq.length === 0) {
-      seqEl.innerHTML = '<div class="seq-empty">Нет объектов — добавьте вагоны, башмаки или скобы</div>';
-    } else {
-      var h = '';
-      for (var i = 0; i < seq.length; i++) {
-        if (i > 0) h += '<span class="seq-arrow">→</span>';
-        var item = seq[i];
-        var cls = 'seq-item ' + item.type;
-        if (state.selectedIdx === i) cls += ' selected';
-        var label = '';
-        if (item.type === 'wagon') label = 'В' + item.num;
-        else if (item.type === 'shoe') label = 'Б №' + item.num;
-        else label = 'С №' + item.num;
-        var sideHtml = '';
-        if (item.side) sideHtml = '<span class="side">' + sideLabel(item.side) + '</span>';
-        h += '<button class="' + cls + '" data-idx="' + i + '">' +
-          '<span>' + label + '</span>' + sideHtml + '</button>';
-      }
-      seqEl.innerHTML = h;
-    }
-
-    /* wagon count input */
-    document.getElementById('wagonCount').value = tr.wagonCount || 0;
-
-    /* grids */
-    renderWagonGrid();
-    renderShoeGrid();
-    renderClampGrid();
-
-    /* item actions */
-    var act = document.getElementById('itemActions');
-    if (state.selectedIdx >= 0 && state.selectedIdx < seq.length) {
-      act.className = 'item-actions visible';
-    } else {
-      act.className = 'item-actions';
-    }
-  }
-
-  function renderWagonGrid() {
-    var tr = getTrack();
-    var count = tr.wagonCount || 0;
-    var used = usedWagonNums(tr.sequence || []);
-    var grid = document.getElementById('wagonGrid');
-    if (count === 0) {
-      grid.innerHTML = '<div style="color:#5a5e63;font-size:13px;padding:8px 0;">Укажите количество вагонов и нажмите «Применить»</div>';
+  document.getElementById("moods").onclick = (ev) => {
+    const btn = ev.target.closest("button");
+    if (!btn) return;
+    const tone = btn.getAttribute("data-tone") || "calm";
+    memory.holdTone = tone;
+    memory.holdUntil = tone === "calm" ? 0 : Date.now() + 600000;
+    if (tone === "anger") memory.drives.mood = Math.min(memory.drives.mood || 50, 42);
+    if (tone === "joy") memory.drives.mood = Math.max(memory.drives.mood || 50, 76);
+    if (tone === "sad") memory.drives.mood = Math.min(memory.drives.mood || 50, 34);
+    saveAll();
+  };
+  bindLab();
+  faceCv.onpointerdown = (ev) => { keepAwake(); hold = { t: performance.now(), z: zone(ev), x: ev.clientX, y: ev.clientY, pet: false, raged: false }; };
+  faceCv.onpointermove = (ev) => {
+    if (!hold || hold.pet || hold.raged || hold.z !== "brow") return;
+    if (zone(ev) !== "brow") return;
+    if (Math.hypot(ev.clientX - hold.x, ev.clientY - hold.y) < 12) return;
+    hold.pet = true;
+    pet();
+  };
+  faceCv.onpointerup = (ev) => {
+    if (!hold) return;
+    const dt = performance.now() - hold.t;
+    const z = zone(ev);
+    const started = hold.z;
+    const stroked = hold.pet;
+    const raged = hold.raged;
+    hold = null;
+    if (asleep) { asleep = false; base = [0, 0]; zs = []; say("проснулась от касания"); return; }
+    if (raged) return;
+    if (stroked || started === "brow" || z === "brow") {
+      if (!stroked && dt < 1200) pet();
       return;
     }
-    var h = '';
-    for (var n = 1; n <= count; n++) {
-      var cls = 'num-btn' + (used[n] ? ' used' : '');
-      h += '<button class="' + cls + '" data-num="' + n + '">В' + n + '</button>';
+    if (dt < 480 && (z === "eyeL" || z === "eyeR")) { poke(z === "eyeL" ? "L" : "R"); return; }
+    burst(ev);
+  };
+}
+function paintForm() {
+  document.getElementById("name").value = settings.name || "MICASA";
+  for (const id of ["grid","sleep","thoughts","sound","games","camera","music","squares"]) {
+    document.getElementById(id).checked = id === "thoughts" ? !!(settings.thoughts || settings.whispers) : !!settings[id];
+  }
+  const mins = Math.max(1, Math.round((Date.now() - (memory.born || Date.now())) / 60000));
+  document.getElementById("mem").textContent = "вместе " + mins + " мин · касаний " + (memory.touches || 0) + (memory.misses ? " · скучала " + memory.misses : "");
+  for (const id of ["bg", "ink", "gridInk"]) document.getElementById(id).value = settings[id] || (id === "bg" ? "#000000" : "#f4f4f4");
+  for (const id of ["inkSize", "gridSize"]) {
+    const el = document.getElementById(id);
+    el.value = String(settings[id] || (id === "inkSize" ? 5 : 2));
+    document.getElementById(id + "L").textContent = el.value;
+  }
+  const tone = memory.holdUntil > Date.now() ? memory.holdTone : "calm";
+  const held = tone === "anger" || tone === "joy" || tone === "sad" ? tone : "calm";
+  document.querySelectorAll("#moods button").forEach((btn) => {
+    btn.classList.toggle("on", btn.getAttribute("data-tone") === held);
+  });
+  const left = (memory.holdUntil || 0) - Date.now();
+  const names = { anger: "злость", joy: "радость", sad: "грусть" };
+  const note = document.getElementById("holdnote");
+  if (held === "calm" || left <= 0) note.textContent = "";
+  else {
+    const m = Math.max(1, Math.round(left / 60000));
+    const clock = m < 60 ? m + " мин" : m < 1440 ? Math.round(m / 60) + " ч" : "сутки";
+    note.textContent = names[held] + " ещё " + clock;
+  }
+  document.querySelectorAll("#pace button").forEach((btn) => {
+    btn.classList.toggle("on", Math.abs(Number(btn.getAttribute("data-a")) - (Number(settings.activity) || 1.2)) < 0.12);
+  });
+}
+function byName(name) { return EMOTIONS.find((e) => e[0] === name) || null; }
+function labList() {
+  if (labTab === "music") return LAB.music;
+  if (labTab === "sky") return LAB.sky;
+  if (labTab === "anim") return LAB.anims;
+  return EMOTIONS.map((e) => ({ id: e[0], name: e[0], emotion: e[0] }));
+}
+function paintLabPick() {
+  const list = labList();
+  if (!list.length) return;
+  labAt = (labAt + list.length) % list.length;
+  const sel = document.getElementById("labpick");
+  sel.innerHTML = list.map((item) => '<option value="' + item.id + '">' + item.name + "</option>").join("");
+  sel.value = list[labAt].id;
+  document.querySelectorAll("#labtabs button").forEach((btn) => btn.classList.toggle("on", btn.getAttribute("data-tab") === labTab));
+  document.getElementById("labnote").textContent = list[labAt].name + " · " + (labAt + 1) + "/" + list.length;
+}
+function bindLab() {
+  document.getElementById("labtabs").onclick = (ev) => {
+    const btn = ev.target.closest("button");
+    if (!btn) return;
+    labTab = btn.getAttribute("data-tab") || "mood";
+    labAt = 0;
+    paintLabPick();
+  };
+  document.getElementById("labprev").onclick = () => { labAt -= 1; paintLabPick(); };
+  document.getElementById("labnext").onclick = () => { labAt += 1; paintLabPick(); };
+  document.getElementById("labpick").onchange = (ev) => {
+    const list = labList();
+    const i = list.findIndex((item) => item.id === ev.target.value);
+    if (i >= 0) labAt = i;
+    paintLabPick();
+  };
+  paintLabPick();
+}
+function fromFace(dots, ox, oy, open) {
+  if (open <= 0.02 || !dots.length) return [];
+  if (open >= 0.995) return dots;
+  let far = 1;
+  dots.forEach((d) => { far = Math.max(far, Math.abs(d.c - ox), Math.abs(d.r - oy)); });
+  const reach = Math.max(1, Math.ceil(open * far));
+  const out = [];
+  dots.forEach((d) => {
+    const dist = Math.max(Math.abs(d.c - ox), Math.abs(d.r - oy));
+    if (dist > reach) return;
+    const edge = dist >= reach ? 0.4 : dist >= reach - 1 ? 0.72 : 1;
+    out.push({ c: d.c, r: d.r, a: Math.max(0.12, Math.min(1, (d.a || d.alpha || 0.9) * edge * Math.min(1, open * 1.35))) });
+  });
+  return out;
+}
+function glide(v, aim, ms) {
+  const step = 16 / ms;
+  if (Math.abs(aim - v) <= step) return aim;
+  return v + Math.sign(aim - v) * step;
+}
+function labBurst(id, open) {
+  let h = 0;
+  for (let i = 0; i < id.length; i++) h = (h * 33 + id.charCodeAt(i)) >>> 0;
+  const n = 4 + (h % 5);
+  const reach = Math.max(1, Math.round(open * (4 + (h % 5))));
+  const dots = [];
+  for (let i = 0; i < n; i++) {
+    const ang = ((h % 7) + i) * Math.PI * 2 / n;
+    dots.push({ c: Math.round(Math.cos(ang) * reach), r: Math.round(Math.sin(ang) * reach) - 1, a: 0.9 });
+  }
+  return dots;
+}
+function drawLab(now) {
+  const canvas = document.getElementById("labcv");
+  if (!canvas) return;
+  const context = canvas.getContext("2d");
+  const w = canvas.width, h = canvas.height;
+  context.setTransform(1, 0, 0, 1, 0, 0);
+  context.fillStyle = settings.bg || "#000";
+  context.fillRect(0, 0, w, h);
+  const gap = 14;
+  const ox = w / 2, oy = h / 2;
+  const env = 0.5 + 0.5 * Math.sin(now / 1400);
+  const list = labList();
+  const item = list[labAt] || list[0];
+  if (!item) return;
+  let lids = [0, 0];
+  let shape = { top: 0, bot: 0, flare: 0, squint: "none" };
+  let gaze = [0, 0];
+  let extra = [];
+  let melt = 0;
+  let crossN = 0;
+  let labTurn = 0;
+  if (labTab === "mood") shape = gridShape(byName(item.id));
+  else if (labTab === "anim") {
+    const frames = item.frames || [];
+    const span = Math.max(400, (frames[frames.length - 1] ? frames[frames.length - 1].t : 400) + 240);
+    const t = now % span;
+    let frame = frames[0] || { lid: 0 };
+    frames.forEach((fr) => { if (fr.t <= t) frame = fr; });
+    lids = [frame.lidL != null ? frame.lidL : (frame.lid || 0), frame.lidR != null ? frame.lidR : (frame.lid || 0)];
+    if (frame.gaze) gaze = frame.gaze;
+    shape = gridShape(byName(item.emotion));
+  } else if (labTab === "music" && item.id === "wave") {
+    melt = env;
+    const kinds = ["ribbons", "rings", "bars", "chevrons", "drops"];
+    const prevKind = waveKind;
+    waveKind = kinds[Math.floor(now / 2400) % kinds.length];
+    extra = fromFace(wavePattern(Math.floor(now / 180)).map((d) => ({ c: d.c, r: d.r, a: d.a || 0.8 })), 0, -1, env);
+    waveKind = prevKind;
+  } else if (labTab === "music" && (item.id === "crosses" || item.id === "shiver")) crossN = env;
+  else if (labTab === "music" && item.id === "spin") labTurn = Math.floor(now / 340) % 4;
+  else if (item.id === "rain" || item.id === "flood") {
+    const reach = Math.max(1, Math.round(env * 7));
+    for (let c = -5; c <= 5; c += 2) for (let k = 0; k <= reach; k++) extra.push({ c: c, r: -1 + k, a: 0.75 });
+  } else if (item.id === "snow") {
+    const reach = Math.max(1, Math.round(env * 6));
+    for (let k = 0; k <= reach; k++) extra.push({ c: (k % 5) - 2, r: -1 - k, a: 0.8 });
+  } else if (item.id === "wind") {
+    const reach = Math.max(1, Math.round(env * 8));
+    for (let k = 0; k <= reach; k++) extra.push({ c: k - 1, r: -1 + (k % 3) - 1, a: 0.8 });
+  } else extra = labBurst(item.id, env);
+  const rad = 5;
+  const dot = (c, r, a) => {
+    context.globalAlpha = a;
+    context.fillStyle = settings.ink || "#f4f4f4";
+    context.beginPath();
+    context.arc(ox + (c + gaze[0]) * gap, oy + (r + gaze[1]) * gap, rad, 0, Math.PI * 2);
+    context.fill();
+  };
+  extra.forEach((d) => dot(d.c, d.r, d.a || 0.55));
+  let raw = cells("L", shape, lids[0]).concat(cells("R", shape, lids[1]));
+  if (lids[0] < 1 && lids[1] < 1 && crossN >= 0.22) raw = crossDots();
+  const shown = chase("lab", raw.map((c) => {
+    const spun = turnDot(c[0], c[1], labTurn);
+    return [spun[0] + gaze[0], spun[1] + gaze[1]];
+  }), now);
+  const eyeA = lids[0] >= 1 ? 1 : Math.max(0, 1 - melt * melt);
+  if (eyeA > 0.035) shown.forEach((c) => dot(c[0] - gaze[0], c[1] - gaze[1], eyeA));
+  context.globalAlpha = 1;
+}
+function gridShape(e) {
+  if (!e) return { top: 0, bot: 0, flare: 0, squint: "none" };
+  const lift = e[1], brow = e[2], wide = e[3], sly = e[4], sleepy = e[5];
+  let top = 0, bot = 0, flare = 0, squint = "none";
+  if (brow >= 0.55 && lift > -0.5) top = 1;
+  if (lift <= -0.5) bot = 1;
+  if (lift >= 0.45 && brow < 0.5) bot = -1;
+  if (wide >= 0.55) flare = 1;
+  if (wide >= 0.78 && lift <= 0.12) top = -1;
+  if (brow >= 0.5 && lift <= -0.5) { top = 1; bot = 1; }
+  if (sly >= 0.62) squint = "L";
+  if (sleepy >= 0.65 && top === 0) top = 1;
+  if (top === 1 && bot === -1) bot = 0;
+  return { top, bot, flare, squint };
+}
+function say(text) { if (!settings.thoughts) return; thought = settings.name + " " + text; thoughtUntil = performance.now() + 4200; }
+let view = { w: 1, h: 1 };
+function field(w, h) {
+  const pitch = 26, minX = 13, minY = 7;
+  const maxGap = Math.min(pitch, w / minX, h / minY);
+  let gap = Math.max(4, maxGap), best = 1e9;
+  const fit = (span, g, need) => {
+    const half = Math.floor(span / 2 / g);
+    if (half * 2 + 1 < need) return null;
+    const margin = span / 2 - half * g;
+    if (margin < 1) return null;
+    return { half, margin };
+  };
+  const consider = (g) => {
+    if (!(g > 0) || g > pitch + 1e-4) return;
+    const x = fit(w, g, minX), y = fit(h, g, minY);
+    if (!x || !y) return;
+    const ideal = g / 2;
+    const score = Math.abs(x.margin - ideal) + Math.abs(y.margin - ideal) + Math.max(0, x.margin - 18) * 3 + Math.max(0, y.margin - 18) * 3 + (pitch - g) * 1.8;
+    if (score < best) { best = score; gap = g; }
+  };
+  consider(maxGap);
+  const scan = (span) => { const n = Math.floor(span / 8); for (let count = 3; count <= n; count += 2) consider(span / count); };
+  scan(w); scan(h);
+  for (let step = maxGap; step >= Math.min(maxGap, 12); step -= 0.5) consider(step);
+  const x = fit(w, gap, minX), y = fit(h, gap, minY);
+  const halfC = x ? x.half : 6, halfR = y ? y.half : 3;
+  return { gap, ox: w / 2, oy: h / 2, c0: -halfC, c1: halfC, r0: -halfR, r1: halfR };
+}
+function fitCanvas() {
+  const vv = window.visualViewport;
+  const wCss = vv ? vv.width : window.innerWidth;
+  const hCss = vv ? vv.height : window.innerHeight;
+  const dpr = Math.min(2, devicePixelRatio || 1);
+  const bw = Math.max(1, Math.round(wCss * dpr));
+  const bh = Math.max(1, Math.round(hCss * dpr));
+  view = { w: bw / dpr, h: bh / dpr };
+  faceCv.style.position = "fixed";
+  faceCv.style.left = ((vv && vv.offsetLeft) || 0) + "px";
+  faceCv.style.top = ((vv && vv.offsetTop) || 0) + "px";
+  faceCv.style.width = view.w + "px";
+  faceCv.style.height = view.h + "px";
+  faceCv.style.objectFit = "contain";
+  if (faceCv.width !== bw) faceCv.width = bw;
+  if (faceCv.height !== bh) faceCv.height = bh;
+}
+addEventListener("resize", fitCanvas);
+addEventListener("orientationchange", () => { fitCanvas(); setTimeout(fitCanvas, 80); setTimeout(fitCanvas, 280); });
+if (window.visualViewport) {
+  visualViewport.addEventListener("resize", fitCanvas);
+  visualViewport.addEventListener("scroll", fitCanvas);
+}
+function pointerCell(ev) {
+  fitCanvas();
+  const r = faceCv.getBoundingClientRect();
+  const f = field(view.w, view.h);
+  const scale = Math.min(r.width / view.w, r.height / view.h) || 1;
+  const x = (ev.clientX - (r.left + (r.width - view.w * scale) / 2)) / scale;
+  const y = (ev.clientY - (r.top + (r.height - view.h * scale) / 2)) / scale;
+  return { c: Math.round((x - f.ox) / f.gap), r: Math.round((y - f.oy) / f.gap), f };
+}
+function burst(ev) {
+  const hit = pointerCell(ev);
+  const kings = [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+  for (let i = kings.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const swap = kings[i];
+    kings[i] = kings[j];
+    kings[j] = swap;
+  }
+  const count = 5 + Math.floor(Math.random() * 4);
+  const dirs = [];
+  for (let i = 0; i < count; i++) {
+    const d = kings[i];
+    const dist = 1 + Math.floor(Math.random() * 3);
+    dirs.push([d[0] * dist, d[1] * dist]);
+  }
+  if (sparks.length > 36) sparks = sparks.slice(-12);
+  dirs.forEach((d) => {
+    if (!d[0] && !d[1]) return;
+    sparks.push({ c: hit.c, r: hit.r, tx: hit.c + d[0], ty: hit.r + d[1], a: 0.95, w: Math.floor(Math.random() * 80) });
+  });
+  memory.touches = (memory.touches || 0) + 1;
+  const tone = memory.holdUntil > Date.now() ? memory.holdTone : "calm";
+  memory.drives.boredom = Math.max(0, (memory.drives.boredom || 0) - 6);
+  if (tone === "anger") { if (Math.random() < 0.35) say("смотрит на искры"); }
+  else {
+    memory.drives.mood = Math.min(100, (memory.drives.mood || 50) + 1);
+    memory.drives.affection = Math.min(100, (memory.drives.affection || 40) + 1);
+    if (Math.random() < 0.5) say("рада этим искрам");
+  }
+  memory.episodes.push({ t: Date.now(), kind: "spark", note: "ей понравился всплеск кружков" });
+  saveAll();
+}
+function lookAt(ev) {
+  burst(ev);
+}
+function poke(side) {
+  cry = side;
+  shut[side] = performance.now() + 4200;
+  moodlet = Math.max(moodlet, shut[side]);
+  tears.push({ c: (side === "L" ? -2 : 2) + gaze[0], r: gaze[1] + 1, a: 1, w: 0 });
+  memory.pokes = (memory.pokes || 0) + 1; memory.touches = (memory.touches || 0) + 1; memory.rude = (memory.rude || 0) + 1; memory.streak = 0;
+  memory.holdTone = "anger";
+  memory.holdUntil = Date.now() + ((memory.rude >= 3) ? 3600000 : 180000);
+  memory.episodes.push({ t: Date.now(), kind: "poke", note: "запомнила тычок" });
+  const both = performance.now() < shut.L && performance.now() < shut.R;
+  say(both ? "зажмурила оба глаза" : "зажмурила глаз"); saveAll();
+}
+function pet() {
+  memory.pets = (memory.pets || 0) + 1; memory.touches = (memory.touches || 0) + 1; memory.streak = (memory.streak || 0) + 1;
+  memory.drives.affection = Math.min(100, (memory.drives.affection || 40) + 2);
+  memory.drives.mood = Math.min(100, (memory.drives.mood || 50) + 1);
+  memory.episodes.push({ t: Date.now(), kind: "pet", note: "запомнила касание" });
+  if (memory.streak === 4) { memory.streak = 1; say("привыкла к вам"); shape = gridShape(byName("нежность")); }
+  else say("запомнила касание");
+  saveAll();
+}
+function zone(ev) {
+  const hit = pointerCell(ev);
+  const c = hit.c - gaze[0];
+  const row = hit.r - gaze[1];
+  if (row <= -3 && row >= -6 && Math.abs(c) <= 6) return "brow";
+  if (row >= -3 && row <= 2 && c <= -1 && c >= -7) return "eyeL";
+  if (row >= -3 && row <= 2 && c >= 1 && c <= 7) return "eyeR";
+  if (Math.abs(c) <= 8 && row >= -6 && row <= 5) return "face";
+  return "away";
+}
+function willing() {
+  const d = memory.drives || {};
+  return (d.mood || 0) >= 46 && (d.offense || 0) < 48 && (d.energy || 0) > 28 && (d.fatigue || 0) < 82 && !asleep;
+}
+function joyful() {
+  const tone = memory.holdUntil > Date.now() ? memory.holdTone : "calm";
+  if (tone === "anger" || tone === "sad") return false;
+  return willing() && (tone === "joy" || tone === "tender" || (memory.drives.mood || 50) >= 56);
+}
+function resting() {
+  if (!memory.holdTone || memory.holdTone === "calm" || Date.now() > (memory.holdUntil || 0)) return { top: 0, bot: 0, flare: 0, squint: "none" };
+  if (memory.holdTone === "anger") return { top: 1, bot: 0, flare: 0, squint: "none" };
+  if (memory.holdTone === "joy" || memory.holdTone === "tender") return { top: 0, bot: -1, flare: 0, squint: "none" };
+  if (memory.holdTone === "sad") return { top: 0, bot: 1, flare: 0, squint: "none" };
+  return { top: 0, bot: 0, flare: 0, squint: "none" };
+}
+function turnDot(c, r, q) {
+  let x = c, y = r + 1;
+  const n = ((q % 4) + 4) % 4;
+  for (let i = 0; i < n; i++) { const t = -y; y = x; x = t; }
+  return [x, y - 1];
+}
+function crossDots() {
+  const arm = [[0, -2], [0, -1], [0, 0], [0, 1], [0, 2], [-2, 0], [-1, 0], [1, 0], [2, 0]];
+  const out = [];
+  [-3, 3].forEach((cx) => arm.forEach((d) => out.push([cx + d[0], -1 + d[1]])));
+  return out;
+}
+function pickWave() {
+  waveKind = ["ribbons", "rings", "bars", "chevrons", "drops"][Math.floor(Math.random() * 5)];
+  waveEye = ["melt", "wide", "hush", "halo"][Math.floor(Math.random() * 4)];
+  waveStep = -1;
+}
+function wavePattern(step) {
+  const f = field(view.w, view.h);
+  const dots = [];
+  const seen = {};
+  const add = (c, r, a) => {
+    if (c < f.c0 || c > f.c1 || r < f.r0 || r > f.r1) return;
+    const id = c + "," + r;
+    if (seen[id]) return;
+    seen[id] = 1;
+    dots.push({ c: c, r: r, a: a });
+  };
+  if (waveKind === "rings") {
+    for (let band = 0; band < 3; band++) {
+      const rad = 2 + ((step + band * 3) % 9);
+      for (let c = -rad; c <= rad; c++) { add(c, -1 - rad, 0.86); add(c, -1 + rad, 0.72); }
+      for (let r = -rad; r < rad; r++) { add(-rad, -1 + r, 0.8); add(rad, -1 + r, 0.8); }
     }
-    grid.innerHTML = h;
+    return dots;
   }
-
-  function renderShoeGrid() {
-    var tr = getTrack();
-    var used = usedNums(tr.sequence || [], 'shoe');
-    var grid = document.getElementById('shoeGrid');
-    var h = '';
-    for (var n = 1; n <= SHOE_MAX; n++) {
-      var cls = 'num-btn shoe-style' + (used[n] ? ' used' : '');
-      h += '<button class="' + cls + '" data-num="' + n + '">Б' + n + '</button>';
+  if (waveKind === "bars") {
+    const span = Math.max(1, f.c1 - f.c0);
+    for (let i = 0; i < 5; i++) {
+      const base = f.c0 + Math.round(((i + 0.5) / 5) * span);
+      const c = base + Math.round(Math.sin(step * 0.55 + i * 1.3));
+      for (let r = f.r0; r <= f.r1; r += 2) add(c, r, 0.74);
     }
-    grid.innerHTML = h;
+    return dots;
   }
-
-  function renderClampGrid() {
-    var tr = getTrack();
-    var used = usedNums(tr.sequence || [], 'clamp');
-    var grid = document.getElementById('clampGrid');
-    var h = '';
-    for (var n = 1; n <= CLAMP_MAX; n++) {
-      var cls = 'num-btn clamp-style' + (used[n] ? ' used' : '');
-      h += '<button class="' + cls + '" data-num="' + n + '">С' + n + '</button>';
+  if (waveKind === "chevrons") {
+    const height = Math.max(1, f.r1 - f.r0 + 1);
+    const gap = Math.max(3, Math.floor(height / 4));
+    for (let k = 0; k < 4; k++) {
+      const apex = f.r1 - ((step + k * gap) % height);
+      for (let i = 0; i <= 5; i++) { add(-i, apex + i, 0.88); add(i, apex + i, 0.88); }
     }
-    grid.innerHTML = h;
+    return dots;
   }
-
-  /* ===== NAVIGATION ===== */
-  function showScreen(id) {
-    var screens = document.querySelectorAll('.screen');
-    for (var i = 0; i < screens.length; i++) {
-      screens[i].className = 'screen' + (screens[i].id === id ? ' active' : '');
+  if (waveKind === "drops") {
+    const mid = Math.round((f.r0 + f.r1) / 2);
+    const amp = Math.max(2, Math.min(4, Math.floor((f.r1 - f.r0) / 5)));
+    for (let c = f.c0; c <= f.c1; c += 2) {
+      const top = mid + Math.round(Math.sin(c * 0.35 + step * 0.7) * amp);
+      for (let k = 0; k < 3; k++) add(c, top + k, 0.86 - k * 0.16);
     }
-    var back = document.getElementById('btnBack');
-    if (id === 'screenParks') {
-      back.style.display = 'none';
-      document.getElementById('headerTitle').textContent = 'Выбор парка';
-      state.currentPark = null;
-      state.currentTrack = null;
-      state.selectedIdx = -1;
-      renderParks();
-    } else if (id === 'screenTracks') {
-      back.style.display = '';
-      document.getElementById('headerTitle').textContent = parkName(state.currentPark);
-      state.currentTrack = null;
-      state.selectedIdx = -1;
-      renderTracks();
-    } else if (id === 'screenPath') {
-      back.style.display = '';
-      document.getElementById('headerTitle').textContent =
-        parkName(state.currentPark) + ' · Путь № ' + state.currentTrack;
-      state.selectedIdx = -1;
-      renderPath();
+    return dots;
+  }
+  const link = (x0, y0, x1, y1, a) => {
+    let x = x0, y = y0;
+    add(x, y, a);
+    const dx = Math.abs(x1 - x0), dy = Math.abs(y1 - y0);
+    if (dx + dy === 0) return;
+    const sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1;
+    let err = dx - dy;
+    for (let g = 0; g < (dx + dy) * 2 + 4; g++) {
+      if (x === x1 && y === y1) return;
+      const e2 = 2 * err;
+      const stepX = e2 > -dy, stepY = e2 < dx;
+      if (stepX && stepY) {
+        if (dx >= dy) {
+          err -= dy; x += sx; add(x, y, a);
+          if (x === x1 && y === y1) return;
+          err += dx; y += sy;
+        } else {
+          err += dx; y += sy; add(x, y, a);
+          if (x === x1 && y === y1) return;
+          err -= dy; x += sx;
+        }
+      } else if (stepX) { err -= dy; x += sx; }
+      else if (stepY) { err += dx; y += sy; }
+      else return;
+      add(x, y, a);
+    }
+  };
+  const height = Math.max(1, f.r1 - f.r0);
+  const bands = Math.max(3, Math.min(5, Math.round(height / 8)));
+  const amp = height > 22 ? 3 : 2;
+  const thick = 2;
+  const pad = amp + thick + 1;
+  const inner = Math.max(1, height - pad * 2);
+  for (let b = 0; b < bands; b++) {
+    const base = f.r0 + pad + Math.round(((b + 0.5) / bands) * inner);
+    const phase = step * 0.62 + b * 1.9;
+    const yAt = (c, shift) => Math.max(f.r0, Math.min(f.r1, base + Math.round(Math.sin(c * 0.42 + phase) * amp) + shift));
+    let pc = f.c0, pr = yAt(f.c0, 0);
+    const first = [pc, pr];
+    for (let c = f.c0 + 1; c <= f.c1; c++) { const r = yAt(c, 0); link(pc, pr, c, r, 0.92); pc = c; pr = r; }
+    const endR = yAt(f.c1, thick);
+    link(pc, pr, f.c1, endR, 0.78);
+    pc = f.c1; pr = endR;
+    for (let c = f.c1 - 1; c >= f.c0; c--) { const r = yAt(c, thick); link(pc, pr, c, r, 0.78); pc = c; pr = r; }
+    link(pc, pr, first[0], first[1], 0.78);
+  }
+  return dots;
+}
+function flourish(now) {
+  const busy = asleep || now < shut.L || now < shut.R;
+  if (busy) { crossUntil = 0; waveUntil = 0; quarter = 0; spinLeft = 0; }
+  if (show === "crosses") crossUntil = Math.max(crossUntil, now + 520);
+  if (show === "wave") waveUntil = Math.max(waveUntil, now + 520);
+  if (spinLeft > 0 && now >= spinAt) { spinAt = now + 340; quarter = (quarter + 1) % 4; spinLeft -= 1; }
+  const turning = quarter || spinLeft;
+  const waveOn = !busy && !turning && (show === "wave" || (show === "none" && now < waveUntil));
+  const crossOn = !busy && !turning && now < crossUntil && waveOpen < 0.18;
+  waveOpen = glide(waveOpen, waveOn ? 1 : 0, 1500);
+  crossOpen = glide(crossOpen, crossOn ? 1 : 0, 980);
+  showOpen = glide(showOpen, !busy && show !== "none" && show !== "wave" ? 1 : 0, 1100);
+  if (crossOpen > 0.8 && waveOpen < 0.25) {
+    if (now >= nextShake) { nextShake = now + 110; shakePhase = (shakePhase + 1) % 4; }
+  } else shakePhase = 0;
+  if (waveOpen > 0.02 && show !== "wave") {
+    const step = Math.floor(now / 180);
+    if (step !== waveStep) { waveStep = step; waveDots = wavePattern(step); }
+  } else if (waveOpen <= 0.02 && show !== "wave") { waveDots = []; waveStep = -1; }
+  if (show === "none" && showOpen < 0.03) showDots = [];
+  if (busy) return;
+  if (show !== "none" || hold || now < moodlet || waveOpen > 0.05 || crossOpen > 0.05 || turning || now < nextFlour) return;
+  const pace = Math.max(0.55, Math.min(1.8, Number(settings.activity) || 1.2));
+  nextFlour = now + (pace >= 1.45 ? 8000 : pace >= 0.9 ? 14000 : 22000) + Math.random() * 9000;
+  const tone = memory.holdUntil > Date.now() ? memory.holdTone : "calm";
+  if (tone === "anger" || tone === "sad") return;
+  const roll = Math.random();
+  if (roll < 0.4) { crossUntil = now + 2600 + Math.random() * 1200; nextShake = now; }
+  else if (roll < 0.72) { pickWave(); waveFrom = now; waveUntil = now + 6400; }
+  else if (pace >= 0.9 && !quarter && !spinLeft) {
+    spinLeft = 4; spinAt = now + 360; crossUntil = 0;
+    try { window.dispatchEvent(new CustomEvent("micasa-turn", { detail: { quarters: 4 } })); } catch (e) {}
+  }
+  else { pickWave(); waveFrom = now; waveUntil = now + 5600; }
+}
+function frame(now) {
+  fitCanvas();
+  const d = memory.drives;
+  const pace = Math.max(0.55, Math.min(1.8, Number(settings.activity) || 1.2));
+  if (settings.sleep && !asleep && d.fatigue > 82 && d.energy < 30 && Math.random() < 0.002) { asleep = true; wakeAt = now + 16000; nextZ = now + 300; say("засыпает"); }
+  if (asleep && now > wakeAt) { asleep = false; base = [0, 0]; zs = []; }
+  if (hold && !hold.raged && hold.z === "brow" && now - hold.t > 2200) {
+    hold.raged = true;
+    memory.drives.offense = Math.min(100, (memory.drives.offense || 0) + 18);
+    memory.holdTone = "anger";
+    memory.holdUntil = Date.now() + 600000;
+    say("злится на вас");
+    memory.episodes.push({ t: Date.now(), kind: "rage", note: "злилась из-за долгого лба" });
+    saveAll();
+  }
+  if (!asleep && now > nextBlink) {
+    if (now < crossUntil || spinLeft || quarter || waveOpen > 0.12 || crossOpen > 0.12) nextBlink = now + 480;
+    else {
+    const step = (n) => {
+      const t = performance.now();
+      if (t >= shut.L) base[0] = n;
+      if (t >= shut.R) base[1] = n;
+    };
+    step(1);
+    const every = pace >= 1.45 ? 2400 : pace >= 0.95 ? 3600 : 5600;
+    nextBlink = now + every + Math.random() * every;
+    setTimeout(() => step(2), 140);
+    setTimeout(() => step(1), 380);
+    setTimeout(() => step(0), 560);
     }
   }
-
-  /* ===== ACTIONS ===== */
-  function addItem(type, num, side) {
-    var tr = getTrack();
-    if (!tr) return;
-    /* prevent duplicate wagons / shoes / clamps by number */
-    var seq = tr.sequence;
-    for (var i = 0; i < seq.length; i++) {
-      if (seq[i].type === type && seq[i].num === num) return;
-    }
-    var item = { type: type, num: num };
-    if (side) item.side = side;
-    seq.push(item);
-    state.selectedIdx = seq.length - 1;
-    saveState();
-    renderPath();
-    /* scroll to end */
-    var scroll = document.querySelector('.sequence-scroll');
-    if (scroll) {
-      setTimeout(function () {
-        scroll.scrollLeft = scroll.scrollWidth;
-      }, 50);
+  if (!asleep && !face && !motion && now > nextLook && !(hold && hold.z === "brow")) {
+    if (now < lookLock) nextLook = lookLock + 400;
+    else {
+      const f0 = field(view.w, view.h);
+      const edgeX = [0, f0.c0 + 6, f0.c1 - 6, Math.round((f0.c1 - 6) / 2), Math.round((f0.c0 + 6) / 2)];
+      const edgeY = [0, 0, f0.r0 + 3, f0.r1 - 2];
+      const spots = pace >= 0.9 ? edgeX.map((x, i) => [x, edgeY[i % edgeY.length]]) : [[0, 0], [-1, 0], [1, 0], [0, -1]];
+      target = spots[Math.floor(Math.random() * spots.length)];
+      const gap = pace >= 1.45 ? 1600 : pace >= 0.9 ? 2800 : 5400;
+      nextLook = now + gap + Math.random() * gap;
     }
   }
-
-  function deleteSelected() {
-    var tr = getTrack();
-    if (!tr || state.selectedIdx < 0) return;
-    tr.sequence.splice(state.selectedIdx, 1);
-    state.selectedIdx = -1;
-    saveState();
-    renderPath();
+  const f = field(view.w, view.h);
+  const minX = f.c0 + 6, maxX = f.c1 - 6, minY = f.r0 + 3, maxY = f.r1 - 2;
+  if (!(hold && hold.z === "brow") && now - gazeAt > 110) {
+    gazeAt = now;
+    if (gaze[0] !== target[0]) gaze[0] += Math.sign(target[0] - gaze[0]);
+    if (gaze[1] !== target[1]) gaze[1] += Math.sign(target[1] - gaze[1]);
   }
-
-  function moveSelected(dir) {
-    var tr = getTrack();
-    if (!tr || state.selectedIdx < 0) return;
-    var idx = state.selectedIdx;
-    var newIdx = idx + dir;
-    if (newIdx < 0 || newIdx >= tr.sequence.length) return;
-    var tmp = tr.sequence[idx];
-    tr.sequence[idx] = tr.sequence[newIdx];
-    tr.sequence[newIdx] = tmp;
-    state.selectedIdx = newIdx;
-    saveState();
-    renderPath();
-  }
-
-  function applyWagonCount() {
-    var tr = getTrack();
-    if (!tr) return;
-    var input = document.getElementById('wagonCount');
-    var val = parseInt(input.value, 10);
-    if (isNaN(val) || val < 0) val = 0;
-    if (val > 200) val = 200;
-    tr.wagonCount = val;
-    /* remove wagons with num > new count */
-    var newSeq = [];
-    for (var i = 0; i < tr.sequence.length; i++) {
-      var it = tr.sequence[i];
-      if (it.type === 'wagon' && it.num > val) continue;
-      newSeq.push(it);
+  gaze[0] = Math.max(minX, Math.min(maxX, gaze[0]));
+  gaze[1] = Math.max(minY, Math.min(maxY, gaze[1]));
+  if (asleep) {
+    lids = [2, 2]; shape = { top: 0, bot: 0, flare: 0, squint: "none" }; parts = null;
+    if (now > nextZ && zs.length < 6) {
+      nextZ = now + 700;
+      zs.push({ c: -4 + gaze[0], r: -4 + gaze[1], a: 1, w: 0 });
+      zs.push({ c: 4 + gaze[0], r: -4 + gaze[1], a: 1, w: 0 });
     }
-    tr.sequence = newSeq;
-    if (state.selectedIdx >= newSeq.length) state.selectedIdx = -1;
-    saveState();
-    renderPath();
-  }
-
-  function clearPath() {
-    var tr = getTrack();
-    if (!tr) return;
-    tr.sequence = [];
-    tr.wagonCount = 0;
-    state.selectedIdx = -1;
-    saveState();
-    renderPath();
-  }
-
-  function clearPark() {
-    var park = state.parks[state.currentPark];
-    if (!park) return;
-    for (var t = 1; t <= TRACK_COUNT; t++) {
-      park.tracks[t] = { wagonCount: 0, sequence: [] };
+  } else {
+    lids = [now < shut.L ? 2 : base[0], now < shut.R ? 2 : base[1]];
+    shape = resting();
+    parts = null;
+    if (hear === "speech") {
+      const tone = memory.holdUntil > Date.now() ? memory.holdTone : "calm";
+      if (tone !== "anger" && tone !== "sad") shape = { top: 0, bot: 0, flare: 1, squint: "none" };
     }
-    saveState();
-    renderTracks();
   }
-
-  /* ===== MODAL ===== */
-  var modalCallback = null;
-
-  function showModal(title, text, confirmText, isDanger, extraHtml, cb) {
-    document.getElementById('modalTitle').textContent = title;
-    document.getElementById('modalText').textContent = text;
-    document.getElementById('modalExtra').innerHTML = extraHtml || '';
-    var conf = document.getElementById('modalConfirm');
-    conf.textContent = confirmText || 'Подтвердить';
-    conf.className = 'confirm' + (isDanger ? ' danger' : '');
-    modalCallback = cb;
-    document.getElementById('modal').className = 'modal-overlay visible';
-  }
-
-  function hideModal() {
-    document.getElementById('modal').className = 'modal-overlay';
-    modalCallback = null;
-  }
-
-  /* ===== MENU / BACKUP ===== */
-  function openMenu() {
-    var extra =
-      '<div class="backup-area">' +
-      '<p style="font-size:12px;color:#8a8e93;margin-bottom:8px;">Резервная копия (экспорт / импорт)</p>' +
-      '<textarea id="backupText" placeholder="Здесь появится JSON для копирования, или вставьте данные для импорта"></textarea>' +
-      '<div class="backup-btns">' +
-      '<button class="btn-sm" id="btnExport">Экспорт</button>' +
-      '<button class="btn-sm" id="btnImport">Импорт</button>' +
-      '</div></div>';
-
-    if (state.currentPark) {
-      extra += '<div style="margin-top:16px;"><button class="btn-sm danger" id="btnClearPark" style="width:100%;">Очистить весь парк</button></div>';
+  tears.forEach((t) => { t.w = (t.w || 0) + 16; if (t.w > 150) { t.w = 0; t.r += 1; t.a -= 0.18; } });
+  tears = tears.filter((t) => t.a > 0.2 && t.r < 8);
+  sparks.forEach((s) => {
+    s.w = (s.w || 0) + 16;
+    if (s.w > 120) {
+      s.w = 0;
+      if (s.c !== s.tx) s.c += Math.sign(s.tx - s.c);
+      if (s.r !== s.ty) s.r += Math.sign(s.ty - s.r);
+      s.a -= 0.14;
     }
-
-    showModal('Меню', 'RAILWAY CONTROL · локальное хранение', 'Закрыть', false, extra, function () {
-      hideModal();
+  });
+  sparks = sparks.filter((s) => s.a > 0.16);
+  zs.forEach((z) => { z.w = (z.w || 0) + 16; if (z.w > 190) { z.w = 0; z.r -= 1; z.a -= 0.16; } });
+  zs = zs.filter((z) => z.a > 0.18 && z.r > -9);
+  if (show !== "none" && now > showUntil) show = "none";
+  if (ear) sampleMusic(now);
+  flourish(now);
+  if (!asleep && show !== "none") {
+    const level = ear && ear.level ? ear.level : 0.4;
+    shape = { top: level > 0.75 ? -1 : 0, bot: level > 0.6 ? -1 : 0, flare: level > 0.28 ? 1 : 0, squint: "none" };
+  }
+  const toneName = resting().top === 1 ? "злость" : resting().bot === -1 ? "радость" : resting().bot === 1 ? "грусть" : "спокойствие";
+  const label = asleep ? "сон" : (now < moodlet ? "печаль" : (hear === "speech" ? "интерес" : (show !== "none" ? "веселье" : toneName)));
+  const showName = { hop: "прыжки", sway: "качание", crosses: "крестики", wave: "волна", ripple: "круги", widen: "шире", sparks: "искры", orbit: "круг", drops: "капли" }[show] || "танцует";
+  const act = asleep ? "спит" : (now < moodlet ? "плачет" : (hear === "speech" ? "слушает" : (quarter || spinLeft ? "кружится" : (crossOpen > 0.2 && show === "none" ? "крестики" : (waveOpen > 0.2 && show === "none" ? "волны" : (show !== "none" ? showName : (settings.camera && !watch ? "не следит за камерой" : "наблюдает")))))));
+  if (settings.thoughts) {
+    nm.textContent = (settings.name || "MICASA").trim() || "MICASA";
+    st.textContent = label + " · " + act + (thought && now < thoughtUntil ? " · " + thought : "");
+  } else {
+    nm.textContent = "";
+    st.textContent = "";
+  }
+  document.getElementById("extra").textContent = settings.thoughts ? (settings.music ? (hear === "speech" ? "Слышит речь и смотрит с интересом." : (joyful() ? (show === "none" ? "Слушает музыку и вот-вот затанцует." : "Музыка ей по душе.") : "Слышит, но радости для танца нет.")) : (settings.camera ? (watch ? "Камера смотрит." : "Камера включена, она смотрит в свою сторону.") : "")) : "";
+  const eyeShape = shape;
+  if ((show === "wave" && showOpen > 0.22) || (show === "none" && waveOpen > 0.22 && now < waveUntil + 500)) {
+    if (waveEye === "wide") shape = { top: -1, bot: -1, flare: 1, squint: "none" };
+    else if (waveEye === "hush") shape = { top: 1, bot: 0, flare: 0, squint: "none" };
+  }
+  draw(ctx, faceCv, gaze, lids, shape, parts, tears, zs, !!settings.grid);
+  shape = eyeShape;
+  drawLab(now);
+  if (settings.games && !game && d.boredom > 70 && Math.random() < 0.002) { game = Math.random() < 0.5 ? -2 : 2; target = [game, 0]; setTimeout(() => { game = null; }, 6000); }
+  d.fatigue = Math.min(100, (d.fatigue || 0) + (asleep ? -0.02 : 0.004));
+  d.energy = Math.max(0, Math.min(100, (d.energy || 50) + (asleep ? 0.02 : -0.002)));
+  requestAnimationFrame(frame);
+}
+function king(c, r, tc, tr) { return [c + Math.sign(tc - c), r + Math.sign(tr - r)]; }
+function cheb(a, b) { return Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1])); }
+function translation(prev, ideal) {
+  if (!prev.length || prev.length !== ideal.length) return null;
+  let pc = 0, pr = 0, ic = 0, ir = 0;
+  prev.forEach((c) => { pc += c[0]; pr += c[1]; });
+  ideal.forEach((c) => { ic += c[0]; ir += c[1]; });
+  const n = prev.length;
+  if ((ic - pc) % n || (ir - pr) % n) return null;
+  const dx = (ic - pc) / n, dy = (ir - pr) / n;
+  const have = {};
+  for (let i = 0; i < prev.length; i++) {
+    const k = (prev[i][0] + dx) + "," + (prev[i][1] + dy);
+    if (have[k]) return null;
+    have[k] = 1;
+  }
+  for (let i = 0; i < ideal.length; i++) if (!have[ideal[i][0] + "," + ideal[i][1]]) return null;
+  return [dx, dy];
+}
+function stepCells(prev, ideal) {
+  const shift = translation(prev, ideal);
+  if (shift) {
+    const sx = Math.sign(shift[0]), sy = Math.sign(shift[1]);
+    if (!sx && !sy) return prev.map((c) => [c[0], c[1]]);
+    return prev.map((c) => [c[0] + sx, c[1] + sy]);
+  }
+  const used = {}, pairs = [];
+  for (let i = 0; i < prev.length; i++) for (let j = 0; j < ideal.length; j++) pairs.push([cheb(prev[i], ideal[j]), i, j]);
+  pairs.sort((a, b) => a[0] - b[0]);
+  const assign = {};
+  pairs.forEach((p) => { if (assign[p[1]] == null && !used[p[2]]) { assign[p[1]] = p[2]; used[p[2]] = 1; } });
+  const out = [], seen = {};
+  const put = (c) => { const k = c[0] + "," + c[1]; if (seen[k]) return; seen[k] = 1; out.push(c); };
+  for (let i = 0; i < prev.length; i++) {
+    const j = assign[i];
+    if (j == null) {
+      if (!ideal.length) continue;
+      let host = ideal[0], best = 99;
+      ideal.forEach((t) => { const d = cheb(prev[i], t); if (d < best) { best = d; host = t; } });
+      if (best <= 1) continue;
+      put(king(prev[i][0], prev[i][1], host[0], host[1]));
+    } else put(king(prev[i][0], prev[i][1], ideal[j][0], ideal[j][1]));
+  }
+  ideal.forEach((to, j) => {
+    if (used[j]) return;
+    let host = out[0], best = 99;
+    out.forEach((o) => { const d = cheb(o, to); if (d < best) { best = d; host = o; } });
+    if (!host || best <= 1) put(to);
+    else put(king(host[0], host[1], to[0], to[1]));
+  });
+  return out;
+}
+function chase(key, ideal, now) {
+  const slot = chases[key];
+  if (!slot) { chases[key] = { at: now, cells: ideal.map((c) => [c[0], c[1]]) }; return chases[key].cells; }
+  if (now - slot.at < 100) return slot.cells;
+  slot.at = now;
+  slot.cells = stepCells(slot.cells, ideal);
+  return slot.cells;
+}
+function flowDots(prev, next, ox, oy, births) {
+  const used = {}, at = {};
+  next.forEach((d, i) => { const k = d.c + "," + d.r; if (at[k] == null) at[k] = i; });
+  const out = [], seen = {}, loose = [];
+  const put = (c, r, a) => { const k = c + "," + r; if (seen[k]) return; seen[k] = 1; out.push({ c: c, r: r, a: a }); };
+  prev.forEach((d) => {
+    const k = d.c + "," + d.r, exact = at[k];
+    if (exact != null && !used[exact]) { used[exact] = 1; put(d.c, d.r, d.a || 0.8); }
+    else loose.push(d);
+  });
+  loose.forEach((d) => {
+    let best = -1, bestD = 99;
+    for (let j = 0; j < next.length; j++) {
+      if (used[j]) continue;
+      const dist = Math.max(Math.abs(next[j].c - d.c), Math.abs(next[j].r - d.r));
+      if (dist < bestD) { bestD = dist; best = j; }
+    }
+    if (best >= 0 && bestD < 40) {
+      used[best] = 1;
+      const s = king(d.c, d.r, next[best].c, next[best].r);
+      put(s[0], s[1], next[best].a || next[best].alpha || 0.8);
+    } else {
+      const s = king(d.c, d.r, ox, oy);
+      if (s[0] !== ox || s[1] !== oy) put(s[0], s[1], (d.a || 0.6) * 0.72);
+    }
+  });
+  let born = 0;
+  for (let j = 0; j < next.length && born < births; j++) {
+    if (used[j]) continue;
+    const g = next[j];
+    let host = [ox, oy], bestD = Math.max(Math.abs(g.c - ox), Math.abs(g.r - oy));
+    out.forEach((d) => {
+      const dist = Math.max(Math.abs(g.c - d.c), Math.abs(g.r - d.r));
+      if (dist < bestD) { bestD = dist; host = [d.c, d.r]; }
     });
-
-    setTimeout(function () {
-      var exp = document.getElementById('btnExport');
-      var imp = document.getElementById('btnImport');
-      var clr = document.getElementById('btnClearPark');
-      if (exp) {
-        exp.onclick = function () {
-          var data = JSON.stringify({ parks: state.parks, version: 1, exported: new Date().toISOString() });
-          document.getElementById('backupText').value = data;
-        };
-      }
-      if (imp) {
-        imp.onclick = function () {
-          var raw = document.getElementById('backupText').value;
-          try {
-            var data = JSON.parse(raw);
-            if (!data || !data.parks) throw new Error('bad');
-            state.parks = data.parks;
-            /* ensure structure */
-            for (var i = 0; i < PARKS.length; i++) {
-              var pid = PARKS[i].id;
-              if (!state.parks[pid]) state.parks[pid] = { tracks: {} };
-              for (var t = 1; t <= TRACK_COUNT; t++) {
-                if (!state.parks[pid].tracks[t]) {
-                  state.parks[pid].tracks[t] = { wagonCount: 0, sequence: [] };
-                }
-              }
-            }
-            saveState();
-            hideModal();
-            if (state.currentTrack) renderPath();
-            else if (state.currentPark) renderTracks();
-            else renderParks();
-            alert('Данные импортированы');
-          } catch (e) {
-            alert('Ошибка импорта. Проверьте данные.');
-          }
-        };
-      }
-      if (clr) {
-        clr.onclick = function () {
-          hideModal();
-          showModal(
-            'Очистить парк',
-            'Удалить все данные по всем 8 путям парка «' + parkName(state.currentPark) + '»?',
-            'Очистить',
-            true,
-            '',
-            function () {
-              clearPark();
-              hideModal();
-            }
-          );
-        };
-      }
-    }, 50);
+    if (bestD <= 1) put(g.c, g.r, g.a || g.alpha || 0.8);
+    else { const s = king(host[0], host[1], g.c, g.r); put(s[0], s[1], 0.7); }
+    used[j] = 1; born += 1;
+    if (out.length > 720) break;
   }
-
-  /* ===== EVENT BINDING ===== */
-  function bind() {
-    /* parks */
-    document.getElementById('parksGrid').onclick = function (e) {
-      var btn = e.target;
-      while (btn && btn !== this && !btn.getAttribute('data-park')) btn = btn.parentNode;
-      if (btn && btn.getAttribute('data-park')) {
-        state.currentPark = btn.getAttribute('data-park');
-        showScreen('screenTracks');
-      }
-    };
-
-    /* tracks */
-    document.getElementById('tracksList').onclick = function (e) {
-      var btn = e.target;
-      while (btn && btn !== this && !btn.getAttribute('data-track')) btn = btn.parentNode;
-      if (btn && btn.getAttribute('data-track')) {
-        state.currentTrack = parseInt(btn.getAttribute('data-track'), 10);
-        showScreen('screenPath');
-      }
-    };
-
-    /* back */
-    document.getElementById('btnBack').onclick = function () {
-      if (state.currentTrack) {
-        showScreen('screenTracks');
-      } else {
-        showScreen('screenParks');
-      }
-    };
-
-    /* menu */
-    document.getElementById('btnMenu').onclick = openMenu;
-
-    /* tabs */
-    var tabs = document.querySelectorAll('.tab');
-    for (var i = 0; i < tabs.length; i++) {
-      tabs[i].onclick = function () {
-        var tab = this.getAttribute('data-tab');
-        state.activeTab = tab;
-        for (var j = 0; j < tabs.length; j++) {
-          tabs[j].className = 'tab' + (tabs[j].getAttribute('data-tab') === tab ? ' active' : '');
-        }
-        document.getElementById('tabWagons').style.display = tab === 'wagons' ? '' : 'none';
-        document.getElementById('tabShoes').style.display = tab === 'shoes' ? '' : 'none';
-        document.getElementById('tabClamps').style.display = tab === 'clamps' ? '' : 'none';
-        state.selectedIdx = -1;
-        renderPath();
-      };
+  return out;
+}
+function flowed(key, next, ox, oy, now, births) {
+  const slot = flows[key];
+  if (!slot) { flows[key] = { at: now, dots: flowDots([], next, ox, oy, births) }; return flows[key].dots; }
+  if (now - slot.at < 88) return slot.dots;
+  slot.at = now;
+  slot.dots = flowDots(slot.dots, next, ox, oy, births);
+  return slot.dots;
+}
+function draw(context, canvas, g, ld, sh, pr, tr, zz, grid) {
+  fitCanvas();
+  const w = view.w, h = view.h;
+  const bw = canvas.width, bh = canvas.height;
+  const scale = Math.min(bw / w, bh / h);
+  context.setTransform(1, 0, 0, 1, 0, 0);
+  context.imageSmoothingEnabled = false;
+  context.globalAlpha = 1;
+  context.fillStyle = settings.bg || "#000";
+  context.fillRect(0, 0, bw, bh);
+  const f = field(w, h);
+  const gap = f.gap;
+  const inkN = Math.max(1, Math.min(10, Math.round(Number(settings.inkSize) || 5)));
+  const gridN = Math.max(1, Math.min(10, Math.round(Number(settings.gridSize) || 2)));
+  const rad = (inkN / 10) * (gap / 2);
+  const speck = (gridN / 10) * (gap / 2);
+  const sq = !!settings.squares;
+  const stamps = {};
+  function stamp(color, px) {
+    const key = color + ":" + px;
+    if (stamps[key]) return stamps[key];
+    const cnv = document.createElement("canvas");
+    cnv.width = px * 2; cnv.height = px * 2;
+    const pen = cnv.getContext("2d");
+    pen.fillStyle = color;
+    pen.beginPath(); pen.arc(px, px, px, 0, Math.PI * 2); pen.fill();
+    const img = pen.getImageData(0, 0, cnv.width, cnv.height);
+    const hex = String(color).replace("#", "");
+    const n = parseInt(hex.length === 3 ? hex.split("").map((ch) => ch + ch).join("") : hex, 16);
+    const R = (n >> 16) & 255, G = (n >> 8) & 255, B = n & 255;
+    for (let i = 0; i < img.data.length; i += 4) {
+      if (img.data[i + 3] >= 128) { img.data[i] = R; img.data[i + 1] = G; img.data[i + 2] = B; img.data[i + 3] = 255; }
+      else img.data[i + 3] = 0;
     }
-
-    /* side buttons for shoes */
-    document.getElementById('tabShoes').onclick = function (e) {
-      var t = e.target;
-      if (t.className && t.className.indexOf('side-btn') !== -1) {
-        var side = t.getAttribute('data-side');
-        state.shoeSide = side;
-        var btns = this.querySelectorAll('.side-btn');
-        for (var i = 0; i < btns.length; i++) {
-          btns[i].className = 'side-btn' + (btns[i].getAttribute('data-side') === side ? ' active' : '');
-        }
-      } else if (t.getAttribute('data-num')) {
-        var num = parseInt(t.getAttribute('data-num'), 10);
-        addItem('shoe', num, state.shoeSide);
-      }
-    };
-
-    /* side buttons for clamps */
-    document.getElementById('tabClamps').onclick = function (e) {
-      var t = e.target;
-      if (t.className && t.className.indexOf('side-btn') !== -1) {
-        var side = t.getAttribute('data-side');
-        state.clampSide = side;
-        var btns = this.querySelectorAll('.side-btn');
-        for (var i = 0; i < btns.length; i++) {
-          btns[i].className = 'side-btn' + (btns[i].getAttribute('data-side') === side ? ' active' : '');
-        }
-      } else if (t.getAttribute('data-num')) {
-        var num = parseInt(t.getAttribute('data-num'), 10);
-        addItem('clamp', num, state.clampSide);
-      }
-    };
-
-    /* wagon grid */
-    document.getElementById('wagonGrid').onclick = function (e) {
-      var t = e.target;
-      if (t.getAttribute('data-num')) {
-        var num = parseInt(t.getAttribute('data-num'), 10);
-        addItem('wagon', num, null);
-      }
-    };
-
-    /* apply wagons */
-    document.getElementById('btnApplyWagons').onclick = applyWagonCount;
-
-    /* sequence select */
-    document.getElementById('sequence').onclick = function (e) {
-      var t = e.target;
-      while (t && t !== this && !t.getAttribute('data-idx')) t = t.parentNode;
-      if (t && t.getAttribute('data-idx')) {
-        var idx = parseInt(t.getAttribute('data-idx'), 10);
-        state.selectedIdx = (state.selectedIdx === idx) ? -1 : idx;
-        renderPath();
-      }
-    };
-
-    /* item actions */
-    document.getElementById('btnMoveLeft').onclick = function () { moveSelected(-1); };
-    document.getElementById('btnMoveRight').onclick = function () { moveSelected(1); };
-    document.getElementById('btnDeleteItem').onclick = function () {
-      showModal(
-        'Удалить объект',
-        'Удалить выбранный объект из последовательности?',
-        'Удалить',
-        true,
-        '',
-        function () {
-          deleteSelected();
-          hideModal();
-        }
-      );
-    };
-
-    /* clear path */
-    document.getElementById('btnClearPath').onclick = function () {
-      showModal(
-        'Очистить путь',
-        'Удалить все объекты и сбросить количество вагонов на этом пути?',
-        'Очистить',
-        true,
-        '',
-        function () {
-          clearPath();
-          hideModal();
-        }
-      );
-    };
-
-    /* modal */
-    document.getElementById('modalCancel').onclick = hideModal;
-    document.getElementById('modalConfirm').onclick = function () {
-      if (modalCallback) modalCallback();
-      else hideModal();
-    };
-    document.getElementById('modal').onclick = function (e) {
-      if (e.target === this) hideModal();
-    };
+    pen.putImageData(img, 0, 0);
+    stamps[key] = cnv;
+    return cnv;
   }
-
-  /* ===== INIT ===== */
-  loadState();
-  bind();
-  showScreen('screenParks');
-})();
+  const dot = (c, r, radius, a) => {
+    const px = Math.max(1, Math.round(radius * scale));
+    const x = Math.round((f.ox + c * gap) * scale);
+    const y = Math.round((f.oy + r * gap) * scale);
+    context.globalAlpha = a;
+    if (sq) { context.fillRect(x - px, y - px, px * 2, px * 2); return; }
+    const img = stamp(String(context.fillStyle), px);
+    context.drawImage(img, x - px, y - px);
+  };
+  if (grid) {
+    context.fillStyle = settings.gridInk || "#2c2c2c";
+    for (let c = f.c0; c <= f.c1; c++) for (let r = f.r0; r <= f.r1; r++) dot(c, r, speck, 1);
+  }
+  context.fillStyle = settings.ink || "#f4f4f4";
+  const waveEnv = show === "wave" ? Math.max(waveOpen, showOpen) : waveOpen;
+  const melt = waveEye === "melt" ? Math.min(1, waveEnv * 1.15) : 0;
+  const crossN = waveEye === "halo" ? Math.max(crossOpen, waveEnv * 0.92) : crossOpen;
+  const lidsDown = ld[0] >= 1 || ld[1] >= 1;
+  const nowDraw = performance.now();
+  const waveTarget = show === "wave" ? showDots : waveDots;
+  const waveShown = flowed("wave", waveTarget, g[0], g[1] - 1, nowDraw, waveTarget.length ? 4 + Math.round(melt * 22) : 0);
+  const markTarget = show === "wave" ? [] : showDots;
+  const marks = flowed("marks", markTarget, g[0], g[1] - 1, nowDraw, markTarget.length ? 12 : 0);
+  marks.forEach((p) => dot(p.c, p.r, Math.max(1, rad * 0.62), Math.min(0.9, p.a || 0.8)));
+  waveShown.forEach((p) => dot(p.c, p.r, rad, Math.min(0.86, p.a || 0.75)));
+  const shaking = crossN > 0.8 && melt < 0.25 && !lidsDown && !quarter;
+  const shake = shaking ? [[1, 0], [0, 1], [-1, 0], [0, -1]][shakePhase % 4] : [0, 0];
+  let ideal;
+  if (!lidsDown && !quarter && crossN >= 0.22) {
+    const arm = crossN >= 0.82 ? 2 : 1;
+    ideal = [];
+    [-3, 3].forEach((cx) => {
+      ideal.push([cx + g[0] + shake[0], -1 + g[1] + shake[1]]);
+      for (let k = 1; k <= arm; k++) {
+        ideal.push([cx + g[0] + shake[0], -1 - k + g[1] + shake[1]]);
+        ideal.push([cx + g[0] + shake[0], -1 + k + g[1] + shake[1]]);
+        ideal.push([cx - k + g[0] + shake[0], -1 + g[1] + shake[1]]);
+        ideal.push([cx + k + g[0] + shake[0], -1 + g[1] + shake[1]]);
+      }
+    });
+  } else {
+    ideal = cells("L", sh, ld[0]).concat(cells("R", sh, ld[1])).map((c) => {
+      const p = turnDot(c[0], c[1], lidsDown ? 0 : quarter);
+      return [p[0] + g[0], p[1] + g[1]];
+    });
+  }
+  const eyeA = lidsDown ? 1 : Math.max(0, 1 - melt * melt);
+  if (eyeA > 0.035) chase("live", ideal, nowDraw).forEach((c) => dot(c[0], c[1], rad, eyeA));
+  sparks.forEach((s) => dot(s.c, s.r, Math.max(1, rad * 0.42), s.a));
+  if (pr) {
+    [[-4, -4], [-3, -4 + pr.brow], [3, -4], [4, -4 + pr.brow]].forEach((c) => dot(c[0] + g[0], c[1] + g[1], Math.max(1, rad * 0.58), 0.9));
+    const mouth = pr.mouth === "up" ? [[-1, 4], [0, 3], [1, 4]] : pr.mouth === "down" ? [[-1, 3], [0, 4], [1, 3]] : pr.mouth === "flat" ? [[-1, 4], [1, 4]] : [];
+    mouth.forEach((c) => dot(c[0] + g[0], c[1] + g[1], Math.max(1, rad * 0.5), 0.9));
+  }
+  tr.forEach((t) => dot(t.c, t.r, Math.max(1, rad * 0.46), t.a));
+  zz.forEach((z) => dot(z.c, z.r, Math.max(1, rad * 0.34), z.a));
+  context.globalAlpha = 1;
+}
+function cells(side, sh, lid) {
+  const cx = side === "L" ? -3 : 3;
+  const sign = side === "L" ? 1 : -1;
+  const place = (dx, dy) => [cx + sign * dx, dy];
+  if (lid >= 1) {
+    const drop = lid >= 2 ? 2 : 1;
+    const out = [];
+    EYE.forEach((d, i) => {
+      if (lid >= 2 && (i === 2 || i === 3)) return;
+      out.push(place(d[0], i < 2 ? d[1] + drop : d[1]));
+    });
+    return out;
+  }
+  const topDy = sh.squint === side ? 1 : sh.top;
+  const flare = sh.flare ? 1 : 0;
+  return EYE.map((d, i) => {
+    let dx = d[0], dy = d[1];
+    if (i < 2) dy += topDy;
+    if (i >= 6) dy += sh.bot;
+    if (i === 2) dx -= flare;
+    if (i === 3) dx += flare;
+    if (i === 4 || i === 5) dx += dx < 0 ? -flare : flare;
+    return [cx + sign * dx, dy];
+  });
+}
+async function toggleCam(on) {
+  if (!on) { if (cam) cam.getTracks().forEach((t) => t.stop()); cam = null; face = motion = false; return; }
+  try {
+    cam = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false });
+    const video = document.createElement("video");
+    video.srcObject = cam; video.muted = true; await video.play();
+    const mini = document.createElement("canvas"); mini.width = 48; mini.height = 36;
+    const mctx = mini.getContext("2d", { willReadFrequently: true });
+    let prev = null, last = 0;
+    const scan = () => {
+      if (!settings.camera || !cam) return;
+      if (performance.now() - last > 280) {
+        last = performance.now();
+        mctx.drawImage(video, 0, 0, 48, 36);
+        const img = mctx.getImageData(0, 0, 48, 36);
+        if (prev) {
+          let n = 0, sx = 0;
+          for (let i = 0; i < img.data.length; i += 16) {
+            const d = Math.abs(img.data[i] - prev.data[i]);
+            if (d > 28) { n++; sx += (i / 4) % 48; }
+          }
+          motion = n > 18;
+          if (watch && motion && performance.now() > lookLock) target = [sx / n < 24 ? 1 : -1, 0];
+        }
+        prev = img;
+        if (performance.now() > watchUntil) {
+          watchUntil = performance.now() + 16000 + Math.random() * 14000;
+          watch = Math.random() < 0.62;
+        }
+      }
+      requestAnimationFrame(scan);
+    };
+    scan();
+  } catch (e) { settings.camera = false; saveAll(); }
+}
+async function toggleMusic(on) {
+  if (!on) { if (ear) ear.close(); ear = null; show = "none"; showDots = []; return; }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const ac = new AudioContext();
+    const an = ac.createAnalyser();
+    an.fftSize = 512;
+    ac.createMediaStreamSource(stream).connect(an);
+    ear = { ac, an, stream, bins: new Uint8Array(an.frequencyBinCount), prev: 0, beat: 0, level: 0 };
+  } catch (e) { settings.music = false; saveAll(); }
+}
+function sampleMusic(now) {
+  ear.an.getByteFrequencyData(ear.bins);
+  let low = 0, mid = 0, bass = 0, voice = 0, high = 0;
+  for (let i = 0; i < 10; i++) low += ear.bins[i] || 0;
+  for (let i = 10; i < 36; i++) mid += ear.bins[i] || 0;
+  for (let i = 1; i <= 5; i++) bass += ear.bins[i] || 0;
+  for (let i = 6; i <= 32; i++) voice += ear.bins[i] || 0;
+  for (let i = 40; i <= 90; i++) high += ear.bins[i] || 0;
+  const level = Math.min(1, low / (10 * 255) * 0.65 + mid / (26 * 255) * 0.45);
+  ear.level = level;
+  bass /= 5 * 255; voice /= 27 * 255; high /= 51 * 255;
+  const rise = level - ear.prev;
+  const beat = level > 0.08 && rise > 0.04 && now - ear.beat > 170;
+  ear.prev = ear.prev * 0.45 + level * 0.55;
+  let guess = "quiet";
+  if (level < 0.032 && voice < 0.04) guess = "quiet";
+  else if ((beat && bass > 0.045) || (bass > voice * 0.82 && bass > 0.06)) guess = "music";
+  else if (voice > bass * 1.18 && voice > 0.042) guess = "speech";
+  else if (level > 0.1 && bass >= voice * 0.7) guess = "music";
+  else if (voice > 0.05) guess = "speech";
+  if (guess !== hearGuess) { hearGuess = guess; hearAt = now; }
+  else if (now - hearAt > 420) hear = guess;
+  if (beat) ear.beat = now;
+  if (hear === "speech") {
+    if (show !== "none") show = "none";
+    if (now - (ear.look || 0) > 900) {
+      ear.look = now;
+      const dx = Math.random() < 0.5 ? -1 : 1;
+      const dy = Math.random() < 0.7 ? 0 : -1;
+      target = [gaze[0] + dx, gaze[1] + dy];
+    }
+    if (!ear.said) { ear.said = 1; say("слушает"); }
+    return;
+  }
+  ear.said = 0;
+  if (level > 0.06) { if (!bassSince) bassSince = now; } else bassSince = 0;
+  if (!joyful() || hear !== "music") {
+    if (show !== "none") show = "none";
+    if (hear === "music" && !joyful() && now - musicNoted > 24000) { musicNoted = now; say("слышит музыку, но радости для танца нет"); }
+    return;
+  }
+  const shows = ["hop", "sway", "crosses", "wave", "ripple", "widen", "sparks", "orbit", "drops"];
+  if (show === "none" || now > showUntil || (rise > 0.07 && level > 0.2 && now - showAt > 800)) {
+    const next = level > 0.72 ? shows[Math.floor(Math.random() * 4)] : shows[Math.floor(Math.random() * shows.length)];
+    if (next === "wave") pickWave();
+    if (next !== show) showOpen = 0;
+    show = next;
+    showUntil = now + 6000 + level * 5000;
+    showAt = now;
+  }
+  const t = now - showAt;
+  const step = Math.floor(t / (level > 0.55 ? 140 : 240));
+  if (show === "wave") { showDots = wavePattern(Math.floor(t / 160)); return; }
+  const arm = 1 + (level > 0.35 ? 1 : 0) + (level > 0.7 ? 1 : 0);
+  const dots = [];
+  const push = (c, r) => dots.push({ c: c + gaze[0], r: r + gaze[1], a: 0.9 });
+  if (show === "hop") target = [[0, -1], [1, 0], [0, 1], [-1, 0]][step % 4];
+  else if (show === "sway") target = [step % 2 ? 1 : -1, 0];
+  else if (show === "orbit") target = [Math.round(Math.cos(t / 380) * arm), Math.round(Math.sin(t / 380))];
+  else if (show === "crosses") {
+    [-3, 3].forEach((cx) => {
+      for (let k = 1; k <= arm; k++) { push(cx, -3 - k); push(cx, 2 + k); push(cx - k, 0); push(cx + k, 0); }
+    });
+  } else if (show === "ripple") {
+    const rad = 2 + (step % 4);
+    for (let i = 0; i < 8; i++) {
+      const a = i / 8 * Math.PI * 2;
+      push(Math.round(Math.cos(a) * rad), Math.round(Math.sin(a) * rad) - 1);
+    }
+  } else if (show === "sparks") {
+    push((step % 5) - 2, -4 - (step % 3));
+    push(2 - (step % 4), -5);
+  } else if (show === "drops") push((step % 7) - 3, -6 + (step % 5));
+  showDots = dots;
+}
 </script>
 </body>
 </html>
