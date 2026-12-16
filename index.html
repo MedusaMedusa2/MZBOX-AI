@@ -6,68 +6,84 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Медкомиссия</title>
 <style>
-html,body{margin:0;padding:0;background:#181a1b;color:#e8e8e8;font:15px/1.3 -apple-system,BlinkMacSystemFont,sans-serif;-webkit-text-size-adjust:100%;touch-action:pan-y;overflow-x:hidden}
+html,body{margin:0;padding:0;background:#16181a;color:#e6e6e6;font:15px/1.35 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;-webkit-text-size-adjust:100%;touch-action:pan-y;overflow-x:hidden}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{padding:8px 10px 36px}
-.w{max-width:480px;margin:0 auto}
+body{padding:10px 12px 48px}
+.w{max-width:460px;margin:0 auto}
+
+/* шапка */
 .head{display:flex;align-items:center;justify-content:space-between;margin-bottom:2px}
-.head h1{margin:0;font-size:18px;font-weight:600;color:#e8e4d9}
-.hb{display:flex;gap:6px}
-.hb button{background:#2a2c2e;border:1px solid #444;color:#bbb;border-radius:8px;padding:5px 9px;font-size:11px}
-.d{text-align:center;font-size:12px;color:#888;margin:0 0 10px}
-.c{background:#222426;border:1px solid #333;border-radius:10px;padding:10px;margin-bottom:8px}
-.l{font-size:9px;text-transform:uppercase;letter-spacing:.4px;color:#666;margin-bottom:5px}
-.pr{display:flex;align-items:center}
-.pi{font-size:22px;font-weight:700;color:#e8e4d9;min-width:50px}
-.pt b{font-size:14px}
-.pt span{font-size:11px;color:#888}
-.sr{margin-top:7px;padding-top:7px;border-top:1px solid #333;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#999}
-input{-webkit-appearance:none;appearance:none;background:#181a1b;border:1px solid #444;color:#eee;border-radius:6px;padding:5px 6px;font-size:13px;outline:none}
-input[type=time]{width:76px}
-input[type=number]{width:46px}
-input[type=text]{width:50px}
-.sh{display:flex;align-items:center;justify-content:space-between;margin:12px 0 4px}
-.sh h2{margin:0;font-size:14px;color:#e8e4d9}
-.ba{background:0;border:1px solid #555;color:#c9c4b5;border-radius:12px;padding:4px 10px;font-size:12px}
-.item{background:#222426;border:1px solid #333;border-radius:9px;padding:6px 8px;margin-bottom:5px}
-.item.ok{border-color:#3d7a3d;background:#1a261a}
-.item.ok .nm{color:#8fbf8a}
-.top{display:flex;align-items:center}
-.ck{width:28px;height:28px;border:2px solid #777;border-radius:7px;margin-right:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:transparent}
-.ck.on{background:#3d7a3d;border-color:#3d7a3d;color:#fff}
-.bd{flex:1;min-width:0}
-.nm{font-size:13px;font-weight:560;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row{display:flex;align-items:center;margin-top:4px}
-.row label{font-size:9px;color:#666;margin:0 2px 0 0}
-.row input{margin-right:4px}
-.del{background:0;border:0;color:#b87a7a;font-size:14px;padding:0 2px;margin-left:auto}
-.rc{border-color:#3f3d36}
+.head h1{margin:0;font-size:19px;font-weight:600;color:#e8e4d9;letter-spacing:.2px}
+.hb button{background:#2a2c2e;border:1px solid #3d3f41;color:#aaa;border-radius:8px;padding:6px 10px;font-size:12px;margin-left:6px}
+.date{text-align:center;font-size:12px;color:#7a7a7a;margin:2px 0 12px}
+
+/* карточки */
+.card{background:#1e2022;border:1px solid #2e3032;border-radius:12px;padding:12px;margin-bottom:10px}
+.lbl{font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:#666;margin-bottom:6px}
+
+/* прогресс */
+.prog{display:flex;align-items:center}
+.pct{font-size:24px;font-weight:700;color:#e8e4d9;min-width:56px}
+.prog b{font-size:15px}
+.prog span{font-size:12px;color:#888}
+.start{margin-top:10px;padding-top:10px;border-top:1px solid #2e3032;display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#999}
+
+/* секции */
+.sec{display:flex;align-items:center;justify-content:space-between;margin:16px 0 6px}
+.sec h2{margin:0;font-size:14px;font-weight:600;color:#e8e4d9}
+.ba{background:transparent;border:1px solid #4a4a4a;color:#c9c4b5;border-radius:14px;padding:5px 12px;font-size:12px}
+
+/* поля */
+input{-webkit-appearance:none;appearance:none;background:#16181a;border:1px solid #3a3c3e;color:#eee;border-radius:7px;padding:6px 7px;font-size:13px;outline:none}
+input[type=time]{width:78px}
+input[type=number]{width:50px}
+input[type=text]{width:54px}
+
+/* следующий */
+.next{display:flex;align-items:center;background:#1a241a;border:1px solid #3a6b3a;border-radius:11px;padding:10px 12px;margin-bottom:8px}
+.next .t{flex:1;min-width:0}
+.next .t b{color:#8fbf8a;font-size:15px}
+.next .t i{display:block;font-style:normal;font-size:12px;color:#8a8a8a;margin-top:2px}
+.bdn{background:#3a6b3a;color:#fff;border:0;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:600;margin-left:10px;flex-shrink:0}
+
+/* маршрут */
 .rl{list-style:none;margin:0;padding:0}
-.rl li{display:flex;align-items:center;padding:6px 0;border-bottom:1px solid #2c2c2c}
+.rl li{display:flex;align-items:center;padding:8px 0;border-bottom:1px solid #2a2c2e}
 .rl li:last-child{border-bottom:0}
-.n{width:20px;height:20px;border-radius:50%;border:1px solid #777;color:#ccc;font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-right:7px;flex-shrink:0}
+.num{width:22px;height:22px;border-radius:50%;border:1px solid #555;color:#ccc;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-right:10px;flex-shrink:0}
 .ri{flex:1;min-width:0}
-.rn{font-size:13px;font-weight:550}
-.rt{font-size:11px;color:#888}
-.bg{font-size:9px;padding:1px 5px;border-radius:6px;background:#181a1b;color:#777;margin-left:4px}
-.em{text-align:center;color:#888;padding:8px 0;font-size:13px}
-.ht{font-size:10px;color:#555;margin-top:4px}
-.next{display:flex;align-items:center;background:#1e261e;border:1px solid #3d7a3d;border-radius:9px;padding:8px 10px;margin-bottom:6px}
-.next .info{flex:1;min-width:0}
-.next .info b{color:#8fbf8a;font-size:14px}
-.next .info span{display:block;font-size:11px;color:#999;margin-top:1px}
-.btn-done{background:#3d7a3d;color:#fff;border:0;border-radius:8px;padding:7px 11px;font-size:13px;font-weight:600;flex-shrink:0;margin-left:8px}
-.mb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:50;align-items:flex-end;justify-content:center}
-.mb.on{display:flex}
-.md{background:#222426;width:100%;max-width:480px;border-radius:12px 12px 0 0;padding:14px 12px 22px;border:1px solid #444;border-bottom:0}
-.md h3{margin:0 0 8px;font-size:15px;color:#e8e4d9}
-.md .r{margin-bottom:7px}
-.md label{display:block;font-size:10px;color:#777;margin-bottom:2px}
-.mb2{display:flex;margin-top:10px}
-.mb2 button{flex:1;border:0;border-radius:9px;padding:10px;font-size:14px;font-weight:560}
-.mb2 button+button{margin-left:6px}
-.okb{background:#e8e4d9;color:#181a1b}
-.clb{background:0;border:1px solid #444!important;color:#999}
+.rn{font-size:14px;font-weight:550}
+.rt{font-size:12px;color:#888;margin-top:1px}
+.tag{font-size:10px;padding:2px 6px;border-radius:6px;background:#16181a;color:#777;margin-left:6px}
+.empty{text-align:center;color:#777;padding:12px 0;font-size:14px}
+.hint{font-size:11px;color:#555;margin-top:6px}
+
+/* пункты */
+.item{background:#1e2022;border:1px solid #2e3032;border-radius:10px;padding:8px 10px;margin-bottom:6px}
+.item.ok{border-color:#3a6b3a;background:#182018}
+.item.ok .nm{color:#8fbf8a}
+.row1{display:flex;align-items:center}
+.ck{width:28px;height:28px;border:2px solid #666;border-radius:7px;margin-right:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:transparent}
+.ck.on{background:#3a6b3a;border-color:#3a6b3a;color:#fff}
+.nm{font-size:14px;font-weight:560;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row2{display:flex;align-items:center;margin-top:6px;padding-left:38px}
+.row2 label{font-size:9px;color:#666;margin-right:3px}
+.row2 input{margin-right:6px}
+.xbtn{background:0;border:0;color:#a66;font-size:16px;padding:0 4px;margin-left:auto;line-height:1}
+
+/* модалка */
+.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:60;align-items:flex-end;justify-content:center}
+.ov.on{display:flex}
+.mod{background:#1e2022;width:100%;max-width:460px;border-radius:14px 14px 0 0;padding:16px 14px 28px;border:1px solid #333;border-bottom:0}
+.mod h3{margin:0 0 12px;font-size:16px;color:#e8e4d9}
+.mod .f{margin-bottom:10px}
+.mod label{display:block;font-size:11px;color:#777;margin-bottom:3px}
+.mod input[type=text]{width:100%}
+.mrow{display:flex;gap:8px;align-items:flex-end}
+.mbtns{display:flex;gap:8px;margin-top:14px}
+.mbtns button{flex:1;border:0;border-radius:10px;padding:12px;font-size:15px;font-weight:560}
+.bok{background:#e8e4d9;color:#16181a}
+.bcancel{background:transparent;border:1px solid #444!important;color:#999}
 </style>
 </head>
 <body>
@@ -75,65 +91,90 @@ input[type=text]{width:50px}
   <div class="head">
     <h1>Медкомиссия</h1>
     <div class="hb">
-      <button type="button" id="btnReload">↻</button>
-      <button type="button" id="btnReset">Сброс</button>
+      <button type="button" id="reload">↻</button>
+      <button type="button" id="reset">Сброс</button>
     </div>
   </div>
-  <div class="d">Пятница, 18 декабря 2026</div>
+  <div class="date">Пятница, 18 декабря 2026</div>
 
-  <div class="c">
-    <div class="l">Прогресс</div>
-    <div class="pr">
-      <div class="pi" id="pc">0%</div>
-      <div class="pt"><b id="cn">0 из 0</b> <span>пройдено</span></div>
+  <div class="card">
+    <div class="lbl">Прогресс</div>
+    <div class="prog">
+      <div class="pct" id="pct">0%</div>
+      <div><b id="cnt">0 из 0</b><br><span>пройдено</span></div>
     </div>
-    <div class="sr"><span>Начало комиссии</span><input type="time" id="st" value="08:00"></div>
+    <div class="start">
+      <span>Начало комиссии</span>
+      <input type="time" id="start" value="08:00">
+    </div>
   </div>
 
-  <div class="sh"><h2>Маршрут</h2></div>
-  <div id="nx"></div>
-  <div class="c rc">
-    <div class="l">Кто раньше закрывается — выше</div>
-    <ul class="rl" id="rt"></ul>
-    <p class="ht">Терапевт всегда последний среди врачей. Время = ваше.</p>
+  <div class="sec"><h2>Маршрут</h2></div>
+  <div id="next"></div>
+  <div class="card">
+    <div class="lbl">Порядок · кто раньше закрывается</div>
+    <ul class="rl" id="route"></ul>
+    <p class="hint">Терапевт — всегда последний. Время берётся из ваших настроек.</p>
   </div>
 
-  <div class="sh"><h2>Врачи</h2><button class="ba" type="button" id="ad">+ Врач</button></div>
-  <div id="dl"></div>
+  <div class="sec">
+    <h2>Врачи</h2>
+    <button class="ba" type="button" id="addDoc">+ Врач</button>
+  </div>
+  <div id="docs"></div>
 
-  <div class="sh"><h2>Анализы</h2><button class="ba" type="button" id="ae">+ Анализ</button></div>
-  <div id="el"></div>
+  <div class="sec">
+    <h2>Анализы</h2>
+    <button class="ba" type="button" id="addExam">+ Анализ</button>
+  </div>
+  <div id="exams"></div>
 
-  <div class="sh"><h2>Финал</h2></div>
-  <div id="fl"></div>
+  <div class="sec"><h2>Финал</h2></div>
+  <div id="final"></div>
 </div>
 
-<div class="mb" id="modal">
-  <div class="md">
-    <h3 id="mtitle">Добавить</h3>
-    <div class="r"><label>Название</label><input type="text" id="mname" placeholder="Гинеколог" style="width:100%"></div>
-    <div class="r" style="display:flex;gap:6px;align-items:flex-end">
-      <div><label>Каб.</label><input type="text" id="mcab" placeholder="214" style="width:54px"></div>
-      <div><label>С</label><input type="time" id="mstart" value="08:00"></div>
-      <div><label>До</label><input type="time" id="mend" value="15:00"></div>
-      <div><label>Мин</label><input type="number" id="mdur" value="15" min="5" max="90"></div>
+<div class="ov" id="overlay">
+  <div class="mod">
+    <h3 id="modTitle">Добавить</h3>
+    <div class="f">
+      <label>Название</label>
+      <input type="text" id="modName" placeholder="Например: Гинеколог">
     </div>
-    <div class="mb2">
-      <button class="clb" type="button" id="mcancel">Отмена</button>
-      <button class="okb" type="button" id="mok">Добавить</button>
+    <div class="f mrow">
+      <div>
+        <label>Каб.</label>
+        <input type="text" id="modCab" placeholder="214" style="width:60px">
+      </div>
+      <div>
+        <label>С</label>
+        <input type="time" id="modStart" value="08:00">
+      </div>
+      <div>
+        <label>До</label>
+        <input type="time" id="modEnd" value="15:00">
+      </div>
+      <div>
+        <label>Мин</label>
+        <input type="number" id="modDur" value="15" min="5" max="90">
+      </div>
+    </div>
+    <div class="mbtns">
+      <button class="bcancel" type="button" id="modCancel">Отмена</button>
+      <button class="bok" type="button" id="modOk">Добавить</button>
     </div>
   </div>
 </div>
 
 <script>
 (function () {
+  /* запрет зума */
   document.addEventListener('gesturestart', function (e) { e.preventDefault(); }, false);
   document.addEventListener('gesturechange', function (e) { e.preventDefault(); }, false);
   document.addEventListener('touchmove', function (e) {
     if (e.touches && e.touches.length > 1) e.preventDefault();
   }, { passive: false });
 
-  var KEY = 'mk7';
+  var KEY = 'medkom_final';
   var DOCS = [
     { id: 's', n: 'Хирург', d: 15 },
     { id: 'n', n: 'Невролог', d: 15 },
@@ -156,8 +197,8 @@ input[type=text]{width:50px}
   var state = { st: '08:00', i: {}, cd: [], ce: [] };
   var addType = 'd';
 
-  function defItem(base) {
-    return { s: '08:00', e: '15:00', d: base.d || 15, c: '', ok: false };
+  function def(b) {
+    return { s: '08:00', e: '15:00', d: b.d || 15, c: '', ok: false };
   }
 
   function load() {
@@ -173,7 +214,7 @@ input[type=text]{width:50px}
     } catch (e) {}
     var all = DOCS.concat(EXAMS, FINAL, state.cd, state.ce);
     for (var j = 0; j < all.length; j++) {
-      if (!state.i[all[j].id]) state.i[all[j].id] = defItem(all[j]);
+      if (!state.i[all[j].id]) state.i[all[j].id] = def(all[j]);
     }
   }
 
@@ -181,62 +222,66 @@ input[type=text]{width:50px}
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
   }
 
-  function toMin(t) {
+  function mins(t) {
     if (!t) return 0;
     var p = String(t).split(':');
     return (parseInt(p[0], 10) || 0) * 60 + (parseInt(p[1], 10) || 0);
   }
 
-  function allDocs() { return DOCS.concat(state.cd); }
-  function allExams() { return EXAMS.concat(state.ce); }
+  function docs() { return DOCS.concat(state.cd); }
+  function exams() { return EXAMS.concat(state.ce); }
 
-  function allItems() {
-    var L = [], d = allDocs(), e = allExams(), i;
-    for (i = 0; i < d.length; i++) L.push({ id: d[i].id, n: d[i].n, d: d[i].d, t: 'd', th: !!d[i].th, cu: !!d[i].cu });
-    for (i = 0; i < e.length; i++) L.push({ id: e[i].id, n: e[i].n, d: e[i].d, t: 'e', cu: !!e[i].cu });
-    for (i = 0; i < FINAL.length; i++) L.push({ id: FINAL[i].id, n: FINAL[i].n, d: FINAL[i].d, t: 'f' });
+  function catalog() {
+    var L = [], d = docs(), e = exams(), i;
+    for (i = 0; i < d.length; i++)
+      L.push({ id: d[i].id, n: d[i].n, d: d[i].d, t: 'd', th: !!d[i].th, cu: !!d[i].cu });
+    for (i = 0; i < e.length; i++)
+      L.push({ id: e[i].id, n: e[i].n, d: e[i].d, t: 'e', cu: !!e[i].cu });
+    for (i = 0; i < FINAL.length; i++)
+      L.push({ id: FINAL[i].id, n: FINAL[i].n, d: FINAL[i].d, t: 'f' });
     return L;
   }
 
+  /* ——— маршрут: сортировка по времени закрытия ——— */
   function buildRoute() {
-    var items = allItems();
+    var all = catalog();
     var left = [];
     var i, x, s;
 
-    for (i = 0; i < items.length; i++) {
-      s = state.i[items[i].id];
-      if (s && !s.ok) left.push(items[i]);
+    for (i = 0; i < all.length; i++) {
+      s = state.i[all[i].id];
+      if (s && !s.ok) left.push(all[i]);
     }
     if (!left.length) return [];
 
-    var docs = [], ther = null, exams = [], fin = [];
+    var D = [], T = null, E = [], F = [];
     for (i = 0; i < left.length; i++) {
       x = left[i];
-      if (x.t === 'f') fin.push(x);
-      else if (x.t === 'e') exams.push(x);
-      else if (x.th) ther = x;
-      else docs.push(x);
+      if (x.t === 'f') F.push(x);
+      else if (x.t === 'e') E.push(x);
+      else if (x.th) T = x;
+      else D.push(x);
     }
 
-    function byEnd(a, b) {
-      var ae = toMin(state.i[a.id].e);
-      var be = toMin(state.i[b.id].e);
+    function byClose(a, b) {
+      var ae = mins(state.i[a.id].e);
+      var be = mins(state.i[b.id].e);
       if (ae !== be) return ae - be;
       return (state.i[a.id].d || 15) - (state.i[b.id].d || 15);
     }
 
-    exams.sort(byEnd);
-    docs.sort(byEnd);
+    E.sort(byClose);
+    D.sort(byClose);
 
-    var seq = exams.concat(docs);
-    if (ther) seq.push(ther);
-    for (i = 0; i < fin.length; i++) seq.push(fin[i]);
+    var seq = E.concat(D);
+    if (T) seq.push(T);
+    for (i = 0; i < F.length; i++) seq.push(F[i]);
 
-    var route = [];
+    var out = [];
     for (i = 0; i < seq.length; i++) {
       x = seq[i];
       s = state.i[x.id];
-      route.push({
+      out.push({
         id: x.id,
         n: x.n,
         t: x.t,
@@ -245,167 +290,144 @@ input[type=text]{width:50px}
         d: s.d || x.d || 15
       });
     }
-    return route;
+    return out;
   }
 
   function renderProgress() {
-    var items = allItems(), done = 0, i;
-    for (i = 0; i < items.length; i++) {
-      if (state.i[items[i].id] && state.i[items[i].id].ok) done++;
+    var all = catalog(), done = 0, i;
+    for (i = 0; i < all.length; i++) {
+      if (state.i[all[i].id] && state.i[all[i].id].ok) done++;
     }
-    var total = items.length;
-    document.getElementById('pc').textContent = (total ? Math.round(done / total * 100) : 0) + '%';
-    document.getElementById('cn').textContent = done + ' из ' + total;
+    var total = all.length;
+    document.getElementById('pct').textContent = (total ? Math.round(done / total * 100) : 0) + '%';
+    document.getElementById('cnt').textContent = done + ' из ' + total;
   }
 
   function renderRoute() {
-    var route = buildRoute();
-    var ul = document.getElementById('rt');
-    var nx = document.getElementById('nx');
-    var html = '', i, r, label;
+    var R = buildRoute();
+    var ul = document.getElementById('route');
+    var nx = document.getElementById('next');
+    var h = '', i, r, tag;
 
-    if (!route.length) {
-      ul.innerHTML = '<li class="em">Все пункты пройдены ✓</li>';
+    if (!R.length) {
+      ul.innerHTML = '<li class="empty">Все пункты пройдены ✓</li>';
       nx.innerHTML = '';
       return;
     }
 
-    var first = route[0];
+    var f = R[0];
     nx.innerHTML =
       '<div class="next">' +
-        '<div class="info">Дальше → <b>' + first.n + (first.cab ? ' · каб. ' + first.cab : '') + '</b>' +
-        '<span>' + first.win + ' · ~' + first.d + ' мин</span></div>' +
-        '<button class="btn-done" type="button" data-done="' + first.id + '">Пройдено</button>' +
+        '<div class="t">Дальше → <b>' + f.n + (f.cab ? ' · каб. ' + f.cab : '') + '</b>' +
+        '<i>' + f.win + ' · ~' + f.d + ' мин</i></div>' +
+        '<button class="bdn" type="button" data-done="' + f.id + '">Пройдено</button>' +
       '</div>';
 
-    for (i = 0; i < route.length; i++) {
-      r = route[i];
-      label = r.t === 'e' ? 'анализ' : (r.t === 'f' ? 'финал' : 'врач');
-      html += '<li>' +
-        '<div class="n">' + (i + 1) + '</div>' +
+    for (i = 0; i < R.length; i++) {
+      r = R[i];
+      tag = r.t === 'e' ? 'анализ' : (r.t === 'f' ? 'финал' : 'врач');
+      h += '<li>' +
+        '<div class="num">' + (i + 1) + '</div>' +
         '<div class="ri">' +
           '<div class="rn">' + r.n + (r.cab ? ' · ' + r.cab : '') + '</div>' +
           '<div class="rt">' + r.win + ' · ' + r.d + ' мин</div>' +
         '</div>' +
-        '<span class="bg">' + label + '</span>' +
+        '<span class="tag">' + tag + '</span>' +
       '</li>';
     }
-    ul.innerHTML = html;
+    ul.innerHTML = h;
   }
 
-  function makeItem(x, parent) {
-    var s = state.i[x.id] || defItem(x);
-    var div = document.createElement('div');
-    div.className = 'item' + (s.ok ? ' ok' : '');
-    div.setAttribute('data-id', x.id);
-
-    var del = x.cu ? '<button class="del" type="button" data-act="del">×</button>' : '';
-
-    div.innerHTML =
-      '<div class="top">' +
+  function itemHTML(x) {
+    var s = state.i[x.id] || def(x);
+    var del = x.cu ? '<button class="xbtn" type="button" data-act="del">×</button>' : '';
+    return '<div class="item' + (s.ok ? ' ok' : '') + '" data-id="' + x.id + '">' +
+      '<div class="row1">' +
         '<div class="ck' + (s.ok ? ' on' : '') + '" data-act="toggle">' + (s.ok ? '✓' : '') + '</div>' +
-        '<div class="bd">' +
-          '<div class="nm">' + x.n + '</div>' +
-          '<div class="row">' +
-            '<label>каб</label><input type="text" data-f="c" value="' + (s.c || '') + '">' +
-            '<label>с</label><input type="time" data-f="s" value="' + (s.s || '08:00') + '">' +
-            '<label>до</label><input type="time" data-f="e" value="' + (s.e || '15:00') + '">' +
-            '<label>мин</label><input type="number" data-f="d" min="5" max="90" value="' + (s.d || 15) + '">' +
-            del +
-          '</div>' +
-        '</div>' +
-      '</div>';
-
-    parent.appendChild(div);
+        '<div class="nm">' + x.n + '</div>' +
+      '</div>' +
+      '<div class="row2">' +
+        '<label>каб</label><input type="text" data-f="c" value="' + (s.c || '') + '">' +
+        '<label>с</label><input type="time" data-f="s" value="' + (s.s || '08:00') + '">' +
+        '<label>до</label><input type="time" data-f="e" value="' + (s.e || '15:00') + '">' +
+        '<label>мин</label><input type="number" data-f="d" min="5" max="90" value="' + (s.d || 15) + '">' +
+        del +
+      '</div>' +
+    '</div>';
   }
 
   function renderLists() {
-    var dEl = document.getElementById('dl');
-    var eEl = document.getElementById('el');
-    var fEl = document.getElementById('fl');
-    dEl.innerHTML = '';
-    eEl.innerHTML = '';
-    fEl.innerHTML = '';
-
-    var docs = allDocs(), exams = allExams(), i;
-    for (i = 0; i < docs.length; i++) makeItem(docs[i], dEl);
-    for (i = 0; i < exams.length; i++) makeItem(exams[i], eEl);
-    for (i = 0; i < FINAL.length; i++) makeItem(FINAL[i], fEl);
+    var d = docs(), e = exams(), i, hd = '', he = '', hf = '';
+    for (i = 0; i < d.length; i++) hd += itemHTML(d[i]);
+    for (i = 0; i < e.length; i++) he += itemHTML(e[i]);
+    for (i = 0; i < FINAL.length; i++) hf += itemHTML(FINAL[i]);
+    document.getElementById('docs').innerHTML = hd;
+    document.getElementById('exams').innerHTML = he;
+    document.getElementById('final').innerHTML = hf;
   }
 
-  function fullRender() {
+  function paint() {
     renderProgress();
     renderRoute();
     renderLists();
   }
 
-  function doReset() {
-    if (!confirm('Сбросить все данные?')) return;
-    try { localStorage.removeItem(KEY); } catch (e) {}
-    state = { st: '08:00', i: {}, cd: [], ce: [] };
-    load();
-    document.getElementById('st').value = '08:00';
-    fullRender();
-  }
-
   function openModal(type) {
     addType = type;
-    document.getElementById('mtitle').textContent = type === 'd' ? 'Добавить врача' : 'Добавить анализ';
-    document.getElementById('mname').value = '';
-    document.getElementById('mcab').value = '';
-    document.getElementById('mstart').value = '08:00';
-    document.getElementById('mend').value = '15:00';
-    document.getElementById('mdur').value = '15';
-    document.getElementById('modal').className = 'mb on';
+    document.getElementById('modTitle').textContent = type === 'd' ? 'Добавить врача' : 'Добавить анализ';
+    document.getElementById('modName').value = '';
+    document.getElementById('modCab').value = '';
+    document.getElementById('modStart').value = '08:00';
+    document.getElementById('modEnd').value = '15:00';
+    document.getElementById('modDur').value = '15';
+    document.getElementById('overlay').className = 'ov on';
   }
 
   function closeModal() {
-    document.getElementById('modal').className = 'mb';
+    document.getElementById('overlay').className = 'ov';
   }
 
   function uid() {
-    return 'x' + Date.now().toString(36);
+    return 'c' + Date.now().toString(36);
   }
 
-  /* ——— События ——— */
-
-  document.getElementById('st').addEventListener('change', function () {
+  /* ——— события ——— */
+  document.getElementById('start').onchange = function () {
     state.st = this.value;
     save();
     renderRoute();
-  });
+  };
 
-  document.getElementById('btnReload').addEventListener('click', function () {
+  document.getElementById('reload').onclick = function () {
     location.reload();
-  });
+  };
 
-  document.getElementById('btnReset').addEventListener('click', doReset);
+  document.getElementById('reset').onclick = function () {
+    if (!confirm('Сбросить все данные и отметки?')) return;
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    state = { st: '08:00', i: {}, cd: [], ce: [] };
+    load();
+    document.getElementById('start').value = '08:00';
+    paint();
+  };
 
-  document.getElementById('ad').addEventListener('click', function () {
-    openModal('d');
-  });
+  document.getElementById('addDoc').onclick = function () { openModal('d'); };
+  document.getElementById('addExam').onclick = function () { openModal('e'); };
+  document.getElementById('modCancel').onclick = closeModal;
 
-  document.getElementById('ae').addEventListener('click', function () {
-    openModal('e');
-  });
+  document.getElementById('modOk').onclick = function () {
+    var name = document.getElementById('modName').value.replace(/^\s+|\s+$/g, '');
+    if (!name) { alert('Введите название'); return; }
 
-  document.getElementById('mcancel').addEventListener('click', closeModal);
-
-  document.getElementById('mok').addEventListener('click', function () {
-    var name = document.getElementById('mname').value.replace(/^\s+|\s+$/g, '');
-    if (!name) {
-      alert('Введите название');
-      return;
-    }
     var id = uid();
-    var dur = parseInt(document.getElementById('mdur').value, 10) || 15;
+    var dur = parseInt(document.getElementById('modDur').value, 10) || 15;
     var obj = { id: id, n: name, d: dur, cu: 1 };
 
     state.i[id] = {
-      s: document.getElementById('mstart').value || '08:00',
-      e: document.getElementById('mend').value || '15:00',
+      s: document.getElementById('modStart').value || '08:00',
+      e: document.getElementById('modEnd').value || '15:00',
       d: dur,
-      c: document.getElementById('mcab').value || '',
+      c: document.getElementById('modCab').value || '',
       ok: false
     };
 
@@ -414,20 +436,19 @@ input[type=text]{width:50px}
 
     save();
     closeModal();
-    fullRender();
-  });
+    paint();
+  };
 
-  /* клики: галочка, удаление, «Пройдено» */
-  document.body.addEventListener('click', function (ev) {
+  document.body.onclick = function (ev) {
     var t = ev.target;
 
-    /* кнопка Пройдено */
+    /* Пройдено */
     var doneId = t.getAttribute('data-done');
     if (doneId) {
       if (state.i[doneId]) {
         state.i[doneId].ok = true;
         save();
-        fullRender();
+        paint();
       }
       return;
     }
@@ -454,19 +475,19 @@ input[type=text]{width:50px}
     if (act === 'toggle') {
       state.i[id].ok = !state.i[id].ok;
       save();
-      fullRender();
+      paint();
     } else if (act === 'del') {
-      if (!confirm('Удалить?')) return;
+      if (!confirm('Удалить пункт?')) return;
       delete state.i[id];
       state.cd = state.cd.filter(function (x) { return x.id !== id; });
       state.ce = state.ce.filter(function (x) { return x.id !== id; });
       save();
-      fullRender();
+      paint();
     }
-  });
+  };
 
-  /* изменение времени/кабинета — сразу перестраиваем маршрут */
-  function onFieldChange(ev) {
+  /* смена времени / кабинета — мгновенный пересчёт маршрута */
+  function fieldChanged(ev) {
     var t = ev.target;
     var f = t.getAttribute('data-f');
     if (!f) return;
@@ -477,7 +498,6 @@ input[type=text]{width:50px}
 
     var id = el.getAttribute('data-id');
     var v = t.value;
-
     if (f === 'd') v = Math.max(5, parseInt(v, 10) || 15);
 
     state.i[id][f] = v;
@@ -486,13 +506,13 @@ input[type=text]{width:50px}
     renderProgress();
   }
 
-  document.body.addEventListener('change', onFieldChange);
-  document.body.addEventListener('input', onFieldChange); /* для старых iPad / Safari */
+  document.body.addEventListener('change', fieldChanged);
+  document.body.addEventListener('input', fieldChanged);
 
-  /* старт */
+  /* запуск */
   load();
-  document.getElementById('st').value = state.st || '08:00';
-  fullRender();
+  document.getElementById('start').value = state.st || '08:00';
+  paint();
 })();
 </script>
 </body>
