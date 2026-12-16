@@ -3,1469 +3,745 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>RAILWAY CONTROL</title>
+<title>Медкомиссия</title>
 <style>
-/* ===== RESET & BASE ===== */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html, body {
-  height: 100%;
-  background: #1a1c1e;
-  color: #e8e6e3;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  font-size: 16px;
-  -webkit-text-size-adjust: 100%;
-  -webkit-tap-highlight-color: transparent;
-  overflow: hidden;
-}
-button {
-  font-family: inherit;
-  font-size: inherit;
-  border: none;
-  background: none;
-  color: inherit;
-  cursor: pointer;
-  -webkit-appearance: none;
-  appearance: none;
-}
-input {
-  font-family: inherit;
-  font-size: inherit;
-  -webkit-appearance: none;
-  appearance: none;
-  border-radius: 0;
-}
-ul { list-style: none; }
+  :root {
+    --bg: #1a1c1e;
+    --card: #242628;
+    --card-hover: #2c2e30;
+    --text: #f0f0f0;
+    --text-soft: #a8a8a8;
+    --accent: #e8e4d9;
+    --accent-dim: #c9c4b5;
+    --success: #7d9b76;
+    --warning: #c9a86c;
+    --danger: #b87a7a;
+    --border: #333536;
+    --radius: 14px;
+    --shadow: 0 4px 20px rgba(0,0,0,0.35);
+  }
 
-/* ===== LAYOUT ===== */
-#app {
-  display: -webkit-flex;
-  display: flex;
-  -webkit-flex-direction: column;
-  flex-direction: column;
-  height: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  position: relative;
-}
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
 
-/* ===== HEADER ===== */
-.header {
-  -webkit-flex-shrink: 0;
-  flex-shrink: 0;
-  padding: 12px 16px;
-  background: #121416;
-  border-bottom: 1px solid #2a2d30;
-  display: -webkit-flex;
-  display: flex;
-  -webkit-align-items: center;
-  align-items: center;
-  -webkit-justify-content: space-between;
-  justify-content: space-between;
-  gap: 12px;
-}
-.header-left {
-  display: -webkit-flex;
-  display: flex;
-  -webkit-align-items: center;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-}
-.logo {
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: #c9b896;
-  white-space: nowrap;
-}
-.logo span {
-  color: #8a8e93;
-  font-weight: 400;
-  margin-left: 6px;
-  font-size: 11px;
-}
-.header-title {
-  font-size: 14px;
-  color: #b0b4b8;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.btn-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 8px;
-  background: #25282c;
-  display: -webkit-flex;
-  display: flex;
-  -webkit-align-items: center;
-  align-items: center;
-  -webkit-justify-content: center;
-  justify-content: center;
-  color: #c9b896;
-  font-size: 18px;
-  -webkit-flex-shrink: 0;
-  flex-shrink: 0;
-}
-.btn-icon:active { background: #32363b; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 16px;
+    padding-bottom: 40px;
+    line-height: 1.45;
+  }
 
-/* ===== SCREENS ===== */
-.screen {
-  display: none;
-  -webkit-flex: 1;
-  flex: 1;
-  -webkit-flex-direction: column;
-  flex-direction: column;
-  overflow: hidden;
-  min-height: 0;
-}
-.screen.active {
-  display: -webkit-flex;
-  display: flex;
-}
+  .container {
+    max-width: 520px;
+    margin: 0 auto;
+  }
 
-/* ===== MODE SELECT (START) ===== */
-.mode-select {
-  -webkit-flex: 1;
-  flex: 1;
-  display: -webkit-flex;
-  display: flex;
-  -webkit-flex-direction: column;
-  flex-direction: column;
-  -webkit-align-items: center;
-  align-items: center;
-  -webkit-justify-content: center;
-  justify-content: center;
-  padding: 24px 20px;
-  gap: 16px;
-}
-.mode-title {
-  font-size: 13px;
-  letter-spacing: 0.1em;
-  color: #6a6e73;
-  text-transform: uppercase;
-  margin-bottom: 8px;
-}
-.mode-card {
-  width: 100%;
-  max-width: 360px;
-  min-height: 120px;
-  background: #222528;
-  border: 1px solid #2e3236;
-  border-radius: 12px;
-  padding: 24px 20px;
-  text-align: left;
-  display: -webkit-flex;
-  display: flex;
-  -webkit-flex-direction: column;
-  flex-direction: column;
-  gap: 8px;
-}
-.mode-card:active { background: #2a2e32; border-color: #c9b896; }
-.mode-card .mode-name {
-  font-size: 20px;
-  font-weight: 700;
-  color: #e8e6e3;
-}
-.mode-card .mode-desc {
-  font-size: 13px;
-  color: #8a8e93;
-  line-height: 1.4;
-}
-.mode-card.calc .mode-name { color: #c9b896; }
-.mode-card.place .mode-name { color: #a0c4c8; }
+  header {
+    text-align: center;
+    margin-bottom: 24px;
+    padding-top: 8px;
+  }
 
-/* ===== CALC SCREEN ===== */
-.calc-body {
-  -webkit-flex: 1;
-  flex: 1;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  padding: 20px 16px 32px;
-}
-.calc-dev {
-  background: #222528;
-  border: 1px dashed #3a3e42;
-  border-radius: 12px;
-  padding: 32px 20px;
-  text-align: center;
-}
-.calc-dev h2 {
-  font-size: 18px;
-  color: #c9b896;
-  margin-bottom: 12px;
-}
-.calc-dev p {
-  font-size: 14px;
-  color: #8a8e93;
-  line-height: 1.5;
-  margin-bottom: 8px;
-}
-.calc-form {
-  margin-top: 24px;
-  opacity: 0.45;
-  pointer-events: none;
-}
-.calc-form .field {
-  margin-bottom: 16px;
-}
-.calc-form label {
-  display: block;
-  font-size: 12px;
-  color: #8a8e93;
-  margin-bottom: 6px;
-}
-.calc-form select,
-.calc-form input {
-  width: 100%;
-  padding: 12px 14px;
-  background: #25282c;
-  border: 1px solid #3a3e42;
-  border-radius: 8px;
-  color: #e8e6e3;
-  font-size: 15px;
-}
-.calc-result {
-  margin-top: 20px;
-  padding: 16px;
-  background: #1e2124;
-  border-radius: 10px;
-  border: 1px solid #2e3236;
-}
-.calc-result .row {
-  display: -webkit-flex;
-  display: flex;
-  -webkit-justify-content: space-between;
-  justify-content: space-between;
-  padding: 8px 0;
-  font-size: 14px;
-  color: #9a9eA3;
-  border-bottom: 1px solid #2a2d30;
-}
-.calc-result .row:last-child { border-bottom: none; }
-.calc-result .row b { color: #e8e6e3; }
+  header h1 {
+    font-size: 1.6rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--accent);
+  }
 
-/* ===== PARKS SCREEN ===== */
-.parks-grid {
-  -webkit-flex: 1;
-  flex: 1;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  padding: 16px;
-  display: -webkit-flex;
-  display: flex;
-  -webkit-flex-wrap: wrap;
-  flex-wrap: wrap;
-  gap: 12px;
-  -webkit-align-content: flex-start;
-  align-content: flex-start;
-}
-.park-card {
-  width: calc(50% - 6px);
-  min-height: 90px;
-  background: #222528;
-  border: 1px solid #2e3236;
-  border-radius: 10px;
-  padding: 16px;
-  display: -webkit-flex;
-  display: flex;
-  -webkit-flex-direction: column;
-  flex-direction: column;
-  -webkit-justify-content: center;
-  justify-content: center;
-  gap: 6px;
-  text-align: left;
-}
-.park-card:active { background: #2a2e32; border-color: #c9b896; }
-.park-card .name {
-  font-size: 15px;
-  font-weight: 600;
-  color: #e8e6e3;
-  line-height: 1.3;
-}
-.park-card .meta {
-  font-size: 12px;
-  color: #8a8e93;
-}
-@media (min-width: 600px) {
-  .park-card { width: calc(33.333% - 8px); }
-}
+  .date-row {
+    margin-top: 6px;
+    font-size: 0.95rem;
+    color: var(--text-soft);
+  }
 
-/* ===== TRACKS SCREEN ===== */
-.tracks-list {
-  -webkit-flex: 1;
-  flex: 1;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  padding: 12px 16px 24px;
-}
-.track-row {
-  background: #222528;
-  border: 1px solid #2e3236;
-  border-radius: 10px;
-  padding: 14px 16px;
-  margin-bottom: 10px;
-  display: -webkit-flex;
-  display: flex;
-  -webkit-align-items: center;
-  align-items: center;
-  -webkit-justify-content: space-between;
-  justify-content: space-between;
-  gap: 12px;
-}
-.track-row:active { background: #2a2e32; border-color: #c9b896; }
-.track-row .left {
-  display: -webkit-flex;
-  display: flex;
-  -webkit-flex-direction: column;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-.track-row .num {
-  font-size: 16px;
-  font-weight: 600;
-  color: #e8e6e3;
-}
-.track-row .stats {
-  font-size: 12px;
-  color: #8a8e93;
-}
-.track-row .arrow {
-  color: #5a5e63;
-  font-size: 18px;
-  -webkit-flex-shrink: 0;
-  flex-shrink: 0;
-}
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
 
-/* ===== PATH SCREEN ===== */
-.path-header {
-  -webkit-flex-shrink: 0;
-  flex-shrink: 0;
-  padding: 10px 16px;
-  background: #1e2124;
-  border-bottom: 1px solid #2a2d30;
-  display: -webkit-flex;
-  display: flex;
-  -webkit-flex-wrap: wrap;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  -webkit-align-items: center;
-  align-items: center;
-}
-.path-stats {
-  display: -webkit-flex;
-  display: flex;
-  -webkit-flex-wrap: wrap;
-  flex-wrap: wrap;
-  gap: 8px 14px;
-  font-size: 12px;
-  color: #9a9eA3;
-}
-.path-stats b {
-  color: #e8e6e3;
-  font-weight: 600;
-}
-.path-actions {
-  margin-left: auto;
-  display: -webkit-flex;
-  display: flex;
-  gap: 8px;
-}
-.btn-sm {
-  padding: 8px 12px;
-  border-radius: 8px;
-  background: #25282c;
-  font-size: 12px;
-  color: #c9b896;
-  white-space: nowrap;
-}
-.btn-sm:active { background: #32363b; }
-.btn-sm.danger { color: #d4a0a0; }
+  .card-title {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-soft);
+    margin-bottom: 12px;
+  }
 
-.sequence-wrap {
-  -webkit-flex: 1;
-  flex: 1;
-  overflow: hidden;
-  display: -webkit-flex;
-  display: flex;
-  -webkit-flex-direction: column;
-  flex-direction: column;
-  min-height: 0;
-  position: relative;
-}
-.sequence-label {
-  -webkit-flex-shrink: 0;
-  flex-shrink: 0;
-  padding: 8px 16px 4px;
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  color: #6a6e73;
-  text-transform: uppercase;
-}
-.sequence-scroll {
-  -webkit-flex: 1;
-  flex: 1;
-  overflow-x: auto;
-  overflow-y: hidden;
-  -webkit-overflow-scrolling: touch;
-  padding: 8px 16px 20px;
-  display: -webkit-flex;
-  display: flex;
-  -webkit-align-items: center;
-  align-items: center;
-  min-height: 100px;
-}
-.sequence {
-  display: -webkit-flex;
-  display: flex;
-  -webkit-align-items: center;
-  align-items: center;
-  gap: 8px;
-  min-height: 72px;
-  padding-right: 24px;
-}
-.seq-empty {
-  color: #5a5e63;
-  font-size: 14px;
-  padding: 20px 0;
-  white-space: nowrap;
-}
+  .progress-block {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
 
-.seq-item {
-  -webkit-flex-shrink: 0;
-  flex-shrink: 0;
-  min-width: 64px;
-  height: 64px;
-  border-radius: 10px;
-  display: -webkit-flex;
-  display: flex;
-  -webkit-flex-direction: column;
-  flex-direction: column;
-  -webkit-align-items: center;
-  align-items: center;
-  -webkit-justify-content: center;
-  justify-content: center;
-  gap: 2px;
-  font-size: 13px;
-  font-weight: 600;
-  position: relative;
-  border: 2px solid transparent;
-  padding: 4px 8px;
-}
-.seq-item.wagon {
-  background: #2e3236;
-  color: #d0d4d8;
-  border-color: #3a3e42;
-}
-.seq-item.shoe {
-  background: #3a3428;
-  color: #d4c4a0;
-  border-color: #5a4e38;
-}
-.seq-item.clamp {
-  background: #283538;
-  color: #a0c4c8;
-  border-color: #385058;
-}
-.seq-item .side {
-  font-size: 10px;
-  font-weight: 500;
-  opacity: 0.85;
-}
-.seq-item.selected {
-  box-shadow: 0 0 0 2px #c9b896;
-}
-.seq-arrow {
-  color: #4a4e53;
-  font-size: 14px;
-  -webkit-flex-shrink: 0;
-  flex-shrink: 0;
-}
+  .progress-circle {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: conic-gradient(var(--accent) calc(var(--p) * 1%), var(--border) 0);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
 
-.bottom-panel {
-  -webkit-flex-shrink: 0;
-  flex-shrink: 0;
-  background: #121416;
-  border-top: 1px solid #2a2d30;
-  padding: 12px 16px 16px;
-  max-height: 55%;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-}
+  .progress-circle-inner {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: var(--card);
+    display: grid;
+    place-items: center;
+    font-weight: 600;
+    font-size: 1.05rem;
+  }
 
-.tabs {
-  display: -webkit-flex;
-  display: flex;
-  gap: 6px;
-  margin-bottom: 12px;
-}
-.tab {
-  -webkit-flex: 1;
-  flex: 1;
-  padding: 10px 8px;
-  border-radius: 8px;
-  background: #222528;
-  font-size: 13px;
-  font-weight: 600;
-  color: #8a8e93;
-  text-align: center;
-}
-.tab.active {
-  background: #2e3236;
-  color: #c9b896;
-}
-.tab:active { background: #32363b; }
+  .progress-stats {
+    flex: 1;
+  }
 
-.wagon-setup {
-  display: -webkit-flex;
-  display: flex;
-  -webkit-align-items: center;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 12px;
-  -webkit-flex-wrap: wrap;
-  flex-wrap: wrap;
-}
-.wagon-setup label {
-  font-size: 13px;
-  color: #9a9eA3;
-}
-.wagon-setup input {
-  width: 72px;
-  padding: 10px 12px;
-  background: #25282c;
-  border: 1px solid #3a3e42;
-  border-radius: 8px;
-  color: #e8e6e3;
-  text-align: center;
-  font-size: 16px;
-  font-weight: 600;
-}
-.wagon-setup input:focus {
-  outline: none;
-  border-color: #c9b896;
-}
-.btn-apply {
-  padding: 10px 16px;
-  background: #3a3428;
-  color: #d4c4a0;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 600;
-}
-.btn-apply:active { background: #4a4438; }
+  .progress-stats .big {
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
 
-.side-row {
-  display: -webkit-flex;
-  display: flex;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-.side-btn {
-  -webkit-flex: 1;
-  flex: 1;
-  padding: 10px;
-  border-radius: 8px;
-  background: #222528;
-  font-size: 13px;
-  color: #8a8e93;
-  text-align: center;
-  border: 1px solid transparent;
-}
-.side-btn.active {
-  background: #2e3236;
-  color: #c9b896;
-  border-color: #5a4e38;
-}
-.side-btn:active { background: #32363b; }
+  .progress-stats .small {
+    font-size: 0.9rem;
+    color: var(--text-soft);
+    margin-top: 2px;
+  }
 
-.num-grid {
-  display: -webkit-flex;
-  display: flex;
-  -webkit-flex-wrap: wrap;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.num-btn {
-  width: calc(20% - 7px);
-  min-width: 52px;
-  height: 48px;
-  border-radius: 8px;
-  background: #25282c;
-  font-size: 15px;
-  font-weight: 600;
-  color: #c8ccd0;
-  display: -webkit-flex;
-  display: flex;
-  -webkit-align-items: center;
-  align-items: center;
-  -webkit-justify-content: center;
-  justify-content: center;
-}
-.num-btn:active { background: #3a3e42; }
-.num-btn.used {
-  opacity: 0.35;
-  pointer-events: none;
-}
-.num-btn.shoe-style { color: #d4c4a0; }
-.num-btn.clamp-style { color: #a0c4c8; }
+  .start-time-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
 
-.item-actions {
-  display: none;
-  -webkit-flex-wrap: wrap;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px solid #2a2d30;
-}
-.item-actions.visible {
-  display: -webkit-flex;
-  display: flex;
-}
-.item-actions .btn-act {
-  padding: 10px 14px;
-  border-radius: 8px;
-  background: #25282c;
-  font-size: 13px;
-  color: #c9b896;
-}
-.item-actions .btn-act:active { background: #32363b; }
-.item-actions .btn-act.danger { color: #d4a0a0; }
+  .start-time-row label {
+    font-size: 0.9rem;
+    color: var(--text-soft);
+  }
 
-/* ===== MODAL ===== */
-.modal-overlay {
-  display: none;
-  position: fixed;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(0,0,0,0.7);
-  z-index: 100;
-  -webkit-align-items: center;
-  align-items: center;
-  -webkit-justify-content: center;
-  justify-content: center;
-  padding: 20px;
-}
-.modal-overlay.visible {
-  display: -webkit-flex;
-  display: flex;
-}
-.modal {
-  background: #1e2124;
-  border: 1px solid #2e3236;
-  border-radius: 12px;
-  padding: 20px;
-  width: 100%;
-  max-width: 360px;
-  max-height: 80%;
-  overflow-y: auto;
-}
-.modal h3 {
-  font-size: 16px;
-  margin-bottom: 12px;
-  color: #e8e6e3;
-}
-.modal p {
-  font-size: 14px;
-  color: #9a9eA3;
-  margin-bottom: 16px;
-  line-height: 1.4;
-}
-.modal-btns {
-  display: -webkit-flex;
-  display: flex;
-  gap: 10px;
-  -webkit-justify-content: flex-end;
-  justify-content: flex-end;
-}
-.modal-btns button {
-  padding: 10px 18px;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 600;
-}
-.modal-btns .cancel {
-  background: #25282c;
-  color: #9a9eA3;
-}
-.modal-btns .confirm {
-  background: #3a3428;
-  color: #d4c4a0;
-}
-.modal-btns .confirm.danger {
-  background: #3a2828;
-  color: #d4a0a0;
-}
+  input[type="time"],
+  input[type="text"],
+  input[type="number"] {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 0.95rem;
+    width: 110px;
+    outline: none;
+  }
 
-.backup-area { margin-top: 12px; }
-.backup-area textarea {
-  width: 100%;
-  height: 100px;
-  background: #121416;
-  border: 1px solid #2e3236;
-  border-radius: 8px;
-  color: #c8ccd0;
-  padding: 10px;
-  font-size: 11px;
-  font-family: monospace;
-  resize: none;
-  margin-bottom: 10px;
-}
-.backup-btns {
-  display: -webkit-flex;
-  display: flex;
-  gap: 8px;
-  -webkit-flex-wrap: wrap;
-  flex-wrap: wrap;
-}
+  input[type="time"]:focus,
+  input[type="text"]:focus {
+    border-color: var(--accent-dim);
+  }
 
-.park-summary {
-  -webkit-flex-shrink: 0;
-  flex-shrink: 0;
-  padding: 10px 16px;
-  background: #1e2124;
-  border-bottom: 1px solid #2a2d30;
-  font-size: 12px;
-  color: #8a8e93;
-  display: -webkit-flex;
-  display: flex;
-  -webkit-flex-wrap: wrap;
-  flex-wrap: wrap;
-  gap: 8px 14px;
-}
-.park-summary b { color: #e8e6e3; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 22px 0 10px;
+  }
 
-.footer-hint {
-  -webkit-flex-shrink: 0;
-  flex-shrink: 0;
-  padding: 8px 16px;
-  font-size: 11px;
-  color: #5a5e63;
-  text-align: center;
-  background: #121416;
-  border-top: 1px solid #2a2d30;
-}
+  .section-header h2 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .item {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border);
+    transition: background 0.2s;
+  }
+
+  .item.done {
+    opacity: 0.55;
+  }
+
+  .item.done .item-name {
+    text-decoration: line-through;
+    color: var(--text-soft);
+  }
+
+  .item-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .checkbox {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    border: 2px solid var(--accent-dim);
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    margin-top: 1px;
+    transition: all 0.15s;
+  }
+
+  .checkbox.checked {
+    background: var(--success);
+    border-color: var(--success);
+  }
+
+  .checkbox.checked::after {
+    content: "✓";
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .item-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .item-name {
+    font-weight: 560;
+    font-size: 1rem;
+  }
+
+  .item-meta {
+    font-size: 0.82rem;
+    color: var(--text-soft);
+    margin-top: 3px;
+  }
+
+  .item-times {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .time-field {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .time-field label {
+    font-size: 0.7rem;
+    color: var(--text-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .time-field input {
+    width: 96px;
+  }
+
+  .route-card {
+    background: linear-gradient(145deg, #2a2c2e, #222426);
+    border: 1px solid var(--accent-dim);
+  }
+
+  .route-list {
+    list-style: none;
+  }
+
+  .route-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .route-list li:last-child {
+    border-bottom: none;
+  }
+
+  .route-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1px solid var(--accent-dim);
+    display: grid;
+    place-items: center;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .route-info {
+    flex: 1;
+  }
+
+  .route-info .name {
+    font-weight: 550;
+  }
+
+  .route-info .time {
+    font-size: 0.85rem;
+    color: var(--text-soft);
+  }
+
+  .route-warn {
+    font-size: 0.78rem;
+    color: var(--danger);
+    margin-top: 2px;
+  }
+
+  .badge {
+    font-size: 0.72rem;
+    padding: 3px 8px;
+    border-radius: 20px;
+    background: var(--bg);
+    color: var(--text-soft);
+  }
+
+  .badge.done {
+    background: rgba(125, 155, 118, 0.25);
+    color: var(--success);
+  }
+
+  .badge.warn {
+    background: rgba(201, 168, 108, 0.2);
+    color: var(--warning);
+  }
+
+  .actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  button {
+    flex: 1;
+    border: none;
+    border-radius: 12px;
+    padding: 13px 16px;
+    font-size: 0.95rem;
+    font-weight: 560;
+    cursor: pointer;
+    transition: opacity 0.15s, transform 0.1s;
+  }
+
+  button:active {
+    transform: scale(0.98);
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #1a1c1e;
+  }
+
+  .btn-secondary {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-soft);
+  }
+
+  .btn-danger {
+    background: transparent;
+    border: 1px solid var(--danger);
+    color: var(--danger);
+  }
+
+  .empty-route {
+    text-align: center;
+    color: var(--text-soft);
+    padding: 12px 0;
+    font-size: 0.95rem;
+  }
+
+  .hint {
+    font-size: 0.8rem;
+    color: var(--text-soft);
+    margin-top: 8px;
+    line-height: 1.4;
+  }
+
+  @media (min-width: 600px) {
+    body { padding: 28px; }
+    .container { max-width: 560px; }
+  }
 </style>
 </head>
 <body>
-<div id="app">
-  <!-- HEADER -->
-  <div class="header">
-    <div class="header-left">
-      <button class="btn-icon" id="btnBack" style="display:none;" title="Назад">←</button>
-      <div>
-        <div class="logo">RAILWAY CONTROL <span>LOCAL</span></div>
-        <div class="header-title" id="headerTitle">Выбор режима</div>
+<div class="container">
+  <header>
+    <h1>Медкомиссия</h1>
+    <div class="date-row" id="currentDate"></div>
+  </header>
+
+  <!-- Прогресс -->
+  <div class="card">
+    <div class="card-title">Прогресс</div>
+    <div class="progress-block">
+      <div class="progress-circle" id="progressCircle" style="--p: 0">
+        <div class="progress-circle-inner" id="progressPercent">0%</div>
+      </div>
+      <div class="progress-stats">
+        <div class="big" id="progressCount">0 из 0</div>
+        <div class="small">пройдено пунктов</div>
       </div>
     </div>
-    <button class="btn-icon" id="btnMenu" title="Меню">☰</button>
-  </div>
-
-  <!-- SCREEN: MODE SELECT -->
-  <div class="screen active" id="screenMode">
-    <div class="mode-select">
-      <div class="mode-title">Выберите действие</div>
-      <button class="mode-card calc" id="btnModeCalc">
-        <div class="mode-name">Рассчитать</div>
-        <div class="mode-desc">Выбор парка, пути и количества вагонов. Калькулятор автоматически рассчитает, сколько тормозных башмаков требуется с чётной и нечётной стороны.</div>
-      </button>
-      <button class="mode-card place" id="btnModePlace">
-        <div class="mode-name">Расставить</div>
-        <div class="mode-desc">Выбор парка и пути. Отметка башмаков, скоб и количества вагонов — сразу отображается на схеме.</div>
-      </button>
-    </div>
-    <div class="footer-hint">Вспомогательный инструмент визуального учёта · Данные хранятся только на устройстве</div>
-  </div>
-
-  <!-- SCREEN: CALC (в разработке) -->
-  <div class="screen" id="screenCalc">
-    <div class="calc-body">
-      <div class="calc-dev">
-        <h2>Рассчитать</h2>
-        <p><strong>В разработке</strong></p>
-        <p>Здесь будет выбор парка, пути и количества вагонов для закрепления. Калькулятор автоматически рассчитает необходимое количество тормозных башмаков с чётной и нечётной стороны.</p>
-        <div class="calc-form">
-          <div class="field">
-            <label>Парк</label>
-            <select disabled><option>— выберите парк —</option></select>
-          </div>
-          <div class="field">
-            <label>Путь</label>
-            <select disabled><option>— выберите путь —</option></select>
-          </div>
-          <div class="field">
-            <label>Количество вагонов для закрепления</label>
-            <input type="number" disabled placeholder="0" value="">
-          </div>
-          <div class="calc-result">
-            <div class="row"><span>Башмаков с чётной стороны</span><b>—</b></div>
-            <div class="row"><span>Башмаков с нечётной стороны</span><b>—</b></div>
-            <div class="row"><span>Всего башмаков</span><b>—</b></div>
-          </div>
-        </div>
-      </div>
+    <div class="start-time-row">
+      <label for="startTime">Начало комиссии</label>
+      <input type="time" id="startTime" value="08:00">
     </div>
   </div>
 
-  <!-- SCREEN: PARKS -->
-  <div class="screen" id="screenParks">
-    <div class="parks-grid" id="parksGrid"></div>
-    <div class="footer-hint">Выберите парк для расстановки объектов</div>
+  <!-- Рекомендуемый маршрут -->
+  <div class="section-header">
+    <h2>Маршрут</h2>
+  </div>
+  <div class="card route-card">
+    <div class="card-title">Оптимальная последовательность</div>
+    <ul class="route-list" id="routeList">
+      <li class="empty-route">Задайте расписание кабинетов</li>
+    </ul>
+    <p class="hint">Приоритет — кабинеты, которые закрываются раньше. Терапевт всегда последний среди врачей.</p>
   </div>
 
-  <!-- SCREEN: TRACKS -->
-  <div class="screen" id="screenTracks">
-    <div class="park-summary" id="parkSummary"></div>
-    <div class="tracks-list" id="tracksList"></div>
+  <!-- Врачи -->
+  <div class="section-header">
+    <h2>Врачи</h2>
   </div>
+  <div id="doctorsList"></div>
 
-  <!-- SCREEN: PATH -->
-  <div class="screen" id="screenPath">
-    <div class="path-header">
-      <div class="path-stats" id="pathStats"></div>
-      <div class="path-actions">
-        <button class="btn-sm" id="btnClearPath">Очистить путь</button>
-      </div>
-    </div>
-    <div class="sequence-wrap">
-      <div class="sequence-label">Последовательность объектов</div>
-      <div class="sequence-scroll">
-        <div class="sequence" id="sequence"></div>
-      </div>
-    </div>
-    <div class="bottom-panel">
-      <div class="tabs">
-        <button class="tab active" data-tab="wagons">Вагоны</button>
-        <button class="tab" data-tab="shoes">Башмаки</button>
-        <button class="tab" data-tab="clamps">Скобы</button>
-      </div>
-
-      <div id="tabWagons">
-        <div class="wagon-setup">
-          <label>Количество вагонов:</label>
-          <input type="number" id="wagonCount" min="0" max="200" value="0" inputmode="numeric">
-          <button class="btn-apply" id="btnApplyWagons">Применить</button>
-        </div>
-        <div class="num-grid" id="wagonGrid"></div>
-      </div>
-
-      <div id="tabShoes" style="display:none;">
-        <div class="side-row">
-          <button class="side-btn active" data-side="even">Чётная сторона</button>
-          <button class="side-btn" data-side="odd">Нечётная сторона</button>
-        </div>
-        <div class="num-grid" id="shoeGrid"></div>
-      </div>
-
-      <div id="tabClamps" style="display:none;">
-        <div class="side-row">
-          <button class="side-btn active" data-side="even">Чётная сторона</button>
-          <button class="side-btn" data-side="odd">Нечётная сторона</button>
-        </div>
-        <div class="num-grid" id="clampGrid"></div>
-      </div>
-
-      <div class="item-actions" id="itemActions">
-        <button class="btn-act" id="btnMoveLeft">← Влево</button>
-        <button class="btn-act" id="btnMoveRight">Вправо →</button>
-        <button class="btn-act danger" id="btnDeleteItem">Удалить</button>
-      </div>
-    </div>
+  <!-- Анализы -->
+  <div class="section-header">
+    <h2>Анализы и обследования</h2>
   </div>
-</div>
+  <div id="examsList"></div>
 
-<!-- MODAL -->
-<div class="modal-overlay" id="modal">
-  <div class="modal">
-    <h3 id="modalTitle">Подтверждение</h3>
-    <p id="modalText"></p>
-    <div id="modalExtra"></div>
-    <div class="modal-btns">
-      <button class="cancel" id="modalCancel">Отмена</button>
-      <button class="confirm" id="modalConfirm">Подтвердить</button>
-    </div>
+  <!-- Заключение -->
+  <div class="section-header">
+    <h2>Финальный этап</h2>
+  </div>
+  <div id="finalList"></div>
+
+  <div class="actions">
+    <button class="btn-secondary" id="btnRebuild">Перестроить маршрут</button>
+    <button class="btn-danger" id="btnReset">Сбросить всё</button>
   </div>
 </div>
 
 <script>
 (function () {
-  'use strict';
+  const STORAGE_KEY = 'medkomissiya_v1';
 
-  var PARKS = [
-    { id: 'even_pass', name: 'Чётный пассажирский парк' },
-    { id: 'odd_pass', name: 'Нечётный пассажирский парк' },
-    { id: 'north', name: 'Северный парк' },
-    { id: 'south', name: 'Южный парк' },
-    { id: 'west', name: 'Западный парк' },
-    { id: 'gornozavod', name: 'Горнозаводской парк' }
+  const DOCTORS = [
+    { id: 'surgeon', name: 'Хирург', duration: 15 },
+    { id: 'neurologist', name: 'Невролог', duration: 15 },
+    { id: 'ophthalmologist', name: 'Офтальмолог', duration: 15 },
+    { id: 'lor', name: 'Оториноларинголог (ЛОР)', duration: 15 },
+    { id: 'dermato', name: 'Дерматовенеролог', duration: 15 },
+    { id: 'psychiatrist', name: 'Психиатр', duration: 20 },
+    { id: 'narcologist', name: 'Нарколог', duration: 15 },
+    { id: 'therapist', name: 'Терапевт', duration: 20, isTherapist: true }
   ];
-  var TRACK_COUNT = 8;
-  var SHOE_MAX = 10;
-  var CLAMP_MAX = 10;
-  var STORAGE_KEY = 'railway_control_v1';
 
-  var state = {
-    parks: {},
-    mode: null,
-    currentPark: null,
-    currentTrack: null,
-    selectedIdx: -1,
-    activeTab: 'wagons',
-    shoeSide: 'even',
-    clampSide: 'even'
+  const EXAMS = [
+    { id: 'urine', name: 'Общий анализ мочи', duration: 10 },
+    { id: 'blood', name: 'Анализ крови', duration: 10 },
+    { id: 'fluoro', name: 'Флюорография', duration: 10 },
+    { id: 'ecg', name: 'ЭКГ', duration: 15 },
+    { id: 'eeg', name: 'ЭЭГ', duration: 20 }
+  ];
+
+  const FINAL = [
+    { id: 'conclusion', name: 'Заключение врачебной комиссии', duration: 10 }
+  ];
+
+  let state = {
+    startTime: '08:00',
+    items: {}
   };
 
-  function loadState() {
-    try {
-      var raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        var data = JSON.parse(raw);
-        if (data && data.parks) {
-          state.parks = data.parks;
-          return;
-        }
-      }
-    } catch (e) {}
-    initEmpty();
+  function defaultItem(base) {
+    return {
+      start: '08:00',
+      end: '15:00',
+      duration: base.duration,
+      done: false
+    };
   }
 
-  function initEmpty() {
-    state.parks = {};
-    for (var i = 0; i < PARKS.length; i++) {
-      var p = PARKS[i];
-      state.parks[p.id] = { tracks: {} };
-      for (var t = 1; t <= TRACK_COUNT; t++) {
-        state.parks[p.id].tracks[t] = { wagonCount: 0, sequence: [] };
-      }
+  function initState() {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      try {
+        state = JSON.parse(saved);
+        return;
+      } catch (e) {}
     }
+    [...DOCTORS, ...EXAMS, ...FINAL].forEach(item => {
+      state.items[item.id] = defaultItem(item);
+    });
   }
 
-  function saveState() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ parks: state.parks, version: 1 }));
-    } catch (e) {}
+  function save() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   }
 
-  function getTrack() {
-    if (!state.currentPark || !state.currentTrack) return null;
-    return state.parks[state.currentPark].tracks[state.currentTrack];
+  function parseTime(str) {
+    if (!str) return 0;
+    const [h, m] = str.split(':').map(Number);
+    return h * 60 + m;
   }
 
-  function parkName(id) {
-    for (var i = 0; i < PARKS.length; i++) {
-      if (PARKS[i].id === id) return PARKS[i].name;
-    }
-    return id;
+  function formatTime(mins) {
+    const h = Math.floor(mins / 60) % 24;
+    const m = mins % 60;
+    return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
   }
 
-  function countByType(seq, type) {
-    var n = 0;
-    for (var i = 0; i < seq.length; i++) {
-      if (seq[i].type === type) n++;
-    }
-    return n;
+  function getAllItems() {
+    return [
+      ...DOCTORS.map(d => ({ ...d, type: 'doctor' })),
+      ...EXAMS.map(e => ({ ...e, type: 'exam' })),
+      ...FINAL.map(f => ({ ...f, type: 'final' }))
+    ];
   }
 
-  function countBySide(seq, side) {
-    var n = 0;
-    for (var i = 0; i < seq.length; i++) {
-      if (seq[i].side === side) n++;
-    }
-    return n;
-  }
-
-  function usedWagonNums(seq) {
-    var map = {};
-    for (var i = 0; i < seq.length; i++) {
-      if (seq[i].type === 'wagon') map[seq[i].num] = true;
-    }
-    return map;
-  }
-
-  function usedNums(seq, type) {
-    var map = {};
-    for (var i = 0; i < seq.length; i++) {
-      if (seq[i].type === type) map[seq[i].num] = true;
-    }
-    return map;
-  }
-
-  function sideLabel(side) {
-    return side === 'even' ? 'чёт.' : 'нечёт.';
-  }
-
-  function renderParks() {
-    var grid = document.getElementById('parksGrid');
-    var html = '';
-    for (var i = 0; i < PARKS.length; i++) {
-      var p = PARKS[i];
-      var total = 0;
-      var tracks = state.parks[p.id] ? state.parks[p.id].tracks : {};
-      for (var t = 1; t <= TRACK_COUNT; t++) {
-        if (tracks[t] && tracks[t].sequence) total += tracks[t].sequence.length;
-      }
-      html += '<button class="park-card" data-park="' + p.id + '">' +
-        '<div class="name">' + p.name + '</div>' +
-        '<div class="meta">' + TRACK_COUNT + ' путей · ' + total + ' объектов</div>' +
-        '</button>';
-    }
-    grid.innerHTML = html;
-  }
-
-  function renderTracks() {
-    var list = document.getElementById('tracksList');
-    var sumEl = document.getElementById('parkSummary');
-    var park = state.parks[state.currentPark];
-    var totalW = 0, totalS = 0, totalC = 0, totalAll = 0;
-    var html = '';
-    for (var t = 1; t <= TRACK_COUNT; t++) {
-      var tr = park.tracks[t];
-      var seq = tr.sequence || [];
-      var w = countByType(seq, 'wagon');
-      var s = countByType(seq, 'shoe');
-      var c = countByType(seq, 'clamp');
-      totalW += w; totalS += s; totalC += c; totalAll += seq.length;
-      var stats = (tr.wagonCount > 0 || seq.length > 0)
-        ? ((tr.wagonCount || 0) + ' ваг. · ' + s + ' башм. · ' + c + ' скоб.')
-        : 'пусто';
-      html += '<button class="track-row" data-track="' + t + '">' +
-        '<div class="left"><div class="num">Путь № ' + t + '</div><div class="stats">' + stats + '</div></div>' +
-        '<div class="arrow">›</div></button>';
-    }
-    list.innerHTML = html;
-    sumEl.innerHTML = '<span>Вагонов: <b>' + totalW + '</b></span>' +
-      '<span>Башмаков: <b>' + totalS + '</b></span>' +
-      '<span>Скоб: <b>' + totalC + '</b></span>' +
-      '<span>Всего объектов: <b>' + totalAll + '</b></span>';
-  }
-
-  function renderPath() {
-    var tr = getTrack();
-    if (!tr) return;
-    var seq = tr.sequence || [];
-    var w = countByType(seq, 'wagon');
-    var s = countByType(seq, 'shoe');
-    var c = countByType(seq, 'clamp');
-    var even = countBySide(seq, 'even');
-    var odd = countBySide(seq, 'odd');
-
-    document.getElementById('pathStats').innerHTML =
-      '<span>Вагонов: <b>' + (tr.wagonCount || 0) + '</b> (в схеме: ' + w + ')</span>' +
-      '<span>Башмаки: <b>' + s + '</b></span>' +
-      '<span>Скобы: <b>' + c + '</b></span>' +
-      '<span>Всего: <b>' + seq.length + '</b></span>' +
-      '<span>Чёт.: <b>' + even + '</b></span>' +
-      '<span>Нечёт.: <b>' + odd + '</b></span>';
-
-    var seqEl = document.getElementById('sequence');
-    if (seq.length === 0) {
-      seqEl.innerHTML = '<div class="seq-empty">Нет объектов — добавьте вагоны, башмаки или скобы</div>';
-    } else {
-      var h = '';
-      for (var i = 0; i < seq.length; i++) {
-        if (i > 0) h += '<span class="seq-arrow">→</span>';
-        var item = seq[i];
-        var cls = 'seq-item ' + item.type;
-        if (state.selectedIdx === i) cls += ' selected';
-        var label = item.type === 'wagon' ? ('В' + item.num)
-          : item.type === 'shoe' ? ('Б №' + item.num) : ('С №' + item.num);
-        var sideHtml = item.side ? ('<span class="side">' + sideLabel(item.side) + '</span>') : '';
-        h += '<button class="' + cls + '" data-idx="' + i + '"><span>' + label + '</span>' + sideHtml + '</button>';
-      }
-      seqEl.innerHTML = h;
-    }
-
-    document.getElementById('wagonCount').value = tr.wagonCount || 0;
-    renderWagonGrid();
-    renderShoeGrid();
-    renderClampGrid();
-
-    var act = document.getElementById('itemActions');
-    act.className = (state.selectedIdx >= 0 && state.selectedIdx < seq.length)
-      ? 'item-actions visible' : 'item-actions';
-  }
-
-  function renderWagonGrid() {
-    var tr = getTrack();
-    var count = tr.wagonCount || 0;
-    var used = usedWagonNums(tr.sequence || []);
-    var grid = document.getElementById('wagonGrid');
-    if (count === 0) {
-      grid.innerHTML = '<div style="color:#5a5e63;font-size:13px;padding:8px 0;">Укажите количество вагонов и нажмите «Применить»</div>';
-      return;
-    }
-    var h = '';
-    for (var n = 1; n <= count; n++) {
-      h += '<button class="num-btn' + (used[n] ? ' used' : '') + '" data-num="' + n + '">В' + n + '</button>';
-    }
-    grid.innerHTML = h;
-  }
-
-  function renderShoeGrid() {
-    var tr = getTrack();
-    var used = usedNums(tr.sequence || [], 'shoe');
-    var grid = document.getElementById('shoeGrid');
-    var h = '';
-    for (var n = 1; n <= SHOE_MAX; n++) {
-      h += '<button class="num-btn shoe-style' + (used[n] ? ' used' : '') + '" data-num="' + n + '">Б' + n + '</button>';
-    }
-    grid.innerHTML = h;
-  }
-
-  function renderClampGrid() {
-    var tr = getTrack();
-    var used = usedNums(tr.sequence || [], 'clamp');
-    var grid = document.getElementById('clampGrid');
-    var h = '';
-    for (var n = 1; n <= CLAMP_MAX; n++) {
-      h += '<button class="num-btn clamp-style' + (used[n] ? ' used' : '') + '" data-num="' + n + '">С' + n + '</button>';
-    }
-    grid.innerHTML = h;
-  }
-
-  function showScreen(id) {
-    var screens = document.querySelectorAll('.screen');
-    for (var i = 0; i < screens.length; i++) {
-      screens[i].className = 'screen' + (screens[i].id === id ? ' active' : '');
-    }
-    var back = document.getElementById('btnBack');
-    var title = document.getElementById('headerTitle');
-
-    if (id === 'screenMode') {
-      back.style.display = 'none';
-      title.textContent = 'Выбор режима';
-      state.mode = null;
-      state.currentPark = null;
-      state.currentTrack = null;
-      state.selectedIdx = -1;
-    } else if (id === 'screenCalc') {
-      back.style.display = '';
-      title.textContent = 'Рассчитать';
-      state.mode = 'calc';
-    } else if (id === 'screenParks') {
-      back.style.display = '';
-      title.textContent = 'Расставить · Выбор парка';
-      state.mode = 'place';
-      state.currentPark = null;
-      state.currentTrack = null;
-      state.selectedIdx = -1;
-      renderParks();
-    } else if (id === 'screenTracks') {
-      back.style.display = '';
-      title.textContent = parkName(state.currentPark);
-      state.currentTrack = null;
-      state.selectedIdx = -1;
-      renderTracks();
-    } else if (id === 'screenPath') {
-      back.style.display = '';
-      title.textContent = parkName(state.currentPark) + ' · Путь № ' + state.currentTrack;
-      state.selectedIdx = -1;
-      renderPath();
-    }
-  }
-
-  function addItem(type, num, side) {
-    var tr = getTrack();
-    if (!tr) return;
-    var seq = tr.sequence;
-    for (var i = 0; i < seq.length; i++) {
-      if (seq[i].type === type && seq[i].num === num) return;
-    }
-    var item = { type: type, num: num };
-    if (side) item.side = side;
-    seq.push(item);
-    state.selectedIdx = seq.length - 1;
-    saveState();
-    renderPath();
-    var scroll = document.querySelector('.sequence-scroll');
-    if (scroll) {
-      setTimeout(function () { scroll.scrollLeft = scroll.scrollWidth; }, 50);
-    }
-  }
-
-  function deleteSelected() {
-    var tr = getTrack();
-    if (!tr || state.selectedIdx < 0) return;
-    tr.sequence.splice(state.selectedIdx, 1);
-    state.selectedIdx = -1;
-    saveState();
-    renderPath();
-  }
-
-  function moveSelected(dir) {
-    var tr = getTrack();
-    if (!tr || state.selectedIdx < 0) return;
-    var idx = state.selectedIdx;
-    var newIdx = idx + dir;
-    if (newIdx < 0 || newIdx >= tr.sequence.length) return;
-    var tmp = tr.sequence[idx];
-    tr.sequence[idx] = tr.sequence[newIdx];
-    tr.sequence[newIdx] = tmp;
-    state.selectedIdx = newIdx;
-    saveState();
-    renderPath();
-  }
-
-  function applyWagonCount() {
-    var tr = getTrack();
-    if (!tr) return;
-    var val = parseInt(document.getElementById('wagonCount').value, 10);
-    if (isNaN(val) || val < 0) val = 0;
-    if (val > 200) val = 200;
-    tr.wagonCount = val;
-    var newSeq = [];
-    for (var i = 0; i < tr.sequence.length; i++) {
-      var it = tr.sequence[i];
-      if (it.type === 'wagon' && it.num > val) continue;
-      newSeq.push(it);
-    }
-    tr.sequence = newSeq;
-    if (state.selectedIdx >= newSeq.length) state.selectedIdx = -1;
-    saveState();
-    renderPath();
-  }
-
-  function clearPath() {
-    var tr = getTrack();
-    if (!tr) return;
-    tr.sequence = [];
-    tr.wagonCount = 0;
-    state.selectedIdx = -1;
-    saveState();
-    renderPath();
-  }
-
-  function clearPark() {
-    var park = state.parks[state.currentPark];
-    if (!park) return;
-    for (var t = 1; t <= TRACK_COUNT; t++) {
-      park.tracks[t] = { wagonCount: 0, sequence: [] };
-    }
-    saveState();
-    renderTracks();
-  }
-
-  var modalCallback = null;
-
-  function showModal(title, text, confirmText, isDanger, extraHtml, cb) {
-    document.getElementById('modalTitle').textContent = title;
-    document.getElementById('modalText').textContent = text;
-    document.getElementById('modalExtra').innerHTML = extraHtml || '';
-    var conf = document.getElementById('modalConfirm');
-    conf.textContent = confirmText || 'Подтвердить';
-    conf.className = 'confirm' + (isDanger ? ' danger' : '');
-    modalCallback = cb;
-    document.getElementById('modal').className = 'modal-overlay visible';
-  }
-
-  function hideModal() {
-    document.getElementById('modal').className = 'modal-overlay';
-    modalCallback = null;
-  }
-
-  function openMenu() {
-    var extra =
-      '<div class="backup-area">' +
-      '<p style="font-size:12px;color:#8a8e93;margin-bottom:8px;">Резервная копия (экспорт / импорт)</p>' +
-      '<textarea id="backupText" placeholder="JSON для копирования или вставки"></textarea>' +
-      '<div class="backup-btns">' +
-      '<button class="btn-sm" id="btnExport">Экспорт</button>' +
-      '<button class="btn-sm" id="btnImport">Импорт</button>' +
-      '</div></div>';
-
-    if (state.currentPark) {
-      extra += '<div style="margin-top:16px;"><button class="btn-sm danger" id="btnClearPark" style="width:100%;">Очистить весь парк</button></div>';
-    }
-
-    showModal('Меню', 'RAILWAY CONTROL · локальное хранение', 'Закрыть', false, extra, function () {
-      hideModal();
+  function buildRoute() {
+    const startMins = parseTime(state.startTime);
+    const remaining = getAllItems().filter(item => {
+      const s = state.items[item.id];
+      return s && !s.done;
     });
 
-    setTimeout(function () {
-      var exp = document.getElementById('btnExport');
-      var imp = document.getElementById('btnImport');
-      var clr = document.getElementById('btnClearPark');
-      if (exp) {
-        exp.onclick = function () {
-          document.getElementById('backupText').value =
-            JSON.stringify({ parks: state.parks, version: 1, exported: new Date().toISOString() });
-        };
+    if (remaining.length === 0) return [];
+
+    const doctors = remaining.filter(i => i.type === 'doctor' && !i.isTherapist);
+    const therapist = remaining.find(i => i.isTherapist);
+    const exams = remaining.filter(i => i.type === 'exam');
+    const final = remaining.filter(i => i.type === 'final');
+
+    // Сортируем по времени закрытия (раньше закрывается — выше приоритет)
+    const sortByClose = (a, b) => {
+      const aEnd = parseTime(state.items[a.id].end);
+      const bEnd = parseTime(state.items[b.id].end);
+      if (aEnd !== bEnd) return aEnd - bEnd;
+      // При одинаковом закрытии — по длительности (короче раньше)
+      return (state.items[a.id].duration || a.duration) - (state.items[b.id].duration || b.duration);
+    };
+
+    doctors.sort(sortByClose);
+    exams.sort(sortByClose);
+
+    // Маршрут: обследования + врачи (без терапевта), потом терапевт, потом заключение
+    const sequence = [...exams, ...doctors];
+    if (therapist) sequence.push(therapist);
+    if (final.length) sequence.push(...final);
+
+    let current = startMins;
+    const route = [];
+
+    sequence.forEach(item => {
+      const s = state.items[item.id];
+      const open = parseTime(s.start);
+      const close = parseTime(s.end);
+      const dur = s.duration || item.duration;
+
+      let arrival = Math.max(current, open);
+      let finish = arrival + dur;
+      let warn = null;
+
+      if (arrival >= close) {
+        warn = 'Кабинет уже закрыт к этому времени';
+      } else if (finish > close) {
+        warn = 'Не успеете до закрытия кабинета';
       }
-      if (imp) {
-        imp.onclick = function () {
-          try {
-            var data = JSON.parse(document.getElementById('backupText').value);
-            if (!data || !data.parks) throw new Error('bad');
-            state.parks = data.parks;
-            for (var i = 0; i < PARKS.length; i++) {
-              var pid = PARKS[i].id;
-              if (!state.parks[pid]) state.parks[pid] = { tracks: {} };
-              for (var t = 1; t <= TRACK_COUNT; t++) {
-                if (!state.parks[pid].tracks[t]) {
-                  state.parks[pid].tracks[t] = { wagonCount: 0, sequence: [] };
-                }
-              }
-            }
-            saveState();
-            hideModal();
-            if (state.currentTrack) renderPath();
-            else if (state.currentPark) renderTracks();
-            else if (state.mode === 'place') renderParks();
-            alert('Данные импортированы');
-          } catch (e) {
-            alert('Ошибка импорта. Проверьте данные.');
-          }
-        };
-      }
-      if (clr) {
-        clr.onclick = function () {
-          hideModal();
-          showModal(
-            'Очистить парк',
-            'Удалить все данные по всем 8 путям парка «' + parkName(state.currentPark) + '»?',
-            'Очистить', true, '',
-            function () { clearPark(); hideModal(); }
-          );
-        };
-      }
-    }, 50);
+
+      route.push({
+        id: item.id,
+        name: item.name,
+        type: item.type,
+        arrival,
+        finish,
+        duration: dur,
+        warn
+      });
+
+      current = finish;
+    });
+
+    return route;
   }
 
-  function bind() {
-    document.getElementById('btnModeCalc').onclick = function () {
-      showScreen('screenCalc');
-    };
-    document.getElementById('btnModePlace').onclick = function () {
-      showScreen('screenParks');
-    };
+  function renderProgress() {
+    const all = getAllItems();
+    const done = all.filter(i => state.items[i.id]?.done).length;
+    const total = all.length;
+    const pct = total ? Math.round((done / total) * 100) : 0;
 
-    document.getElementById('parksGrid').onclick = function (e) {
-      var btn = e.target;
-      while (btn && btn !== this && !btn.getAttribute('data-park')) btn = btn.parentNode;
-      if (btn && btn.getAttribute('data-park')) {
-        state.currentPark = btn.getAttribute('data-park');
-        showScreen('screenTracks');
-      }
-    };
+    document.getElementById('progressPercent').textContent = pct + '%';
+    document.getElementById('progressCircle').style.setProperty('--p', pct);
+    document.getElementById('progressCount').textContent = `${done} из ${total}`;
+  }
 
-    document.getElementById('tracksList').onclick = function (e) {
-      var btn = e.target;
-      while (btn && btn !== this && !btn.getAttribute('data-track')) btn = btn.parentNode;
-      if (btn && btn.getAttribute('data-track')) {
-        state.currentTrack = parseInt(btn.getAttribute('data-track'), 10);
-        showScreen('screenPath');
-      }
-    };
+  function renderRoute() {
+    const route = buildRoute();
+    const ul = document.getElementById('routeList');
 
-    document.getElementById('btnBack').onclick = function () {
-      if (state.currentTrack) {
-        showScreen('screenTracks');
-      } else if (state.currentPark) {
-        showScreen('screenParks');
-      } else if (state.mode === 'calc' || state.mode === 'place') {
-        showScreen('screenMode');
-      } else {
-        showScreen('screenMode');
-      }
-    };
-
-    document.getElementById('btnMenu').onclick = openMenu;
-
-    var tabs = document.querySelectorAll('.tab');
-    for (var i = 0; i < tabs.length; i++) {
-      tabs[i].onclick = function () {
-        var tab = this.getAttribute('data-tab');
-        state.activeTab = tab;
-        for (var j = 0; j < tabs.length; j++) {
-          tabs[j].className = 'tab' + (tabs[j].getAttribute('data-tab') === tab ? ' active' : '');
-        }
-        document.getElementById('tabWagons').style.display = tab === 'wagons' ? '' : 'none';
-        document.getElementById('tabShoes').style.display = tab === 'shoes' ? '' : 'none';
-        document.getElementById('tabClamps').style.display = tab === 'clamps' ? '' : 'none';
-        state.selectedIdx = -1;
-        renderPath();
-      };
+    if (route.length === 0) {
+      ul.innerHTML = '<li class="empty-route">Все пункты пройдены 🎉</li>';
+      return;
     }
 
-    document.getElementById('tabShoes').onclick = function (e) {
-      var t = e.target;
-      if (t.className && t.className.indexOf('side-btn') !== -1) {
-        var side = t.getAttribute('data-side');
-        state.shoeSide = side;
-        var btns = this.querySelectorAll('.side-btn');
-        for (var i = 0; i < btns.length; i++) {
-          btns[i].className = 'side-btn' + (btns[i].getAttribute('data-side') === side ? ' active' : '');
-        }
-      } else if (t.getAttribute('data-num')) {
-        addItem('shoe', parseInt(t.getAttribute('data-num'), 10), state.shoeSide);
-      }
-    };
-
-    document.getElementById('tabClamps').onclick = function (e) {
-      var t = e.target;
-      if (t.className && t.className.indexOf('side-btn') !== -1) {
-        var side = t.getAttribute('data-side');
-        state.clampSide = side;
-        var btns = this.querySelectorAll('.side-btn');
-        for (var i = 0; i < btns.length; i++) {
-          btns[i].className = 'side-btn' + (btns[i].getAttribute('data-side') === side ? ' active' : '');
-        }
-      } else if (t.getAttribute('data-num')) {
-        addItem('clamp', parseInt(t.getAttribute('data-num'), 10), state.clampSide);
-      }
-    };
-
-    document.getElementById('wagonGrid').onclick = function (e) {
-      var t = e.target;
-      if (t.getAttribute('data-num')) {
-        addItem('wagon', parseInt(t.getAttribute('data-num'), 10), null);
-      }
-    };
-
-    document.getElementById('btnApplyWagons').onclick = applyWagonCount;
-
-    document.getElementById('sequence').onclick = function (e) {
-      var t = e.target;
-      while (t && t !== this && !t.getAttribute('data-idx')) t = t.parentNode;
-      if (t && t.getAttribute('data-idx')) {
-        var idx = parseInt(t.getAttribute('data-idx'), 10);
-        state.selectedIdx = (state.selectedIdx === idx) ? -1 : idx;
-        renderPath();
-      }
-    };
-
-    document.getElementById('btnMoveLeft').onclick = function () { moveSelected(-1); };
-    document.getElementById('btnMoveRight').onclick = function () { moveSelected(1); };
-    document.getElementById('btnDeleteItem').onclick = function () {
-      showModal('Удалить объект', 'Удалить выбранный объект из последовательности?', 'Удалить', true, '', function () {
-        deleteSelected();
-        hideModal();
-      });
-    };
-
-    document.getElementById('btnClearPath').onclick = function () {
-      showModal('Очистить путь', 'Удалить все объекты и сбросить количество вагонов на этом пути?', 'Очистить', true, '', function () {
-        clearPath();
-        hideModal();
-      });
-    };
-
-    document.getElementById('modalCancel').onclick = hideModal;
-    document.getElementById('modalConfirm').onclick = function () {
-      if (modalCallback) modalCallback();
-      else hideModal();
-    };
-    document.getElementById('modal').onclick = function (e) {
-      if (e.target === this) hideModal();
-    };
+    ul.innerHTML = route.map((r, idx) => `
+      <li>
+        <div class="route-num">${idx + 1}</div>
+        <div class="route-info">
+          <div class="name">${r.name}</div>
+          <div class="time">${formatTime(r.arrival)} – ${formatTime(r.finish)} · ${r.duration} мин</div>
+          ${r.warn ? `<div class="route-warn">${r.warn}</div>` : ''}
+        </div>
+        <span class="badge ${r.warn ? 'warn' : ''}">${r.type === 'exam' ? 'анализ' : r.type === 'final' ? 'финал' : 'врач'}</span>
+      </li>
+    `).join('');
   }
 
-  loadState();
-  bind();
-  showScreen('screenMode');
+  function renderItem(item, container) {
+    const s = state.items[item.id] || defaultItem(item);
+    const div = document.createElement('div');
+    div.className = 'item' + (s.done ? ' done' : '');
+    div.dataset.id = item.id;
+
+    div.innerHTML = `
+      <div class="item-header">
+        <div class="checkbox ${s.done ? 'checked' : ''}" data-action="toggle"></div>
+        <div class="item-body">
+          <div class="item-name">${item.name}</div>
+          <div class="item-meta">${s.duration} мин · ${s.start}–${s.end}</div>
+          <div class="item-times">
+            <div class="time-field">
+              <label>С</label>
+              <input type="time" data-field="start" value="${s.start}">
+            </div>
+            <div class="time-field">
+              <label>До</label>
+              <input type="time" data-field="end" value="${s.end}">
+            </div>
+            <div class="time-field">
+              <label>Мин</label>
+              <input type="number" data-field="duration" min="5" max="120" value="${s.duration}" style="width:70px">
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    container.appendChild(div);
+  }
+
+  function renderLists() {
+    const doctorsEl = document.getElementById('doctorsList');
+    const examsEl = document.getElementById('examsList');
+    const finalEl = document.getElementById('finalList');
+
+    doctorsEl.innerHTML = '';
+    examsEl.innerHTML = '';
+    finalEl.innerHTML = '';
+
+    DOCTORS.forEach(d => renderItem(d, doctorsEl));
+    EXAMS.forEach(e => renderItem(e, examsEl));
+    FINAL.forEach(f => renderItem(f, finalEl));
+  }
+
+  function updateDate() {
+    const now = new Date();
+    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    document.getElementById('currentDate').textContent =
+      now.toLocaleDateString('ru-RU', options);
+  }
+
+  function fullRender() {
+    renderProgress();
+    renderRoute();
+    renderLists();
+  }
+
+  // Events
+  document.getElementById('startTime').addEventListener('change', e => {
+    state.startTime = e.target.value;
+    save();
+    renderRoute();
+  });
+
+  document.getElementById('btnRebuild').addEventListener('click', () => {
+    renderRoute();
+  });
+
+  document.getElementById('btnReset').addEventListener('click', () => {
+    if (!confirm('Сбросить все отметки и расписание?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    state = { startTime: '08:00', items: {} };
+    [...DOCTORS, ...EXAMS, ...FINAL].forEach(item => {
+      state.items[item.id] = defaultItem(item);
+    });
+    document.getElementById('startTime').value = '08:00';
+    save();
+    fullRender();
+  });
+
+  document.body.addEventListener('click', e => {
+    const checkbox = e.target.closest('[data-action="toggle"]');
+    if (!checkbox) return;
+    const itemEl = checkbox.closest('.item');
+    const id = itemEl.dataset.id;
+    state.items[id].done = !state.items[id].done;
+    save();
+    fullRender();
+  });
+
+  document.body.addEventListener('change', e => {
+    const input = e.target;
+    const field = input.dataset.field;
+    if (!field) return;
+    const itemEl = input.closest('.item');
+    const id = itemEl.dataset.id;
+    let val = input.value;
+    if (field === 'duration') val = Math.max(5, parseInt(val, 10) || 15);
+    state.items[id][field] = val;
+    save();
+    renderProgress();
+    renderRoute();
+    // обновить meta без полного рендера
+    const meta = itemEl.querySelector('.item-meta');
+    if (meta) {
+      const s = state.items[id];
+      meta.textContent = `${s.duration} мин · ${s.start}–${s.end}`;
+    }
+  });
+
+  // Init
+  initState();
+  document.getElementById('startTime').value = state.startTime || '08:00';
+  updateDate();
+  fullRender();
 })();
 </script>
 </body>
