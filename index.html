@@ -2,680 +2,893 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
 <title>Медкомиссия</title>
 <style>
-  :root {
-    --bg: #1a1c1e;
-    --card: #242628;
-    --card-hover: #2c2e30;
-    --text: #f0f0f0;
-    --text-soft: #a8a8a8;
-    --accent: #e8e4d9;
-    --accent-dim: #c9c4b5;
-    --success: #7d9b76;
-    --warning: #c9a86c;
-    --danger: #b87a7a;
-    --border: #333536;
-    --radius: 14px;
-    --shadow: 0 4px 20px rgba(0,0,0,0.35);
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+    touch-action: pan-y;
   }
 
   * {
     box-sizing: border-box;
-    margin: 0;
-    padding: 0;
     -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
   }
 
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    padding: 16px;
-    padding-bottom: 40px;
-    line-height: 1.45;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    background: #1a1c1e;
+    color: #f0f0f0;
+    min-height: 100%;
+    padding: 12px 14px 48px;
+    line-height: 1.4;
+    font-size: 16px;
   }
 
-  .container {
-    max-width: 520px;
+  .wrap {
+    max-width: 540px;
     margin: 0 auto;
   }
 
   header {
     text-align: center;
-    margin-bottom: 24px;
-    padding-top: 8px;
+    padding: 10px 0 18px;
   }
 
   header h1 {
-    font-size: 1.6rem;
+    margin: 0;
+    font-size: 22px;
     font-weight: 600;
-    letter-spacing: 0.02em;
-    color: var(--accent);
+    color: #e8e4d9;
+    letter-spacing: 0.3px;
   }
 
-  .date-row {
-    margin-top: 6px;
-    font-size: 0.95rem;
-    color: var(--text-soft);
+  .date {
+    margin-top: 4px;
+    font-size: 14px;
+    color: #a0a0a0;
   }
 
   .card {
-    background: var(--card);
-    border-radius: var(--radius);
-    padding: 16px 18px;
-    margin-bottom: 14px;
-    box-shadow: var(--shadow);
-    border: 1px solid var(--border);
-  }
-
-  .card-title {
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--text-soft);
+    background: #242628;
+    border-radius: 14px;
+    padding: 14px 16px;
     margin-bottom: 12px;
+    border: 1px solid #333536;
   }
 
-  .progress-block {
+  .label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: #8e8e8e;
+    margin-bottom: 10px;
+  }
+
+  /* Прогресс */
+  .progress-row {
+    display: -webkit-box;
+    display: -webkit-flex;
     display: flex;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
     align-items: center;
-    gap: 16px;
   }
 
-  .progress-circle {
-    width: 72px;
-    height: 72px;
+  .ring {
+    width: 68px;
+    height: 68px;
     border-radius: 50%;
-    background: conic-gradient(var(--accent) calc(var(--p) * 1%), var(--border) 0);
-    display: grid;
-    place-items: center;
+    background: #333536;
+    position: relative;
+    -webkit-flex-shrink: 0;
     flex-shrink: 0;
+    margin-right: 14px;
   }
 
-  .progress-circle-inner {
-    width: 58px;
-    height: 58px;
+  .ring-fill {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
     border-radius: 50%;
-    background: var(--card);
-    display: grid;
-    place-items: center;
+    background: #e8e4d9;
+    -webkit-clip-path: circle(50%);
+    clip-path: circle(50%);
+  }
+
+  .ring-inner {
+    position: absolute;
+    top: 6px; left: 6px; right: 6px; bottom: 6px;
+    border-radius: 50%;
+    background: #242628;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    -webkit-justify-content: center;
+    justify-content: center;
     font-weight: 600;
-    font-size: 1.05rem;
+    font-size: 15px;
   }
 
-  .progress-stats {
-    flex: 1;
-  }
-
-  .progress-stats .big {
-    font-size: 1.25rem;
+  .progress-text .big {
+    font-size: 18px;
     font-weight: 600;
   }
 
-  .progress-stats .small {
-    font-size: 0.9rem;
-    color: var(--text-soft);
+  .progress-text .small {
+    font-size: 13px;
+    color: #a0a0a0;
     margin-top: 2px;
   }
 
-  .start-time-row {
+  .start-row {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #333536;
+    display: -webkit-box;
+    display: -webkit-flex;
     display: flex;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
     align-items: center;
+    -webkit-box-pack: justify;
+    -webkit-justify-content: space-between;
     justify-content: space-between;
-    gap: 12px;
-    margin-top: 14px;
-    padding-top: 14px;
-    border-top: 1px solid var(--border);
   }
 
-  .start-time-row label {
-    font-size: 0.9rem;
-    color: var(--text-soft);
+  .start-row span {
+    font-size: 14px;
+    color: #a0a0a0;
   }
 
   input[type="time"],
   input[type="text"],
   input[type="number"] {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    color: var(--text);
+    -webkit-appearance: none;
+    appearance: none;
+    background: #1a1c1e;
+    border: 1px solid #404244;
+    color: #f0f0f0;
     border-radius: 10px;
-    padding: 8px 12px;
-    font-size: 0.95rem;
-    width: 110px;
+    padding: 9px 11px;
+    font-size: 15px;
+    width: 108px;
     outline: none;
   }
 
-  input[type="time"]:focus,
-  input[type="text"]:focus {
-    border-color: var(--accent-dim);
+  input[type="number"] {
+    width: 72px;
   }
 
-  .section-header {
+  input[type="text"] {
+    width: 100%;
+  }
+
+  /* Секции */
+  .sec-head {
+    display: -webkit-box;
+    display: -webkit-flex;
     display: flex;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
     align-items: center;
+    -webkit-box-pack: justify;
+    -webkit-justify-content: space-between;
     justify-content: space-between;
-    margin: 22px 0 10px;
+    margin: 20px 0 8px;
   }
 
-  .section-header h2 {
-    font-size: 1.05rem;
+  .sec-head h2 {
+    margin: 0;
+    font-size: 16px;
     font-weight: 600;
-    color: var(--accent);
+    color: #e8e4d9;
   }
 
+  .btn-add {
+    background: transparent;
+    border: 1px solid #505254;
+    color: #c9c4b5;
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  /* Карточка пункта */
   .item {
-    background: var(--card);
-    border-radius: var(--radius);
-    padding: 14px 16px;
-    margin-bottom: 10px;
-    border: 1px solid var(--border);
-    transition: background 0.2s;
+    background: #242628;
+    border-radius: 14px;
+    padding: 13px 14px;
+    margin-bottom: 9px;
+    border: 1px solid #333536;
   }
 
   .item.done {
-    opacity: 0.55;
+    opacity: 0.5;
   }
 
-  .item.done .item-name {
+  .item.done .iname {
     text-decoration: line-through;
-    color: var(--text-soft);
+    color: #8e8e8e;
   }
 
-  .item-header {
+  .item-top {
+    display: -webkit-box;
+    display: -webkit-flex;
     display: flex;
+    -webkit-box-align: start;
+    -webkit-align-items: flex-start;
     align-items: flex-start;
-    gap: 12px;
   }
 
-  .checkbox {
-    width: 24px;
-    height: 24px;
+  .check {
+    width: 26px;
+    height: 26px;
     border-radius: 7px;
-    border: 2px solid var(--accent-dim);
+    border: 2px solid #b0ab9c;
+    -webkit-flex-shrink: 0;
     flex-shrink: 0;
-    display: grid;
-    place-items: center;
-    cursor: pointer;
+    margin-right: 11px;
     margin-top: 1px;
-    transition: all 0.15s;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    -webkit-justify-content: center;
+    justify-content: center;
   }
 
-  .checkbox.checked {
-    background: var(--success);
-    border-color: var(--success);
+  .check.on {
+    background: #7d9b76;
+    border-color: #7d9b76;
   }
 
-  .checkbox.checked::after {
+  .check.on:after {
     content: "✓";
     color: #fff;
     font-size: 14px;
     font-weight: 700;
   }
 
-  .item-body {
+  .ibody {
+    -webkit-box-flex: 1;
+    -webkit-flex: 1;
     flex: 1;
     min-width: 0;
   }
 
-  .item-name {
+  .iname {
+    font-size: 15px;
     font-weight: 560;
-    font-size: 1rem;
   }
 
-  .item-meta {
-    font-size: 0.82rem;
-    color: var(--text-soft);
-    margin-top: 3px;
+  .imeta {
+    font-size: 12px;
+    color: #8e8e8e;
+    margin-top: 2px;
   }
 
-  .item-times {
+  .itimes {
+    display: -webkit-box;
+    display: -webkit-flex;
     display: flex;
+    -webkit-flex-wrap: wrap;
     flex-wrap: wrap;
-    gap: 8px;
     margin-top: 10px;
   }
 
-  .time-field {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
+  .tf {
+    margin-right: 8px;
+    margin-bottom: 4px;
   }
 
-  .time-field label {
-    font-size: 0.7rem;
-    color: var(--text-soft);
+  .tf label {
+    display: block;
+    font-size: 10px;
+    color: #7a7a7a;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.4px;
+    margin-bottom: 3px;
   }
 
-  .time-field input {
-    width: 96px;
+  .item-actions {
+    margin-top: 8px;
   }
 
+  .btn-del {
+    background: none;
+    border: none;
+    color: #b87a7a;
+    font-size: 12px;
+    padding: 4px 0;
+  }
+
+  /* Маршрут */
   .route-card {
-    background: linear-gradient(145deg, #2a2c2e, #222426);
-    border: 1px solid var(--accent-dim);
+    border-color: #5a574e;
+    background: #27292b;
   }
 
   .route-list {
     list-style: none;
+    margin: 0;
+    padding: 0;
   }
 
   .route-list li {
+    display: -webkit-box;
+    display: -webkit-flex;
     display: flex;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
     align-items: center;
-    gap: 12px;
     padding: 10px 0;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid #333536;
   }
 
   .route-list li:last-child {
     border-bottom: none;
   }
 
-  .route-num {
-    width: 28px;
-    height: 28px;
+  .rnum {
+    width: 26px;
+    height: 26px;
     border-radius: 50%;
-    background: var(--bg);
-    border: 1px solid var(--accent-dim);
-    display: grid;
-    place-items: center;
-    font-size: 0.85rem;
+    background: #1a1c1e;
+    border: 1px solid #b0ab9c;
+    color: #e8e4d9;
+    font-size: 12px;
     font-weight: 600;
-    color: var(--accent);
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    -webkit-justify-content: center;
+    justify-content: center;
+    -webkit-flex-shrink: 0;
     flex-shrink: 0;
+    margin-right: 11px;
   }
 
-  .route-info {
+  .rinfo {
+    -webkit-box-flex: 1;
+    -webkit-flex: 1;
     flex: 1;
+    min-width: 0;
   }
 
-  .route-info .name {
+  .rname {
+    font-size: 14px;
     font-weight: 550;
   }
 
-  .route-info .time {
-    font-size: 0.85rem;
-    color: var(--text-soft);
+  .rtime {
+    font-size: 12px;
+    color: #8e8e8e;
+    margin-top: 1px;
   }
 
-  .route-warn {
-    font-size: 0.78rem;
-    color: var(--danger);
+  .rwarn {
+    font-size: 11px;
+    color: #c08080;
     margin-top: 2px;
   }
 
   .badge {
-    font-size: 0.72rem;
-    padding: 3px 8px;
-    border-radius: 20px;
-    background: var(--bg);
-    color: var(--text-soft);
-  }
-
-  .badge.done {
-    background: rgba(125, 155, 118, 0.25);
-    color: var(--success);
+    font-size: 10px;
+    padding: 3px 7px;
+    border-radius: 10px;
+    background: #1a1c1e;
+    color: #8e8e8e;
+    -webkit-flex-shrink: 0;
+    flex-shrink: 0;
+    margin-left: 6px;
   }
 
   .badge.warn {
-    background: rgba(201, 168, 108, 0.2);
-    color: var(--warning);
+    background: rgba(180, 140, 80, 0.25);
+    color: #c9a86c;
   }
 
-  .actions {
+  .empty {
+    text-align: center;
+    color: #8e8e8e;
+    padding: 14px 0;
+    font-size: 14px;
+  }
+
+  .hint {
+    font-size: 12px;
+    color: #7a7a7a;
+    margin-top: 8px;
+    line-height: 1.35;
+  }
+
+  /* Кнопки снизу */
+  .btns {
+    display: -webkit-box;
+    display: -webkit-flex;
     display: flex;
-    gap: 10px;
-    margin-top: 20px;
+    margin-top: 18px;
   }
 
-  button {
+  .btns button {
+    -webkit-box-flex: 1;
+    -webkit-flex: 1;
     flex: 1;
     border: none;
     border-radius: 12px;
-    padding: 13px 16px;
-    font-size: 0.95rem;
+    padding: 13px 10px;
+    font-size: 14px;
     font-weight: 560;
-    cursor: pointer;
-    transition: opacity 0.15s, transform 0.1s;
   }
 
-  button:active {
-    transform: scale(0.98);
+  .btns button + button {
+    margin-left: 8px;
   }
 
-  .btn-primary {
-    background: var(--accent);
-    color: #1a1c1e;
-  }
-
-  .btn-secondary {
+  .btn-sec {
     background: transparent;
-    border: 1px solid var(--border);
-    color: var(--text-soft);
+    border: 1px solid #404244 !important;
+    color: #a0a0a0;
   }
 
   .btn-danger {
     background: transparent;
-    border: 1px solid var(--danger);
-    color: var(--danger);
+    border: 1px solid #8a5050 !important;
+    color: #c08080;
   }
 
-  .empty-route {
-    text-align: center;
-    color: var(--text-soft);
-    padding: 12px 0;
-    font-size: 0.95rem;
+  /* Модалка добавления */
+  .modal-bg {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.65);
+    z-index: 100;
+    -webkit-box-align: end;
+    -webkit-align-items: flex-end;
+    align-items: flex-end;
+    -webkit-box-pack: center;
+    -webkit-justify-content: center;
+    justify-content: center;
   }
 
-  .hint {
-    font-size: 0.8rem;
-    color: var(--text-soft);
-    margin-top: 8px;
-    line-height: 1.4;
+  .modal-bg.show {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
   }
 
-  @media (min-width: 600px) {
-    body { padding: 28px; }
-    .container { max-width: 560px; }
+  .modal {
+    background: #242628;
+    width: 100%;
+    max-width: 540px;
+    border-radius: 18px 18px 0 0;
+    padding: 20px 18px 28px;
+    border: 1px solid #404244;
+    border-bottom: none;
+  }
+
+  .modal h3 {
+    margin: 0 0 14px;
+    font-size: 17px;
+    color: #e8e4d9;
+  }
+
+  .modal .row {
+    margin-bottom: 12px;
+  }
+
+  .modal label {
+    display: block;
+    font-size: 12px;
+    color: #8e8e8e;
+    margin-bottom: 4px;
+  }
+
+  .modal input[type="text"] {
+    width: 100%;
+  }
+
+  .modal-btns {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    margin-top: 16px;
+  }
+
+  .modal-btns button {
+    -webkit-box-flex: 1;
+    -webkit-flex: 1;
+    flex: 1;
+    border: none;
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 15px;
+    font-weight: 560;
+  }
+
+  .modal-btns button + button {
+    margin-left: 8px;
+  }
+
+  .btn-ok {
+    background: #e8e4d9;
+    color: #1a1c1e;
+  }
+
+  .btn-cancel {
+    background: transparent;
+    border: 1px solid #404244 !important;
+    color: #a0a0a0;
   }
 </style>
 </head>
 <body>
-<div class="container">
+<div class="wrap">
   <header>
     <h1>Медкомиссия</h1>
-    <div class="date-row" id="currentDate"></div>
+    <div class="date" id="curDate"></div>
   </header>
 
-  <!-- Прогресс -->
   <div class="card">
-    <div class="card-title">Прогресс</div>
-    <div class="progress-block">
-      <div class="progress-circle" id="progressCircle" style="--p: 0">
-        <div class="progress-circle-inner" id="progressPercent">0%</div>
+    <div class="label">Прогресс</div>
+    <div class="progress-row">
+      <div class="ring">
+        <div class="ring-inner" id="pct">0%</div>
       </div>
-      <div class="progress-stats">
-        <div class="big" id="progressCount">0 из 0</div>
-        <div class="small">пройдено пунктов</div>
+      <div class="progress-text">
+        <div class="big" id="cnt">0 из 0</div>
+        <div class="small">пройдено</div>
       </div>
     </div>
-    <div class="start-time-row">
-      <label for="startTime">Начало комиссии</label>
+    <div class="start-row">
+      <span>Начало комиссии</span>
       <input type="time" id="startTime" value="08:00">
     </div>
   </div>
 
-  <!-- Рекомендуемый маршрут -->
-  <div class="section-header">
+  <div class="sec-head">
     <h2>Маршрут</h2>
   </div>
   <div class="card route-card">
-    <div class="card-title">Оптимальная последовательность</div>
-    <ul class="route-list" id="routeList">
-      <li class="empty-route">Задайте расписание кабинетов</li>
-    </ul>
-    <p class="hint">Приоритет — кабинеты, которые закрываются раньше. Терапевт всегда последний среди врачей.</p>
+    <div class="label">Куда идти дальше</div>
+    <ul class="route-list" id="route"></ul>
+    <p class="hint">Сначала те, кто раньше закрывается. Терапевт — всегда последний среди врачей. Время в маршруте считается от начала комиссии с учётом длительности.</p>
   </div>
 
-  <!-- Врачи -->
-  <div class="section-header">
+  <div class="sec-head">
     <h2>Врачи</h2>
+    <button class="btn-add" id="addDoc">+ Врач</button>
   </div>
-  <div id="doctorsList"></div>
+  <div id="docs"></div>
 
-  <!-- Анализы -->
-  <div class="section-header">
-    <h2>Анализы и обследования</h2>
+  <div class="sec-head">
+    <h2>Анализы</h2>
+    <button class="btn-add" id="addExam">+ Анализ</button>
   </div>
-  <div id="examsList"></div>
+  <div id="exams"></div>
 
-  <!-- Заключение -->
-  <div class="section-header">
+  <div class="sec-head">
     <h2>Финальный этап</h2>
   </div>
-  <div id="finalList"></div>
+  <div id="final"></div>
 
-  <div class="actions">
-    <button class="btn-secondary" id="btnRebuild">Перестроить маршрут</button>
-    <button class="btn-danger" id="btnReset">Сбросить всё</button>
+  <div class="btns">
+    <button class="btn-sec" id="rebuild">Обновить маршрут</button>
+    <button class="btn-danger" id="reset">Сбросить</button>
+  </div>
+</div>
+
+<!-- Модалка -->
+<div class="modal-bg" id="modal">
+  <div class="modal">
+    <h3 id="modalTitle">Добавить</h3>
+    <div class="row">
+      <label>Название</label>
+      <input type="text" id="modalName" placeholder="Например: Гинеколог">
+    </div>
+    <div class="row" style="display:-webkit-box;display:-webkit-flex;display:flex;">
+      <div style="margin-right:10px;">
+        <label>С</label>
+        <input type="time" id="modalStart" value="08:00">
+      </div>
+      <div style="margin-right:10px;">
+        <label>До</label>
+        <input type="time" id="modalEnd" value="15:00">
+      </div>
+      <div>
+        <label>Мин</label>
+        <input type="number" id="modalDur" value="15" min="5" max="120">
+      </div>
+    </div>
+    <div class="modal-btns">
+      <button class="btn-cancel" id="modalCancel">Отмена</button>
+      <button class="btn-ok" id="modalOk">Добавить</button>
+    </div>
   </div>
 </div>
 
 <script>
 (function () {
-  const STORAGE_KEY = 'medkomissiya_v1';
+  var KEY = 'medkom_v2';
 
-  const DOCTORS = [
+  var DEFAULT_DOCS = [
     { id: 'surgeon', name: 'Хирург', duration: 15 },
     { id: 'neurologist', name: 'Невролог', duration: 15 },
     { id: 'ophthalmologist', name: 'Офтальмолог', duration: 15 },
-    { id: 'lor', name: 'Оториноларинголог (ЛОР)', duration: 15 },
+    { id: 'lor', name: 'ЛОР', duration: 15 },
     { id: 'dermato', name: 'Дерматовенеролог', duration: 15 },
     { id: 'psychiatrist', name: 'Психиатр', duration: 20 },
     { id: 'narcologist', name: 'Нарколог', duration: 15 },
     { id: 'therapist', name: 'Терапевт', duration: 20, isTherapist: true }
   ];
 
-  const EXAMS = [
-    { id: 'urine', name: 'Общий анализ мочи', duration: 10 },
+  var DEFAULT_EXAMS = [
+    { id: 'urine', name: 'Анализ мочи', duration: 10 },
     { id: 'blood', name: 'Анализ крови', duration: 10 },
     { id: 'fluoro', name: 'Флюорография', duration: 10 },
     { id: 'ecg', name: 'ЭКГ', duration: 15 },
     { id: 'eeg', name: 'ЭЭГ', duration: 20 }
   ];
 
-  const FINAL = [
-    { id: 'conclusion', name: 'Заключение врачебной комиссии', duration: 10 }
+  var DEFAULT_FINAL = [
+    { id: 'conclusion', name: 'Заключение комиссии', duration: 10 }
   ];
 
-  let state = {
+  var state = {
     startTime: '08:00',
-    items: {}
+    items: {},
+    customDocs: [],
+    customExams: []
   };
 
-  function defaultItem(base) {
+  var addType = 'doctor'; // doctor | exam
+
+  function defItem(base) {
     return {
       start: '08:00',
       end: '15:00',
-      duration: base.duration,
+      duration: base.duration || 15,
       done: false
     };
   }
 
-  function initState() {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) {
-      try {
-        state = JSON.parse(saved);
-        return;
-      } catch (e) {}
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        state.startTime = parsed.startTime || '08:00';
+        state.items = parsed.items || {};
+        state.customDocs = parsed.customDocs || [];
+        state.customExams = parsed.customExams || [];
+      }
+    } catch (e) {}
+
+    // заполнить дефолты, если нет
+    var all = DEFAULT_DOCS.concat(DEFAULT_EXAMS).concat(DEFAULT_FINAL)
+      .concat(state.customDocs).concat(state.customExams);
+    for (var i = 0; i < all.length; i++) {
+      if (!state.items[all[i].id]) {
+        state.items[all[i].id] = defItem(all[i]);
+      }
     }
-    [...DOCTORS, ...EXAMS, ...FINAL].forEach(item => {
-      state.items[item.id] = defaultItem(item);
-    });
   }
 
   function save() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    try {
+      localStorage.setItem(KEY, JSON.stringify(state));
+    } catch (e) {}
   }
 
-  function parseTime(str) {
+  function parseT(str) {
     if (!str) return 0;
-    const [h, m] = str.split(':').map(Number);
-    return h * 60 + m;
+    var p = str.split(':');
+    return (parseInt(p[0], 10) || 0) * 60 + (parseInt(p[1], 10) || 0);
   }
 
-  function formatTime(mins) {
-    const h = Math.floor(mins / 60) % 24;
-    const m = mins % 60;
-    return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+  function fmtT(m) {
+    var h = Math.floor(m / 60) % 24;
+    var min = m % 60;
+    return (h < 10 ? '0' : '') + h + ':' + (min < 10 ? '0' : '') + min;
   }
 
-  function getAllItems() {
-    return [
-      ...DOCTORS.map(d => ({ ...d, type: 'doctor' })),
-      ...EXAMS.map(e => ({ ...e, type: 'exam' })),
-      ...FINAL.map(f => ({ ...f, type: 'final' }))
-    ];
+  function getDocs() {
+    return DEFAULT_DOCS.concat(state.customDocs);
+  }
+
+  function getExams() {
+    return DEFAULT_EXAMS.concat(state.customExams);
+  }
+
+  function getAll() {
+    var list = [];
+    var d = getDocs();
+    var e = getExams();
+    var i;
+    for (i = 0; i < d.length; i++) list.push({ id: d[i].id, name: d[i].name, duration: d[i].duration, type: 'doctor', isTherapist: !!d[i].isTherapist, custom: !!d[i].custom });
+    for (i = 0; i < e.length; i++) list.push({ id: e[i].id, name: e[i].name, duration: e[i].duration, type: 'exam', custom: !!e[i].custom });
+    for (i = 0; i < DEFAULT_FINAL.length; i++) list.push({ id: DEFAULT_FINAL[i].id, name: DEFAULT_FINAL[i].name, duration: DEFAULT_FINAL[i].duration, type: 'final' });
+    return list;
   }
 
   function buildRoute() {
-    const startMins = parseTime(state.startTime);
-    const remaining = getAllItems().filter(item => {
-      const s = state.items[item.id];
-      return s && !s.done;
-    });
+    var start = parseT(state.startTime);
+    var all = getAll();
+    var left = [];
+    var i, s, item;
 
-    if (remaining.length === 0) return [];
+    for (i = 0; i < all.length; i++) {
+      s = state.items[all[i].id];
+      if (s && !s.done) left.push(all[i]);
+    }
 
-    const doctors = remaining.filter(i => i.type === 'doctor' && !i.isTherapist);
-    const therapist = remaining.find(i => i.isTherapist);
-    const exams = remaining.filter(i => i.type === 'exam');
-    const final = remaining.filter(i => i.type === 'final');
+    if (!left.length) return [];
 
-    // Сортируем по времени закрытия (раньше закрывается — выше приоритет)
-    const sortByClose = (a, b) => {
-      const aEnd = parseTime(state.items[a.id].end);
-      const bEnd = parseTime(state.items[b.id].end);
-      if (aEnd !== bEnd) return aEnd - bEnd;
-      // При одинаковом закрытии — по длительности (короче раньше)
-      return (state.items[a.id].duration || a.duration) - (state.items[b.id].duration || b.duration);
-    };
+    var docs = [], therapist = null, exams = [], final = [];
+    for (i = 0; i < left.length; i++) {
+      item = left[i];
+      if (item.type === 'final') final.push(item);
+      else if (item.type === 'exam') exams.push(item);
+      else if (item.isTherapist) therapist = item;
+      else docs.push(item);
+    }
 
-    doctors.sort(sortByClose);
-    exams.sort(sortByClose);
+    function byClose(a, b) {
+      var ae = parseT(state.items[a.id].end);
+      var be = parseT(state.items[b.id].end);
+      if (ae !== be) return ae - be;
+      return (state.items[a.id].duration || 15) - (state.items[b.id].duration || 15);
+    }
 
-    // Маршрут: обследования + врачи (без терапевта), потом терапевт, потом заключение
-    const sequence = [...exams, ...doctors];
-    if (therapist) sequence.push(therapist);
-    if (final.length) sequence.push(...final);
+    docs.sort(byClose);
+    exams.sort(byClose);
 
-    let current = startMins;
-    const route = [];
+    var seq = exams.concat(docs);
+    if (therapist) seq.push(therapist);
+    for (i = 0; i < final.length; i++) seq.push(final[i]);
 
-    sequence.forEach(item => {
-      const s = state.items[item.id];
-      const open = parseTime(s.start);
-      const close = parseTime(s.end);
-      const dur = s.duration || item.duration;
+    var cur = start;
+    var route = [];
 
-      let arrival = Math.max(current, open);
-      let finish = arrival + dur;
-      let warn = null;
+    for (i = 0; i < seq.length; i++) {
+      item = seq[i];
+      s = state.items[item.id];
+      var open = parseT(s.start);
+      var close = parseT(s.end);
+      var dur = parseInt(s.duration, 10) || item.duration || 15;
 
-      if (arrival >= close) {
-        warn = 'Кабинет уже закрыт к этому времени';
-      } else if (finish > close) {
-        warn = 'Не успеете до закрытия кабинета';
+      var arr = cur > open ? cur : open;
+      var fin = arr + dur;
+      var warn = '';
+
+      if (arr >= close) {
+        warn = 'Кабинет уже закрыт';
+      } else if (fin > close) {
+        warn = 'Не успеете до закрытия';
       }
 
       route.push({
         id: item.id,
         name: item.name,
         type: item.type,
-        arrival,
-        finish,
+        arrival: arr,
+        finish: fin,
         duration: dur,
-        warn
+        window: s.start + '–' + s.end,
+        warn: warn
       });
 
-      current = finish;
-    });
+      cur = fin;
+    }
 
     return route;
   }
 
   function renderProgress() {
-    const all = getAllItems();
-    const done = all.filter(i => state.items[i.id]?.done).length;
-    const total = all.length;
-    const pct = total ? Math.round((done / total) * 100) : 0;
-
-    document.getElementById('progressPercent').textContent = pct + '%';
-    document.getElementById('progressCircle').style.setProperty('--p', pct);
-    document.getElementById('progressCount').textContent = `${done} из ${total}`;
+    var all = getAll();
+    var done = 0, i;
+    for (i = 0; i < all.length; i++) {
+      if (state.items[all[i].id] && state.items[all[i].id].done) done++;
+    }
+    var total = all.length;
+    var p = total ? Math.round(done / total * 100) : 0;
+    document.getElementById('pct').textContent = p + '%';
+    document.getElementById('cnt').textContent = done + ' из ' + total;
   }
 
   function renderRoute() {
-    const route = buildRoute();
-    const ul = document.getElementById('routeList');
+    var route = buildRoute();
+    var ul = document.getElementById('route');
+    var html = '';
+    var i, r, typeLabel;
 
-    if (route.length === 0) {
-      ul.innerHTML = '<li class="empty-route">Все пункты пройдены 🎉</li>';
+    if (!route.length) {
+      ul.innerHTML = '<li class="empty">Все пункты пройдены</li>';
       return;
     }
 
-    ul.innerHTML = route.map((r, idx) => `
-      <li>
-        <div class="route-num">${idx + 1}</div>
-        <div class="route-info">
-          <div class="name">${r.name}</div>
-          <div class="time">${formatTime(r.arrival)} – ${formatTime(r.finish)} · ${r.duration} мин</div>
-          ${r.warn ? `<div class="route-warn">${r.warn}</div>` : ''}
-        </div>
-        <span class="badge ${r.warn ? 'warn' : ''}">${r.type === 'exam' ? 'анализ' : r.type === 'final' ? 'финал' : 'врач'}</span>
-      </li>
-    `).join('');
+    for (i = 0; i < route.length; i++) {
+      r = route[i];
+      typeLabel = r.type === 'exam' ? 'анализ' : (r.type === 'final' ? 'финал' : 'врач');
+      html += '<li>' +
+        '<div class="rnum">' + (i + 1) + '</div>' +
+        '<div class="rinfo">' +
+          '<div class="rname">' + r.name + '</div>' +
+          '<div class="rtime">' + fmtT(r.arrival) + ' – ' + fmtT(r.finish) +
+            ' · ' + r.duration + ' мин · кабинет ' + r.window + '</div>' +
+          (r.warn ? '<div class="rwarn">' + r.warn + '</div>' : '') +
+        '</div>' +
+        '<span class="badge' + (r.warn ? ' warn' : '') + '">' + typeLabel + '</span>' +
+      '</li>';
+    }
+    ul.innerHTML = html;
   }
 
   function renderItem(item, container) {
-    const s = state.items[item.id] || defaultItem(item);
-    const div = document.createElement('div');
+    var s = state.items[item.id] || defItem(item);
+    var div = document.createElement('div');
     div.className = 'item' + (s.done ? ' done' : '');
-    div.dataset.id = item.id;
+    div.setAttribute('data-id', item.id);
 
-    div.innerHTML = `
-      <div class="item-header">
-        <div class="checkbox ${s.done ? 'checked' : ''}" data-action="toggle"></div>
-        <div class="item-body">
-          <div class="item-name">${item.name}</div>
-          <div class="item-meta">${s.duration} мин · ${s.start}–${s.end}</div>
-          <div class="item-times">
-            <div class="time-field">
-              <label>С</label>
-              <input type="time" data-field="start" value="${s.start}">
-            </div>
-            <div class="time-field">
-              <label>До</label>
-              <input type="time" data-field="end" value="${s.end}">
-            </div>
-            <div class="time-field">
-              <label>Мин</label>
-              <input type="number" data-field="duration" min="5" max="120" value="${s.duration}" style="width:70px">
-            </div>
-          </div>
-        </div>
-      </div>
-    `;
+    var delBtn = item.custom
+      ? '<div class="item-actions"><button class="btn-del" data-act="del">Удалить</button></div>'
+      : '';
+
+    div.innerHTML =
+      '<div class="item-top">' +
+        '<div class="check' + (s.done ? ' on' : '') + '" data-act="toggle"></div>' +
+        '<div class="ibody">' +
+          '<div class="iname">' + item.name + '</div>' +
+          '<div class="imeta">' + s.duration + ' мин · ' + s.start + '–' + s.end + '</div>' +
+          '<div class="itimes">' +
+            '<div class="tf"><label>С</label><input type="time" data-f="start" value="' + s.start + '"></div>' +
+            '<div class="tf"><label>До</label><input type="time" data-f="end" value="' + s.end + '"></div>' +
+            '<div class="tf"><label>Мин</label><input type="number" data-f="duration" min="5" max="120" value="' + s.duration + '"></div>' +
+          '</div>' +
+          delBtn +
+        '</div>' +
+      '</div>';
 
     container.appendChild(div);
   }
 
   function renderLists() {
-    const doctorsEl = document.getElementById('doctorsList');
-    const examsEl = document.getElementById('examsList');
-    const finalEl = document.getElementById('finalList');
-
-    doctorsEl.innerHTML = '';
+    var docsEl = document.getElementById('docs');
+    var examsEl = document.getElementById('exams');
+    var finalEl = document.getElementById('final');
+    docsEl.innerHTML = '';
     examsEl.innerHTML = '';
     finalEl.innerHTML = '';
 
-    DOCTORS.forEach(d => renderItem(d, doctorsEl));
-    EXAMS.forEach(e => renderItem(e, examsEl));
-    FINAL.forEach(f => renderItem(f, finalEl));
-  }
+    var docs = getDocs();
+    var exams = getExams();
+    var i;
 
-  function updateDate() {
-    const now = new Date();
-    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-    document.getElementById('currentDate').textContent =
-      now.toLocaleDateString('ru-RU', options);
+    for (i = 0; i < docs.length; i++) renderItem(docs[i], docsEl);
+    for (i = 0; i < exams.length; i++) renderItem(exams[i], examsEl);
+    for (i = 0; i < DEFAULT_FINAL.length; i++) renderItem(DEFAULT_FINAL[i], finalEl);
   }
 
   function fullRender() {
@@ -684,63 +897,139 @@
     renderLists();
   }
 
+  function showModal(type) {
+    addType = type;
+    document.getElementById('modalTitle').textContent = type === 'doctor' ? 'Добавить врача' : 'Добавить анализ';
+    document.getElementById('modalName').value = '';
+    document.getElementById('modalStart').value = '08:00';
+    document.getElementById('modalEnd').value = '15:00';
+    document.getElementById('modalDur').value = '15';
+    document.getElementById('modal').className = 'modal-bg show';
+  }
+
+  function hideModal() {
+    document.getElementById('modal').className = 'modal-bg';
+  }
+
+  function uid() {
+    return 'c_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+  }
+
   // Events
-  document.getElementById('startTime').addEventListener('change', e => {
-    state.startTime = e.target.value;
+  document.getElementById('startTime').onchange = function () {
+    state.startTime = this.value;
     save();
     renderRoute();
-  });
+  };
 
-  document.getElementById('btnRebuild').addEventListener('click', () => {
+  document.getElementById('rebuild').onclick = function () {
     renderRoute();
-  });
+  };
 
-  document.getElementById('btnReset').addEventListener('click', () => {
-    if (!confirm('Сбросить все отметки и расписание?')) return;
-    localStorage.removeItem(STORAGE_KEY);
-    state = { startTime: '08:00', items: {} };
-    [...DOCTORS, ...EXAMS, ...FINAL].forEach(item => {
-      state.items[item.id] = defaultItem(item);
-    });
+  document.getElementById('reset').onclick = function () {
+    if (!confirm('Сбросить все данные и начать заново?')) return;
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    state = { startTime: '08:00', items: {}, customDocs: [], customExams: [] };
+    load();
     document.getElementById('startTime').value = '08:00';
-    save();
     fullRender();
-  });
+  };
 
-  document.body.addEventListener('click', e => {
-    const checkbox = e.target.closest('[data-action="toggle"]');
-    if (!checkbox) return;
-    const itemEl = checkbox.closest('.item');
-    const id = itemEl.dataset.id;
-    state.items[id].done = !state.items[id].done;
-    save();
-    fullRender();
-  });
+  document.getElementById('addDoc').onclick = function () { showModal('doctor'); };
+  document.getElementById('addExam').onclick = function () { showModal('exam'); };
+  document.getElementById('modalCancel').onclick = hideModal;
 
-  document.body.addEventListener('change', e => {
-    const input = e.target;
-    const field = input.dataset.field;
-    if (!field) return;
-    const itemEl = input.closest('.item');
-    const id = itemEl.dataset.id;
-    let val = input.value;
-    if (field === 'duration') val = Math.max(5, parseInt(val, 10) || 15);
-    state.items[id][field] = val;
-    save();
-    renderProgress();
-    renderRoute();
-    // обновить meta без полного рендера
-    const meta = itemEl.querySelector('.item-meta');
-    if (meta) {
-      const s = state.items[id];
-      meta.textContent = `${s.duration} мин · ${s.start}–${s.end}`;
+  document.getElementById('modalOk').onclick = function () {
+    var name = document.getElementById('modalName').value.replace(/^\s+|\s+$/g, '');
+    if (!name) {
+      alert('Введите название');
+      return;
     }
-  });
+    var id = uid();
+    var obj = {
+      id: id,
+      name: name,
+      duration: parseInt(document.getElementById('modalDur').value, 10) || 15,
+      custom: true
+    };
+    state.items[id] = {
+      start: document.getElementById('modalStart').value || '08:00',
+      end: document.getElementById('modalEnd').value || '15:00',
+      duration: obj.duration,
+      done: false
+    };
+    if (addType === 'doctor') state.customDocs.push(obj);
+    else state.customExams.push(obj);
+    save();
+    hideModal();
+    fullRender();
+  };
 
-  // Init
-  initState();
+  document.body.onclick = function (e) {
+    var t = e.target;
+    var act = t.getAttribute('data-act');
+    if (!act) {
+      // клик по родителю чекбокса
+      if (t.className && t.className.indexOf('check') !== -1) act = 'toggle';
+    }
+    if (!act) return;
+
+    var itemEl = t;
+    while (itemEl && !itemEl.getAttribute('data-id')) itemEl = itemEl.parentNode;
+    if (!itemEl) return;
+    var id = itemEl.getAttribute('data-id');
+
+    if (act === 'toggle') {
+      state.items[id].done = !state.items[id].done;
+      save();
+      fullRender();
+    } else if (act === 'del') {
+      if (!confirm('Удалить этот пункт?')) return;
+      delete state.items[id];
+      state.customDocs = state.customDocs.filter(function (x) { return x.id !== id; });
+      state.customExams = state.customExams.filter(function (x) { return x.id !== id; });
+      save();
+      fullRender();
+    }
+  };
+
+  document.body.onchange = function (e) {
+    var t = e.target;
+    var f = t.getAttribute('data-f');
+    if (!f) return;
+    var itemEl = t;
+    while (itemEl && !itemEl.getAttribute('data-id')) itemEl = itemEl.parentNode;
+    if (!itemEl) return;
+    var id = itemEl.getAttribute('data-id');
+    var val = t.value;
+    if (f === 'duration') val = Math.max(5, parseInt(val, 10) || 15);
+    state.items[id][f] = val;
+    save();
+
+    // обновить meta
+    var meta = itemEl.querySelector('.imeta');
+    if (meta) {
+      var s = state.items[id];
+      meta.textContent = s.duration + ' мин · ' + s.start + '–' + s.end;
+    }
+    renderRoute();
+    renderProgress();
+  };
+
+  // дата
+  var now = new Date();
+  var days = ['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
+  var months = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+  document.getElementById('curDate').textContent =
+    days[now.getDay()] + ', ' + now.getDate() + ' ' + months[now.getMonth()] + ' ' + now.getFullYear();
+
+  // запрет зума жестами (дополнительно)
+  document.addEventListener('gesturestart', function (e) { e.preventDefault(); }, false);
+  document.addEventListener('gesturechange', function (e) { e.preventDefault(); }, false);
+  document.addEventListener('gestureend', function (e) { e.preventDefault(); }, false);
+
+  load();
   document.getElementById('startTime').value = state.startTime || '08:00';
-  updateDate();
   fullRender();
 })();
 </script>
