@@ -23,11 +23,10 @@ body{padding:10px 12px 50px}
 .sr{margin-top:8px;padding-top:8px;border-top:1px solid #2c2e30;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#999}
 input{-webkit-appearance:none;appearance:none;background:#151718;border:1px solid #3a3c3e;color:#eee;border-radius:6px;padding:4px 6px;font-size:12px;outline:none}
 input[type=time]{width:72px}
-input[type=number]{width:44px}
-input[type=text]{width:48px}
+input[type=text]{width:52px}
 .sec{display:flex;align-items:center;justify-content:space-between;margin:14px 0 5px}
 .sec h2{margin:0;font-size:13px;font-weight:600;color:#e8e4d9}
-.ba{background:0;border:1px solid #4a4a4a;color:#c9c4b5;border-radius:12px;padding:3px 10px;font-size:11px}
+.ba{background:0;border:1px solid #4a4a4a;color:#c9c4b5;border-radius:12px;padding:4px 11px;font-size:12px}
 .btn-upd{display:block;width:100%;background:#e8e4d9;color:#151718;border:0;border-radius:10px;padding:11px;font-size:14px;font-weight:600;margin-bottom:8px}
 .next{display:flex;align-items:center;background:#182018;border:1px solid #3a6b3a;border-radius:9px;padding:9px 11px;margin-bottom:6px}
 .next .t{flex:1;min-width:0}
@@ -47,23 +46,23 @@ input[type=text]{width:48px}
 .item{background:#1c1e20;border:1px solid #2c2e30;border-radius:8px;padding:6px 8px;margin-bottom:4px;display:flex;align-items:center}
 .item.ok{border-color:#3a6b3a;background:#182018}
 .item.ok .nm{color:#8fbf8a}
-.ck{width:24px;height:24px;border:2px solid #666;border-radius:6px;margin-right:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:transparent}
+.ck{width:26px;height:26px;border:2px solid #666;border-radius:6px;margin-right:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:transparent}
 .ck.on{background:#3a6b3a;border-color:#3a6b3a;color:#fff}
-.nm{font-size:12px;font-weight:560;width:90px;flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nm{font-size:12px;font-weight:560;width:100px;flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fl{display:flex;align-items:center;flex:1;min-width:0}
 .fl label{font-size:8px;color:#666;margin:0 2px 0 0}
-.fl input{margin-right:4px}
-.xd{background:0;border:0;color:#a66;font-size:14px;padding:0 2px;margin-left:2px;line-height:1}
-.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:50;align-items:flex-end;justify-content:center}
+.fl input{margin-right:5px}
+.xd{background:0;border:0;color:#a66;font-size:15px;padding:0 3px;margin-left:2px;line-height:1}
+.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:60;align-items:flex-end;justify-content:center}
 .ov.on{display:flex}
-.md{background:#1c1e20;width:100%;max-width:440px;border-radius:12px 12px 0 0;padding:14px 12px 24px;border:1px solid #333;border-bottom:0}
-.md h3{margin:0 0 10px;font-size:15px;color:#e8e4d9}
-.md .f{margin-bottom:8px}
-.md label{display:block;font-size:10px;color:#777;margin-bottom:2px}
+.md{background:#1c1e20;width:100%;max-width:440px;border-radius:12px 12px 0 0;padding:16px 14px 28px;border:1px solid #333;border-bottom:0}
+.md h3{margin:0 0 12px;font-size:16px;color:#e8e4d9}
+.md .f{margin-bottom:10px}
+.md label{display:block;font-size:11px;color:#777;margin-bottom:3px}
 .md input[type=text]{width:100%}
-.mr{display:flex;gap:6px;align-items:flex-end}
-.mb{display:flex;gap:6px;margin-top:12px}
-.mb button{flex:1;border:0;border-radius:8px;padding:11px;font-size:13px;font-weight:560}
+.mr{display:flex;gap:8px;align-items:flex-end}
+.mb{display:flex;gap:8px;margin-top:14px}
+.mb button{flex:1;border:0;border-radius:9px;padding:12px;font-size:14px;font-weight:560}
 .okb{background:#e8e4d9;color:#151718}
 .cl{background:0;border:1px solid #444!important;color:#999}
 </style>
@@ -73,8 +72,8 @@ input[type=text]{width:48px}
   <div class="head">
     <h1>Медкомиссия</h1>
     <div>
-      <button type="button" id="rl">↻</button>
-      <button type="button" id="rs">Сброс</button>
+      <button type="button" id="btnReload">↻</button>
+      <button type="button" id="btnReset">Сброс</button>
     </div>
   </div>
   <div class="date">Пятница, 18 декабря 2026</div>
@@ -82,44 +81,61 @@ input[type=text]{width:48px}
   <div class="card">
     <div class="lbl">Прогресс</div>
     <div class="prog">
-      <div class="pct" id="pc">0%</div>
-      <div><b id="cn">0 из 0</b><br><span>пройдено</span></div>
+      <div class="pct" id="pct">0%</div>
+      <div><b id="cnt">0 из 0</b><br><span>пройдено</span></div>
     </div>
-    <div class="sr"><span>Начало</span><input type="time" id="st" value="08:00"></div>
+    <div class="sr"><span>Начало</span><input type="time" id="startTime" value="08:00"></div>
   </div>
 
   <div class="sec"><h2>Маршрут</h2></div>
-  <button class="btn-upd" type="button" id="upd">Актуализировать маршрут</button>
-  <div id="nx"></div>
+  <button class="btn-upd" type="button" id="btnUpdate">Актуализировать маршрут</button>
+  <div id="nextBox"></div>
   <div class="card">
-    <div class="lbl">Сортировка по времени «До» · кто раньше закрывается</div>
-    <ul class="rl" id="rt"></ul>
-    <p class="ht">Терапевт — всегда последний среди врачей. После смены времени нажмите кнопку выше.</p>
+    <div class="lbl">Кто раньше закрывается — выше</div>
+    <ul class="rl" id="routeList"></ul>
+    <p class="ht">Терапевт — последний среди врачей. После смены времени нажмите кнопку выше.</p>
   </div>
 
-  <div class="sec"><h2>Врачи</h2><button class="ba" type="button" id="ad">+ Врач</button></div>
-  <div id="dl"></div>
+  <div class="sec">
+    <h2>Врачи</h2>
+    <button class="ba" type="button" id="btnAddDoc">+ Врач</button>
+  </div>
+  <div id="docsBox"></div>
 
-  <div class="sec"><h2>Анализы</h2><button class="ba" type="button" id="ae">+ Анализ</button></div>
-  <div id="el"></div>
+  <div class="sec">
+    <h2>Анализы</h2>
+    <button class="ba" type="button" id="btnAddExam">+ Анализ</button>
+  </div>
+  <div id="examsBox"></div>
 
   <div class="sec"><h2>Финал</h2></div>
-  <div id="fl"></div>
+  <div id="finalBox"></div>
 </div>
 
-<div class="ov" id="ov">
+<div class="ov" id="overlay">
   <div class="md">
-    <h3 id="mt">Добавить</h3>
-    <div class="f"><label>Название</label><input type="text" id="mn" placeholder="Гинеколог"></div>
+    <h3 id="modalTitle">Добавить</h3>
+    <div class="f">
+      <label>Название</label>
+      <input type="text" id="modalName" placeholder="Гинеколог">
+    </div>
     <div class="f mr">
-      <div><label>Каб.</label><input type="text" id="mc" placeholder="214" style="width:52px"></div>
-      <div><label>С</label><input type="time" id="ms" value="08:00"></div>
-      <div><label>До</label><input type="time" id="me" value="15:00"></div>
-      <div><label>Мин</label><input type="number" id="md" value="15" min="5" max="90"></div>
+      <div>
+        <label>Каб.</label>
+        <input type="text" id="modalCab" placeholder="214" style="width:56px">
+      </div>
+      <div>
+        <label>С</label>
+        <input type="time" id="modalStart" value="08:00">
+      </div>
+      <div>
+        <label>До</label>
+        <input type="time" id="modalEnd" value="15:00">
+      </div>
     </div>
     <div class="mb">
-      <button class="cl" type="button" id="mx">Отмена</button>
-      <button class="okb" type="button" id="mo">Добавить</button>
+      <button class="cl" type="button" id="modalCancel">Отмена</button>
+      <button class="okb" type="button" id="modalOk">Добавить</button>
     </div>
   </div>
 </div>
@@ -132,161 +148,163 @@ input[type=text]{width:48px}
     if (e.touches && e.touches.length > 1) e.preventDefault();
   }, { passive: false });
 
-  var K = 'mk10';
-  var DD = [
-    { id: 's', n: 'Хирург', d: 15 },
-    { id: 'n', n: 'Невролог', d: 15 },
-    { id: 'o', n: 'Офтальмолог', d: 15 },
-    { id: 'l', n: 'ЛОР', d: 15 },
-    { id: 'dv', n: 'Дерматовенеролог', d: 15 },
-    { id: 'p', n: 'Психиатр', d: 20 },
-    { id: 'na', n: 'Нарколог', d: 15 },
-    { id: 't', n: 'Терапевт', d: 20, th: 1 }
-  ];
-  var DE = [
-    { id: 'u', n: 'Анализ мочи', d: 10 },
-    { id: 'b', n: 'Анализ крови', d: 10 },
-    { id: 'f', n: 'Флюорография', d: 10 },
-    { id: 'e', n: 'ЭКГ', d: 15 },
-    { id: 'g', n: 'ЭЭГ', d: 20 }
-  ];
-  var DF = [{ id: 'c', n: 'Заключение', d: 10 }];
-  var S = { st: '08:00', i: {}, cd: [], ce: [] };
-  var at = 'd';
-  var cached = [];
+  var KEY = 'medkom_v11';
 
-  function def(b) {
-    return { s: '08:00', e: '15:00', d: b.d || 15, c: '', ok: false };
+  var DOCS = [
+    { id: 's', n: 'Хирург' },
+    { id: 'n', n: 'Невролог' },
+    { id: 'o', n: 'Офтальмолог' },
+    { id: 'l', n: 'ЛОР' },
+    { id: 'dv', n: 'Дерматовенеролог' },
+    { id: 'p', n: 'Психиатр' },
+    { id: 'na', n: 'Нарколог' },
+    { id: 't', n: 'Терапевт', th: 1 }
+  ];
+
+  var EXAMS = [
+    { id: 'u', n: 'Анализ мочи' },
+    { id: 'b', n: 'Анализ крови' },
+    { id: 'f', n: 'Флюорография' },
+    { id: 'e', n: 'ЭКГ' },
+    { id: 'g', n: 'ЭЭГ' }
+  ];
+
+  var FINAL = [{ id: 'c', n: 'Заключение' }];
+
+  var state = { st: '08:00', i: {}, cd: [], ce: [] };
+  var addType = 'd';
+  var routeCache = [];
+
+  function defItem() {
+    return { s: '08:00', e: '15:00', c: '', ok: false };
   }
 
   function load() {
     try {
-      var r = localStorage.getItem(K);
-      if (r) {
-        var p = JSON.parse(r);
-        S.st = p.st || '08:00';
-        S.i = p.i || {};
-        S.cd = p.cd || [];
-        S.ce = p.ce || [];
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var p = JSON.parse(raw);
+        state.st = p.st || '08:00';
+        state.i = p.i || {};
+        state.cd = p.cd || [];
+        state.ce = p.ce || [];
       }
-    } catch (e) {}
-    var a = DD.concat(DE, DF, S.cd, S.ce), j;
-    for (j = 0; j < a.length; j++) {
-      if (!S.i[a[j].id]) S.i[a[j].id] = def(a[j]);
+    } catch (err) {}
+
+    var all = DOCS.concat(EXAMS, FINAL, state.cd, state.ce);
+    for (var j = 0; j < all.length; j++) {
+      if (!state.i[all[j].id]) state.i[all[j].id] = defItem();
     }
   }
 
   function save() {
-    try { localStorage.setItem(K, JSON.stringify(S)); } catch (e) {}
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (err) {}
   }
 
-  function pt(t) {
+  function toMin(t) {
     if (!t) return 0;
     var p = String(t).split(':');
-    var h = parseInt(p[0], 10);
-    var m = parseInt(p[1], 10);
-    if (isNaN(h)) h = 0;
-    if (isNaN(m)) m = 0;
+    var h = parseInt(p[0], 10) || 0;
+    var m = parseInt(p[1], 10) || 0;
     return h * 60 + m;
   }
 
-  function gd() { return DD.concat(S.cd); }
-  function ge() { return DE.concat(S.ce); }
+  function allDocs() { return DOCS.concat(state.cd); }
+  function allExams() { return EXAMS.concat(state.ce); }
 
-  function ga() {
-    var L = [], d = gd(), e = ge(), i;
-    for (i = 0; i < d.length; i++)
-      L.push({ id: d[i].id, n: d[i].n, d: d[i].d, t: 'd', th: !!d[i].th, cu: !!d[i].cu });
-    for (i = 0; i < e.length; i++)
-      L.push({ id: e[i].id, n: e[i].n, d: e[i].d, t: 'e', cu: !!e[i].cu });
-    for (i = 0; i < DF.length; i++)
-      L.push({ id: DF[i].id, n: DF[i].n, d: DF[i].d, t: 'f' });
-    return L;
+  function catalog() {
+    var list = [];
+    var d = allDocs(), e = allExams(), i;
+    for (i = 0; i < d.length; i++) {
+      list.push({ id: d[i].id, n: d[i].n, t: 'd', th: !!d[i].th, cu: !!d[i].cu });
+    }
+    for (i = 0; i < e.length; i++) {
+      list.push({ id: e[i].id, n: e[i].n, t: 'e', cu: !!e[i].cu });
+    }
+    for (i = 0; i < FINAL.length; i++) {
+      list.push({ id: FINAL[i].id, n: FINAL[i].n, t: 'f' });
+    }
+    return list;
   }
 
-  /* Считать актуальные значения прямо из полей на экране */
   function syncFromDOM() {
-    var items = document.querySelectorAll('.item[data-id]');
-    for (var i = 0; i < items.length; i++) {
-      var el = items[i];
+    var nodes = document.querySelectorAll('.item[data-id]');
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
       var id = el.getAttribute('data-id');
-      if (!S.i[id]) continue;
+      if (!state.i[id]) continue;
       var inputs = el.querySelectorAll('input[data-f]');
       for (var j = 0; j < inputs.length; j++) {
         var inp = inputs[j];
-        var f = inp.getAttribute('data-f');
-        var v = inp.value;
-        if (f === 'd') v = Math.max(5, parseInt(v, 10) || 15);
-        S.i[id][f] = v;
+        state.i[id][inp.getAttribute('data-f')] = inp.value;
       }
     }
-    var st = document.getElementById('st');
-    if (st) S.st = st.value || '08:00';
+    var stEl = document.getElementById('startTime');
+    if (stEl) state.st = stEl.value || '08:00';
     save();
   }
 
   function buildRoute() {
-    var a = ga(), L = [], i, x, s;
-    for (i = 0; i < a.length; i++) {
-      s = S.i[a[i].id];
-      if (s && !s.ok) L.push(a[i]);
-    }
-    if (!L.length) return [];
+    var all = catalog();
+    var left = [];
+    var i, x, s;
 
-    var ds = [], th = null, es = [], fs = [];
-    for (i = 0; i < L.length; i++) {
-      x = L[i];
-      if (x.t === 'f') fs.push(x);
-      else if (x.t === 'e') es.push(x);
-      else if (x.th) th = x;
-      else ds.push(x);
+    for (i = 0; i < all.length; i++) {
+      s = state.i[all[i].id];
+      if (s && !s.ok) left.push(all[i]);
+    }
+    if (!left.length) return [];
+
+    var docs = [], ther = null, exams = [], fin = [];
+    for (i = 0; i < left.length; i++) {
+      x = left[i];
+      if (x.t === 'f') fin.push(x);
+      else if (x.t === 'e') exams.push(x);
+      else if (x.th) ther = x;
+      else docs.push(x);
     }
 
-    /* кто раньше ЗАКРЫВАЕТСЯ (поле «до») — тот выше */
     function byEnd(a, b) {
-      var ae = pt(S.i[a.id].e);
-      var be = pt(S.i[b.id].e);
-      if (ae !== be) return ae - be;
-      return (S.i[a.id].d || 15) - (S.i[b.id].d || 15);
+      return toMin(state.i[a.id].e) - toMin(state.i[b.id].e);
     }
 
-    es.sort(byEnd);
-    ds.sort(byEnd);
+    exams.sort(byEnd);
+    docs.sort(byEnd);
 
-    var sq = es.concat(ds);
-    if (th) sq.push(th);
-    for (i = 0; i < fs.length; i++) sq.push(fs[i]);
+    var seq = exams.concat(docs);
+    if (ther) seq.push(ther);
+    for (i = 0; i < fin.length; i++) seq.push(fin[i]);
 
-    var R = [];
-    for (i = 0; i < sq.length; i++) {
-      x = sq[i];
-      s = S.i[x.id];
-      R.push({
+    var out = [];
+    for (i = 0; i < seq.length; i++) {
+      x = seq[i];
+      s = state.i[x.id];
+      out.push({
         id: x.id,
         n: x.n,
         t: x.t,
         win: (s.s || '08:00') + '–' + (s.e || '15:00'),
-        endMin: pt(s.e),
-        cab: s.c || '',
-        d: s.d || x.d || 15
+        cab: s.c || ''
       });
     }
-    return R;
+    return out;
   }
 
   function renderProgress() {
-    var a = ga(), done = 0, i;
-    for (i = 0; i < a.length; i++) if (S.i[a[i].id] && S.i[a[i].id].ok) done++;
-    var t = a.length;
-    document.getElementById('pc').textContent = (t ? Math.round(done / t * 100) : 0) + '%';
-    document.getElementById('cn').textContent = done + ' из ' + t;
+    var all = catalog(), done = 0, i;
+    for (i = 0; i < all.length; i++) {
+      if (state.i[all[i].id] && state.i[all[i].id].ok) done++;
+    }
+    var total = all.length;
+    document.getElementById('pct').textContent = (total ? Math.round(done / total * 100) : 0) + '%';
+    document.getElementById('cnt').textContent = done + ' из ' + total;
   }
 
   function renderRoute() {
-    var R = cached;
-    var ul = document.getElementById('rt');
-    var nx = document.getElementById('nx');
-    var h = '', i, r, tg;
+    var R = routeCache;
+    var ul = document.getElementById('routeList');
+    var nx = document.getElementById('nextBox');
+    var html = '', i, r, tag;
 
     if (!R.length) {
       ul.innerHTML = '<li class="em">Все пройдено ✓</li>';
@@ -294,121 +312,159 @@ input[type=text]{width:48px}
       return;
     }
 
-    var f = R[0];
+    var first = R[0];
     nx.innerHTML =
-      '<div class="next"><div class="t">Дальше → <b>' + f.n + (f.cab ? ' · каб. ' + f.cab : '') + '</b>' +
-      '<i>' + f.win + ' · ~' + f.d + ' мин</i></div>' +
-      '<button class="bdn" type="button" data-done="' + f.id + '">Пройдено</button></div>';
+      '<div class="next">' +
+        '<div class="t">Дальше → <b>' + first.n + (first.cab ? ' · каб. ' + first.cab : '') + '</b>' +
+        '<i>' + first.win + '</i></div>' +
+        '<button class="bdn" type="button" data-done="' + first.id + '">Пройдено</button>' +
+      '</div>';
 
     for (i = 0; i < R.length; i++) {
       r = R[i];
-      tg = r.t === 'e' ? 'анализ' : (r.t === 'f' ? 'финал' : 'врач');
-      h += '<li>' +
-        '<div class="n">' + (i + 1) + '</div>' +
-        '<div class="ri">' +
-          '<div class="rn">' + r.n + (r.cab ? ' · ' + r.cab : '') + '</div>' +
-          '<div class="rt">до ' + (r.win.split('–')[1] || '') + ' · ' + r.win + ' · ' + r.d + ' мин</div>' +
-        '</div>' +
-        '<span class="tg">' + tg + '</span></li>';
+      tag = r.t === 'e' ? 'анализ' : (r.t === 'f' ? 'финал' : 'врач');
+      html +=
+        '<li>' +
+          '<div class="n">' + (i + 1) + '</div>' +
+          '<div class="ri">' +
+            '<div class="rn">' + r.n + (r.cab ? ' · ' + r.cab : '') + '</div>' +
+            '<div class="rt">' + r.win + '</div>' +
+          '</div>' +
+          '<span class="tg">' + tag + '</span>' +
+        '</li>';
     }
-    ul.innerHTML = h;
+    ul.innerHTML = html;
   }
 
   function itemHTML(x) {
-    var s = S.i[x.id] || def(x);
+    var s = state.i[x.id] || defItem();
     var del = x.cu ? '<button class="xd" type="button" data-act="del">×</button>' : '';
-    return '<div class="item' + (s.ok ? ' ok' : '') + '" data-id="' + x.id + '">' +
-      '<div class="ck' + (s.ok ? ' on' : '') + '" data-act="toggle">' + (s.ok ? '✓' : '') + '</div>' +
-      '<div class="nm">' + x.n + '</div>' +
-      '<div class="fl">' +
-        '<label>каб</label><input type="text" data-f="c" value="' + (s.c || '') + '">' +
-        '<label>с</label><input type="time" data-f="s" value="' + (s.s || '08:00') + '">' +
-        '<label>до</label><input type="time" data-f="e" value="' + (s.e || '15:00') + '">' +
-        '<label>мин</label><input type="number" data-f="d" min="5" max="90" value="' + (s.d || 15) + '">' +
-        del +
-      '</div></div>';
+    return (
+      '<div class="item' + (s.ok ? ' ok' : '') + '" data-id="' + x.id + '">' +
+        '<div class="ck' + (s.ok ? ' on' : '') + '" data-act="toggle">' + (s.ok ? '✓' : '') + '</div>' +
+        '<div class="nm">' + x.n + '</div>' +
+        '<div class="fl">' +
+          '<label>каб</label><input type="text" data-f="c" value="' + (s.c || '') + '">' +
+          '<label>с</label><input type="time" data-f="s" value="' + (s.s || '08:00') + '">' +
+          '<label>до</label><input type="time" data-f="e" value="' + (s.e || '15:00') + '">' +
+          del +
+        '</div>' +
+      '</div>'
+    );
   }
 
   function renderLists() {
-    var d = gd(), e = ge(), i, hd = '', he = '', hf = '';
+    var d = allDocs(), e = allExams(), i, hd = '', he = '', hf = '';
     for (i = 0; i < d.length; i++) hd += itemHTML(d[i]);
     for (i = 0; i < e.length; i++) he += itemHTML(e[i]);
-    for (i = 0; i < DF.length; i++) hf += itemHTML(DF[i]);
-    document.getElementById('dl').innerHTML = hd;
-    document.getElementById('el').innerHTML = he;
-    document.getElementById('fl').innerHTML = hf;
+    for (i = 0; i < FINAL.length; i++) hf += itemHTML(FINAL[i]);
+    document.getElementById('docsBox').innerHTML = hd;
+    document.getElementById('examsBox').innerHTML = he;
+    document.getElementById('finalBox').innerHTML = hf;
   }
 
   function refreshRoute() {
-    syncFromDOM();          /* взять свежие «с / до» с экрана */
-    cached = buildRoute();  /* отсортировать по «до» */
+    syncFromDOM();
+    routeCache = buildRoute();
     renderRoute();
     renderProgress();
   }
 
-  function full() {
+  function fullRender() {
     renderLists();
     refreshRoute();
   }
 
-  function openM(t) {
-    at = t;
-    document.getElementById('mt').textContent = t === 'd' ? 'Добавить врача' : 'Добавить анализ';
-    document.getElementById('mn').value = '';
-    document.getElementById('mc').value = '';
-    document.getElementById('ms').value = '08:00';
-    document.getElementById('me').value = '15:00';
-    document.getElementById('md').value = '15';
-    document.getElementById('ov').className = 'ov on';
+  function openModal(type) {
+    addType = type;
+    document.getElementById('modalTitle').textContent = type === 'd' ? 'Добавить врача' : 'Добавить анализ';
+    document.getElementById('modalName').value = '';
+    document.getElementById('modalCab').value = '';
+    document.getElementById('modalStart').value = '08:00';
+    document.getElementById('modalEnd').value = '15:00';
+    document.getElementById('overlay').className = 'ov on';
   }
-  function closeM() { document.getElementById('ov').className = 'ov'; }
-  function uid() { return 'x' + Date.now().toString(36); }
 
-  document.getElementById('st').onchange = function () { S.st = this.value; save(); };
-  document.getElementById('rl').onclick = function () { location.reload(); };
-  document.getElementById('rs').onclick = function () {
-    if (!confirm('Сбросить всё?')) return;
-    try { localStorage.removeItem(K); } catch (e) {}
-    S = { st: '08:00', i: {}, cd: [], ce: [] };
-    load();
-    document.getElementById('st').value = '08:00';
-    full();
-  };
+  function closeModal() {
+    document.getElementById('overlay').className = 'ov';
+  }
 
-  document.getElementById('upd').onclick = function () {
-    refreshRoute();
-  };
+  function uid() {
+    return 'x' + Date.now().toString(36);
+  }
 
-  document.getElementById('ad').onclick = function () { openM('d'); };
-  document.getElementById('ae').onclick = function () { openM('e'); };
-  document.getElementById('mx').onclick = closeM;
+  /* ===== EVENTS ===== */
 
-  document.getElementById('mo').onclick = function () {
-    var n = document.getElementById('mn').value.replace(/^\s+|\s+$/g, '');
-    if (!n) { alert('Введите название'); return; }
-    var id = uid();
-    var dur = parseInt(document.getElementById('md').value, 10) || 15;
-    var obj = { id: id, n: n, d: dur, cu: 1 };
-    S.i[id] = {
-      s: document.getElementById('ms').value || '08:00',
-      e: document.getElementById('me').value || '15:00',
-      d: dur,
-      c: document.getElementById('mc').value || '',
-      ok: false
-    };
-    if (at === 'd') S.cd.push(obj); else S.ce.push(obj);
+  document.getElementById('startTime').addEventListener('change', function () {
+    state.st = this.value;
     save();
-    closeM();
-    renderLists();
-  };
+  });
 
-  document.body.onclick = function (ev) {
-    var t = ev.target;
-    var doneId = t.getAttribute('data-done');
-    if (doneId) {
-      if (S.i[doneId]) { S.i[doneId].ok = true; save(); full(); }
+  document.getElementById('btnReload').addEventListener('click', function () {
+    location.reload();
+  });
+
+  document.getElementById('btnReset').addEventListener('click', function () {
+    if (!confirm('Сбросить все данные?')) return;
+    try { localStorage.removeItem(KEY); } catch (err) {}
+    state = { st: '08:00', i: {}, cd: [], ce: [] };
+    load();
+    document.getElementById('startTime').value = '08:00';
+    fullRender();
+  });
+
+  document.getElementById('btnUpdate').addEventListener('click', function () {
+    refreshRoute();
+  });
+
+  document.getElementById('btnAddDoc').addEventListener('click', function () {
+    openModal('d');
+  });
+
+  document.getElementById('btnAddExam').addEventListener('click', function () {
+    openModal('e');
+  });
+
+  document.getElementById('modalCancel').addEventListener('click', function () {
+    closeModal();
+  });
+
+  document.getElementById('modalOk').addEventListener('click', function () {
+    var name = document.getElementById('modalName').value.replace(/^\s+|\s+$/g, '');
+    if (!name) {
+      alert('Введите название');
       return;
     }
+    var id = uid();
+    var obj = { id: id, n: name, cu: 1 };
+    state.i[id] = {
+      s: document.getElementById('modalStart').value || '08:00',
+      e: document.getElementById('modalEnd').value || '15:00',
+      c: document.getElementById('modalCab').value || '',
+      ok: false
+    };
+    if (addType === 'd') state.cd.push(obj);
+    else state.ce.push(obj);
+    save();
+    closeModal();
+    renderLists();
+  });
+
+  document.body.addEventListener('click', function (e) {
+    var t = e.target;
+
+    /* Пройдено */
+    var doneId = t.getAttribute('data-done');
+    if (doneId) {
+      if (state.i[doneId]) {
+        state.i[doneId].ok = true;
+        save();
+        fullRender();
+      }
+      return;
+    }
+
+    /* toggle / delete */
     var act = t.getAttribute('data-act');
     if (!act) {
       var p = t;
@@ -422,39 +478,42 @@ input[type=text]{width:48px}
       }
     }
     if (!act) return;
+
     var el = t;
     while (el && !el.getAttribute('data-id')) el = el.parentNode;
     if (!el) return;
     var id = el.getAttribute('data-id');
+
     if (act === 'toggle') {
-      S.i[id].ok = !S.i[id].ok;
+      state.i[id].ok = !state.i[id].ok;
       save();
-      full();
+      fullRender();
     } else if (act === 'del') {
       if (!confirm('Удалить?')) return;
-      delete S.i[id];
-      S.cd = S.cd.filter(function (x) { return x.id !== id; });
-      S.ce = S.ce.filter(function (x) { return x.id !== id; });
+      delete state.i[id];
+      state.cd = state.cd.filter(function (x) { return x.id !== id; });
+      state.ce = state.ce.filter(function (x) { return x.id !== id; });
       save();
-      full();
+      fullRender();
     }
-  };
+  });
 
-  document.body.addEventListener('change', function (ev) {
-    var t = ev.target, f = t.getAttribute('data-f');
+  document.body.addEventListener('change', function (e) {
+    var t = e.target;
+    var f = t.getAttribute('data-f');
     if (!f) return;
     var el = t;
     while (el && !el.getAttribute('data-id')) el = el.parentNode;
     if (!el) return;
-    var id = el.getAttribute('data-id'), v = t.value;
-    if (f === 'd') v = Math.max(5, parseInt(v, 10) || 15);
-    S.i[id][f] = v;
+    var id = el.getAttribute('data-id');
+    state.i[id][f] = t.value;
     save();
   });
 
+  /* start */
   load();
-  document.getElementById('st').value = S.st || '08:00';
-  full();
+  document.getElementById('startTime').value = state.st || '08:00';
+  fullRender();
 })();
 </script>
 </body>
