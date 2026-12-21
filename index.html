@@ -14,120 +14,117 @@
   --muted:#8a8b86;
   --line:#e8e9eb;
   --dark:#1a1b18;
-  --dark2:#252623;
   --accent:#7a8570;
-  --accent-soft:#eef0eb;
   --red:#b65d50;
   --red-bg:#f8e9e5;
   --green:#5a6b55;
   --green-bg:#e8eee6;
-  --shadow:0 10px 28px rgba(28,29,27,.04);
-  --r:16px;
+  --shadow:0 8px 22px rgba(28,29,27,.04);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.55 Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
-.app{max-width:1480px;margin:auto;padding:26px 32px 44px}
-.topbar{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 22px;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:13px}
-.brand-mark{width:36px;height:36px;background:var(--dark);color:#c5cfc0;display:grid;place-items:center;border-radius:10px;font:500 16px "DM Mono",monospace}
-.brand-name{font-size:15px;font-weight:800;letter-spacing:.22em}
-.top-right{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:11px}
-.today{font:11px "DM Mono",monospace;letter-spacing:.04em}
-.layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:28px;padding-top:26px}
-.sidebar{align-self:start;position:sticky;top:22px}
-.side-label{font:10px "DM Mono",monospace;letter-spacing:.15em;color:#9a9b95;padding:0 12px 11px}
-.nav{display:grid;gap:4px}
-.nav button{display:flex;align-items:center;gap:11px;width:100%;border:0;background:transparent;color:#6e6f69;text-align:left;padding:11px 12px;border-radius:10px;font-weight:600;font-size:12px;transition:.16s}
+.app{max-width:1480px;margin:auto;padding:24px 28px 40px}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 20px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:34px;height:34px;background:var(--dark);color:#c5cfc0;display:grid;place-items:center;border-radius:9px;font:500 15px "DM Mono",monospace}
+.brand-name{font-size:14px;font-weight:800;letter-spacing:.2em}
+.today{font:11px "DM Mono",monospace;color:var(--muted);letter-spacing:.04em}
+.layout{display:grid;grid-template-columns:190px minmax(0,1fr);gap:26px;padding-top:24px}
+.sidebar{align-self:start;position:sticky;top:20px}
+.side-label{font:10px "DM Mono",monospace;letter-spacing:.14em;color:#9a9b95;padding:0 10px 10px}
+.nav{display:grid;gap:3px}
+.nav button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;color:#6e6f69;text-align:left;padding:10px 11px;border-radius:9px;font-weight:600;font-size:12px;transition:.15s}
 .nav button:hover{background:#eceeef;color:var(--ink)}
-.nav button.active{background:var(--dark);color:#f7f8f6;box-shadow:0 4px 14px #1a1b1820}
-.nav-icon{width:18px;text-align:center;font-size:14px;color:var(--muted)}
+.nav button.active{background:var(--dark);color:#f7f8f6;box-shadow:0 4px 12px #1a1b1820}
+.nav-icon{width:16px;text-align:center;font-size:13px;color:var(--muted)}
 .nav button.active .nav-icon{color:#b8c2b0}
-.side-bottom{margin-top:32px;padding:15px 14px;border:1px solid var(--line);border-radius:13px;color:var(--muted);font-size:11px;line-height:1.5}
 .content{min-width:0}
-.hero{background:var(--dark);color:#f4f5f2;border-radius:20px;padding:26px 28px 22px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
-.hero:after{content:"I";position:absolute;right:32px;top:-48px;font:210px/1 "DM Mono",monospace;color:#ffffff07;pointer-events:none}
-.hero-top{font:10px "DM Mono",monospace;color:#b8c2b0;letter-spacing:.18em;text-transform:uppercase}
-.hero h1{font-size:clamp(24px,2.8vw,34px);line-height:1.18;letter-spacing:-.04em;font-weight:600;margin:11px 0 7px;max-width:620px}
-.hero p{margin:0;color:#a8aaa3;font-size:12px;max-width:480px}
-.hero-foot{display:flex;align-items:center;justify-content:flex-end;margin-top:22px;padding-top:14px;border-top:1px solid #ffffff18;color:#b8c2b0;font:10px "DM Mono",monospace;letter-spacing:.1em}
-.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:24px 0 14px}
-.kicker{font:10px "DM Mono",monospace;color:#8a9085;letter-spacing:.16em;text-transform:uppercase}
-.section-head h2{font-size:20px;letter-spacing:-.04em;margin:3px 0 2px;font-weight:700}
+.hero{background:var(--dark);color:#f4f5f2;border-radius:18px;padding:24px 26px 20px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero:after{content:"I";position:absolute;right:28px;top:-44px;font:190px/1 "DM Mono",monospace;color:#ffffff06;pointer-events:none}
+.hero-top{font:10px "DM Mono",monospace;color:#b8c2b0;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{font-size:clamp(22px,2.6vw,30px);line-height:1.2;letter-spacing:-.035em;font-weight:600;margin:10px 0 6px;white-space:nowrap}
+.hero p{margin:0;color:#a8aaa3;font-size:12px;max-width:460px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:22px 0 12px}
+.kicker{font:10px "DM Mono",monospace;color:#8a9085;letter-spacing:.14em;text-transform:uppercase}
+.section-head h2{font-size:19px;letter-spacing:-.03em;margin:2px 0 1px;font-weight:700}
 .section-head p{font-size:11px;color:var(--muted);margin:0}
-.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:9px;padding:9px 13px;font-size:11px;font-weight:700;transition:.16s}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:8px 12px;font-size:11px;font-weight:700;transition:.15s}
 .btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
 .btn.primary{background:var(--dark);color:#f7f8f6;border-color:var(--dark)}
 .btn.primary em{color:#b8c2b0;font-style:normal}
-.toolbar{display:flex;align-items:center;gap:8px;margin:0 0 13px}
-.search,.filter{height:38px;border:1px solid var(--line);background:#fff;border-radius:9px;padding:0 12px;color:var(--ink);outline:none;font-size:11px}
-.search{width:min(100%,320px)}
-.search:focus,.filter:focus,.field input:focus,.field textarea:focus,.field select:focus{border-color:#9aa58f;box-shadow:0 0 0 3px #7a857018}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.entry{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:14px 15px;display:flex;align-items:center;justify-content:space-between;gap:11px;min-width:0;transition:.16s}
+.toolbar{display:flex;align-items:center;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+.search,.filter{height:36px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:0 11px;color:var(--ink);outline:none;font-size:11px}
+.search{width:min(100%,300px)}
+.search:focus,.filter:focus,.field input:focus,.field textarea:focus,.field select:focus{border-color:#9aa58f;box-shadow:0 0 0 3px #7a857015}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.entry{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:12px 13px;display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;transition:.15s}
 .entry:hover{border-color:#d4d6d9;transform:translateY(-1px);box-shadow:var(--shadow)}
-.entry-title{font-size:12px;font-weight:600;line-height:1.45;overflow-wrap:anywhere}
-.entry-index{font:9px "DM Mono",monospace;color:#a0a29a;margin-bottom:4px}
+.entry-title{font-size:12px;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+.entry-index{font:9px "DM Mono",monospace;color:#a0a29a;margin-bottom:3px}
 .tools{display:flex;gap:2px;flex-shrink:0}
-.iconbtn{width:28px;height:28px;border:0;border-radius:7px;background:transparent;color:#91938c;font-size:13px}
+.iconbtn{width:26px;height:26px;border:0;border-radius:6px;background:transparent;color:#91938c;font-size:12px}
 .iconbtn:hover{background:#eef0ef;color:var(--ink)}
-.events{display:grid;gap:7px}
-.event{display:grid;grid-template-columns:68px minmax(0,1fr) 62px 68px auto;gap:12px;align-items:center;padding:11px 14px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.events{display:grid;gap:6px}
+.event{display:grid;grid-template-columns:64px minmax(0,1fr) 58px 64px auto;gap:10px;align-items:center;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
 .event-date{font:11px "DM Mono",monospace;color:#6d7568}
 .event-name{font-weight:700;font-size:12px}
-.event-type{font:9px "DM Mono",monospace;letter-spacing:.07em;color:#6e6f69;background:#f0f1f2;border-radius:5px;padding:4px 6px;text-align:center}
+.event-type{font:9px "DM Mono",monospace;letter-spacing:.06em;color:#6e6f69;background:#f0f1f2;border-radius:5px;padding:3px 6px;text-align:center}
 .event-age{font:10px "DM Mono",monospace;color:var(--muted);text-align:right}
-.event-age b{color:var(--ink);font-size:13px;font-weight:500}
-.event-tools{display:flex;gap:2px}
-.assets-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.asset{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 12px 10px;min-width:0;transition:.16s}
+.event-age b{color:var(--ink);font-size:12px;font-weight:500}
+.event-tools{display:flex;gap:1px}
+.assets-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:7px}
+.asset{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 10px;min-width:0;transition:.15s;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.asset.owned{background:var(--green-bg);border-color:#d0d9cc}
+.asset.missing{background:var(--red-bg);border-color:#e8d5d0}
 .asset:hover{box-shadow:var(--shadow);transform:translateY(-1px)}
-.asset-top{display:flex;justify-content:space-between;align-items:flex-start;gap:7px}
-.asset-name{font-size:11px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
-.status{margin-top:11px;border:0;border-radius:6px;padding:5px 8px;font:9px "DM Mono",monospace;letter-spacing:.03em}
-.status.owned{background:var(--green-bg);color:var(--green)}
-.status.missing{background:var(--red-bg);color:var(--red)}
+.asset-name{font-size:11px;font-weight:650;line-height:1.3;overflow-wrap:anywhere;flex:1;min-width:0}
+.status{border:0;border-radius:5px;padding:4px 7px;font:9px "DM Mono",monospace;letter-spacing:.02em;white-space:nowrap;flex-shrink:0}
+.status.owned{background:#d8e2d4;color:var(--green)}
+.status.missing{background:#f0d9d4;color:var(--red)}
 .status.unknown{background:#f1f2f3;color:#85878a}
-.asset-actions{display:flex;justify-content:space-between;align-items:center;margin-top:7px}
-.asset .tools{opacity:.3}
+.asset .tools{opacity:.25;flex-shrink:0}
 .asset:hover .tools{opacity:1}
-.empty{padding:36px 18px;text-align:center;color:var(--muted);border:1px dashed #d6d8db;border-radius:13px;font-size:12px}
-.footer{display:flex;justify-content:space-between;gap:12px;margin-top:40px;padding:16px 2px 0;border-top:1px solid var(--line);color:#9a9b95;font:9px "DM Mono",monospace;letter-spacing:.12em}
+.empty{padding:32px 16px;text-align:center;color:var(--muted);border:1px dashed #d6d8db;border-radius:12px;font-size:12px}
+.footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:36px;padding:14px 2px 0;border-top:1px solid var(--line);color:#9a9b95;font:9px "DM Mono",monospace;letter-spacing:.1em}
+.easter{opacity:0;font-size:9px;transition:opacity .4s;cursor:default;user-select:none}
+.easter:hover{opacity:.35}
 .modal-back{position:fixed;inset:0;background:#14151470;backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
 .modal-back.show{display:flex}
-.modal{width:min(100%,430px);background:var(--surface);border-radius:18px;padding:22px;box-shadow:0 22px 70px #00000030}
-.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-.modal h3{margin:0;font-size:17px;letter-spacing:-.03em}
-.close{border:0;background:#f0f1f2;width:29px;height:29px;border-radius:8px;color:#6e6f69}
-.field{margin:12px 0}
-.field label{display:block;font:10px "DM Mono",monospace;color:var(--muted);letter-spacing:.09em;margin-bottom:6px;text-transform:uppercase}
-.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 11px;background:#fff;color:var(--ink);outline:none;font-size:12px}
-.field textarea{min-height:96px;resize:vertical}
-.hint{font-size:10px;color:var(--muted);line-height:1.45;margin-top:7px}
-.modal-actions{display:flex;justify-content:flex-end;gap:7px;margin-top:18px}
+.modal{width:min(100%,420px);background:var(--surface);border-radius:16px;padding:20px;box-shadow:0 20px 60px #00000028}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.modal h3{margin:0;font-size:16px;letter-spacing:-.03em}
+.close{border:0;background:#f0f1f2;width:28px;height:28px;border-radius:7px;color:#6e6f69}
+.field{margin:11px 0}
+.field label{display:block;font:10px "DM Mono",monospace;color:var(--muted);letter-spacing:.08em;margin-bottom:5px;text-transform:uppercase}
+.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px 10px;background:#fff;color:var(--ink);outline:none;font-size:12px}
+.field textarea{min-height:90px;resize:vertical}
+.hint{font-size:10px;color:var(--muted);line-height:1.4;margin-top:6px}
+.modal-actions{display:flex;justify-content:flex-end;gap:6px;margin-top:16px}
 @media(max-width:900px){
-  .app{padding:18px}
-  .layout{grid-template-columns:1fr;gap:16px}
+  .app{padding:16px}
+  .layout{grid-template-columns:1fr;gap:14px}
   .sidebar{position:static}
-  .side-label,.side-bottom{display:none}
-  .nav{display:flex;overflow:auto;padding-bottom:3px}
-  .nav button{width:auto;white-space:nowrap;padding:9px 11px}
-  .assets-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .side-label{display:none}
+  .nav{display:flex;overflow:auto;padding-bottom:2px}
+  .nav button{width:auto;white-space:nowrap;padding:8px 10px}
+  .hero h1{white-space:normal}
+  .assets-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
 }
 @media(max-width:560px){
   .app{padding:12px}
-  .topbar{padding-bottom:15px}
+  .topbar{padding-bottom:14px}
   .brand-name{font-size:13px}
-  .layout{padding-top:15px}
-  .hero{padding:20px 18px;border-radius:16px}
-  .hero:after{right:10px;font-size:160px}
+  .layout{padding-top:14px}
+  .hero{padding:18px 16px;border-radius:14px}
+  .hero:after{right:8px;font-size:150px}
   .grid{grid-template-columns:1fr}
-  .section-head h2{font-size:17px}
-  .event{grid-template-columns:52px minmax(0,1fr) auto;gap:7px;padding:10px}
+  .section-head h2{font-size:16px}
+  .event{grid-template-columns:50px minmax(0,1fr) auto;gap:6px;padding:9px}
   .event-type{display:none}
-  .assets-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .assets-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}
 }
 </style>
 </head>
@@ -138,31 +135,28 @@ button{cursor:pointer}
       <div class="brand-mark">i.</div>
       <div class="brand-name">INJECTUM</div>
     </div>
-    <div class="top-right">
-      <span class="today" id="today"></span>
-    </div>
+    <span class="today" id="today"></span>
   </header>
   <div class="layout">
     <aside class="sidebar">
       <div class="side-label">WORKSPACE</div>
       <nav class="nav">
-        <button class="active" data-tab="notes"><span class="nav-icon">⌁</span> NOTES · Заметки</button>
-        <button data-tab="plans"><span class="nav-icon">↗</span> PLANS · Планы</button>
-        <button data-tab="events"><span class="nav-icon">◷</span> EVENTS · События</button>
-        <button data-tab="assets"><span class="nav-icon">▦</span> ASSETS · Имущество</button>
+        <button class="active" data-tab="notes"><span class="nav-icon">⌁</span> Заметки</button>
+        <button data-tab="plans"><span class="nav-icon">↗</span> Планы</button>
+        <button data-tab="events"><span class="nav-icon">◷</span> События</button>
+        <button data-tab="assets"><span class="nav-icon">▦</span> Имущество</button>
       </nav>
-      <div class="side-bottom">Одобрено кокосом 🥥</div>
     </aside>
     <main class="content">
       <section class="hero">
         <div class="hero-top" id="greeting">Добрый день, Дмитрий</div>
-        <h1>Structure creates<br>freedom.</h1>
+        <h1>Structure creates freedom.</h1>
         <p>Личное пространство. Мысли, планы, события и имущество в единой системе.</p>
-        <div class="hero-foot"><span>26</span></div>
       </section>
       <section id="view"></section>
       <footer class="footer">
         <span>INJECTUM © 2026</span>
+        <span class="easter" title="">одобрено кокосом 🥥</span>
         <span>ENGINEERED WITH INTENTION</span>
       </footer>
     </main>
@@ -223,9 +217,9 @@ function render(){
   let v=$("#view"),html="";
   if(active==="notes"||active==="plans"){
     let arr=data[active].map((x,i)=>({x,i})).filter(o=>o.x.toLowerCase().includes(search.toLowerCase()));
-    html=heading(active.toUpperCase(),active==="notes"?"Заметки":"Планы",active==="notes"?"Мысли, текущие задачи и идеи.":"Долгосрочные цели и то, к чему предстоит прийти.")+
-    `<div class="toolbar"><input class="search" id="search" placeholder="Поиск по записям..." value="${esc(search)}"></div>`+
-    (arr.length?`<div class="grid">${arr.map(o=>`<article class="entry"><div><div class="entry-index">${String(o.i+1).padStart(2,"0")} / ${active.toUpperCase()}</div><div class="entry-title">${esc(o.x)}</div></div>${tools(active,o.i)}</article>`).join("")}</div>`:'<div class="empty">Записей пока нет.</div>');
+    html=heading(active==="notes"?"NOTES":"PLANS",active==="notes"?"Заметки":"Планы",active==="notes"?"Мысли, текущие задачи и идеи.":"Долгосрочные цели и то, к чему предстоит прийти.")+
+    `<div class="toolbar"><input class="search" id="search" placeholder="Поиск..." value="${esc(search)}"></div>`+
+    (arr.length?`<div class="grid">${arr.map(o=>`<article class="entry"><div><div class="entry-index">${String(o.i+1).padStart(2,"0")}</div><div class="entry-title">${esc(o.x)}</div></div>${tools(active,o.i)}</article>`).join("")}</div>`:'<div class="empty">Записей пока нет.</div>');
   }
   if(active==="events"){
     let arr=data.events.map((x,i)=>({...x,i})).filter(x=>(x.name+" "+x.type+" "+x.date).toLowerCase().includes(search.toLowerCase())).sort((a,b)=>a.date.slice(5).localeCompare(b.date.slice(5)));
@@ -235,26 +229,26 @@ function render(){
   }
   if(active==="assets"){
     let arr=data.assets.map((x,i)=>({...x,i})).filter(x=>x.name.toLowerCase().includes(search.toLowerCase())&&(assetFilter==="all"||x.status===assetFilter));
-    html=heading("DOCTRINE OF PROPERTY","Доктрина имущества","Личный каталог вещей. Нажми на статус, чтобы изменить состояние.")+
-    `<div class="toolbar"><input class="search" id="search" placeholder="Найти имущество..." value="${esc(search)}"><select class="filter" id="asset-filter"><option value="all">Всё имущество</option><option value="owned">Имеется</option><option value="missing">Необходимо купить</option><option value="unknown">Не отмечено</option></select></div>`+
-    `<div class="assets-grid">${arr.map(x=>`<article class="asset"><div class="asset-top"><div class="asset-name">${esc(x.name)}</div>${tools("assets",x.i)}</div><div class="asset-actions"><button class="status ${x.status}" data-status="${x.i}">${x.status==="owned"?"✓ Имеется":x.status==="missing"?"＋ Купить":"○ Не отмечено"}</button></div></article>`).join("")}</div>`+(arr.length?"":'<div class="empty">Ничего не найдено.</div>');
+    html=heading("PROPERTY","Имущество","Личный каталог. Нажми на статус, чтобы изменить.")+
+    `<div class="toolbar"><input class="search" id="search" placeholder="Найти..." value="${esc(search)}"><select class="filter" id="asset-filter"><option value="all">Всё</option><option value="owned">Имеется</option><option value="missing">Купить</option><option value="unknown">Не отмечено</option></select></div>`+
+    `<div class="assets-grid">${arr.map(x=>`<article class="asset ${x.status}"><div class="asset-name">${esc(x.name)}</div><button class="status ${x.status}" data-status="${x.i}">${x.status==="owned"?"✓":x.status==="missing"?"＋":"○"}</button>${tools("assets",x.i)}</article>`).join("")}</div>`+(arr.length?"":'<div class="empty">Ничего не найдено.</div>');
   }
   v.innerHTML=html;
   let add=$("#add");if(add)add.onclick=()=>openModal();
   let si=$("#search");if(si)si.oninput=e=>{search=e.target.value;let p=search.length;render();$("#search").focus();$("#search").setSelectionRange(p,p)};
   let fi=$("#asset-filter");if(fi){fi.value=assetFilter;fi.onchange=e=>{assetFilter=e.target.value;render()}}
   v.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>openModal(b.dataset.edit,+b.dataset.i));
-  v.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{let t=b.dataset.del,i=+b.dataset.i;if(confirm("Удалить запись?")){data[t].splice(i,1);persist();render()}});
+  v.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{let t=b.dataset.del,i=+b.dataset.i;if(confirm("Удалить?")){data[t].splice(i,1);persist();render()}});
   v.querySelectorAll("[data-status]").forEach(b=>b.onclick=()=>{let x=data.assets[+b.dataset.status];x.status=x.status==="unknown"?"owned":x.status==="owned"?"missing":"unknown";persist();render()});
 }
 function openModal(type=active,index=null){
   editing={type,index};
   let item=index===null?null:data[type][index];
-  $("#modal-title").textContent=index===null?"Новая запись":"Редактировать запись";
+  $("#modal-title").textContent=index===null?"Новая запись":"Редактировать";
   let f="";
-  if(type==="notes"||type==="plans")f=`<div class="field"><label>Текст записи</label><textarea id="f-text" autofocus>${esc(item||"")}</textarea></div>`;
-  if(type==="assets")f=`<div class="field"><label>Название имущества</label><input id="f-name" value="${esc(item?.name||"")}" autofocus></div><div class="field"><label>Состояние</label><select id="f-status"><option value="unknown">Не отмечено</option><option value="owned">Имеется</option><option value="missing">Необходимо купить</option></select></div>`;
-  if(type==="events")f=`<div class="field"><label>Имя / событие</label><input id="f-name" value="${esc(item?.name||"")}"></div><div class="field"><label>Тип события</label><select id="f-type">${["ДР","НГ","8М","14","23","Другое"].map(t=>`<option ${item?.type===t?"selected":""}>${t}</option>`).join("")}</select></div><div class="field"><label>Дата</label><input id="f-date" type="date" value="${esc(item?.date||"")}"></div><div class="hint">Для события «ДР» возраст будет рассчитан автоматически по дате рождения.</div>`;
+  if(type==="notes"||type==="plans")f=`<div class="field"><label>Текст</label><textarea id="f-text" autofocus>${esc(item||"")}</textarea></div>`;
+  if(type==="assets")f=`<div class="field"><label>Название</label><input id="f-name" value="${esc(item?.name||"")}" autofocus></div><div class="field"><label>Состояние</label><select id="f-status"><option value="unknown">Не отмечено</option><option value="owned">Имеется</option><option value="missing">Купить</option></select></div>`;
+  if(type==="events")f=`<div class="field"><label>Имя / событие</label><input id="f-name" value="${esc(item?.name||"")}"></div><div class="field"><label>Тип</label><select id="f-type">${["ДР","НГ","8М","14","23","Другое"].map(t=>`<option ${item?.type===t?"selected":""}>${t}</option>`).join("")}</select></div><div class="field"><label>Дата</label><input id="f-date" type="date" value="${esc(item?.date||"")}"></div><div class="hint">Для «ДР» возраст считается автоматически.</div>`;
   $("#modal-fields").innerHTML=f;
   if(type==="assets"&&item)$("#f-status").value=item.status;
   $("#modal").classList.add("show");
@@ -268,10 +262,10 @@ $("#save").onclick=()=>{
   let {type,index}=editing,item;
   if(type==="notes"||type==="plans"){
     item=$("#f-text").value.trim();
-    if(!item)return alert("Заполни текст записи.");
+    if(!item)return alert("Заполни текст.");
   }else if(type==="assets"){
     let name=$("#f-name").value.trim();
-    if(!name)return alert("Укажи название имущества.");
+    if(!name)return alert("Укажи название.");
     item={name,status:$("#f-status").value};
   }else{
     let name=$("#f-name").value.trim(),date=$("#f-date").value,typeVal=$("#f-type").value;
