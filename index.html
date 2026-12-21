@@ -3,179 +3,297 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f3f1eb">
-<title>INJECTUM — personal system</title>
+<meta name="theme-color" content="#f4f5f7">
+<title>INJECTUM</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
 :root{
- --paper:#f3f1eb;--surface:#fffefa;--ink:#20211e;--muted:#85857d;--line:#e4e1d8;
- --dark:#22231f;--dark2:#2c2d27;--accent:#d9c77d;--accent-soft:#f1ebd2;
- --red:#b65d50;--red-bg:#f8e9e5;--green:#65745d;--green-bg:#e9eee5;
- --shadow:0 12px 34px rgba(32,33,30,.055);--r:18px;
+  --paper:#f4f5f7;
+  --surface:#ffffff;
+  --ink:#1c1d1b;
+  --muted:#8a8b86;
+  --line:#e8e9eb;
+  --dark:#1a1b18;
+  --dark2:#252623;
+  --accent:#7a8570;
+  --accent-soft:#eef0eb;
+  --red:#b65d50;
+  --red-bg:#f8e9e5;
+  --green:#5a6b55;
+  --green-bg:#e8eee6;
+  --shadow:0 10px 28px rgba(28,29,27,.04);
+  --r:16px;
 }
-*{box-sizing:border-box}html{scroll-behavior:smooth}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.55 Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-button,input,textarea,select{font:inherit}button{cursor:pointer}
-.app{max-width:1510px;margin:auto;padding:28px 34px 46px}
-.topbar{display:flex;align-items:center;justify-content:space-between;padding:4px 2px 24px;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:14px}.brand-mark{width:37px;height:37px;background:var(--dark);color:var(--accent);display:grid;place-items:center;border-radius:11px;font:500 17px "DM Mono",monospace}
-.brand-name{font-size:15px;font-weight:800;letter-spacing:.23em}.brand-sub{font:10px "DM Mono",monospace;color:var(--muted);letter-spacing:.16em;margin-top:3px}
-.top-right{display:flex;align-items:center;gap:18px;color:var(--muted);font-size:11px}.today{font:11px "DM Mono",monospace;letter-spacing:.04em}
-.layout{display:grid;grid-template-columns:224px minmax(0,1fr);gap:30px;padding-top:28px}
-.sidebar{align-self:start;position:sticky;top:24px}.side-label{font:10px "DM Mono",monospace;letter-spacing:.16em;color:#a09f95;padding:0 13px 12px}
-.nav{display:grid;gap:5px}.nav button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:#77776f;text-align:left;padding:12px 13px;border-radius:11px;font-weight:600;font-size:12px;transition:.18s}
-.nav button:hover{background:#eae8e0;color:var(--ink)}.nav button.active{background:var(--dark);color:#fffefa;box-shadow:0 5px 15px #20211e18}
-.nav-icon{width:20px;text-align:center;font-size:15px;color:var(--muted)}.nav button.active .nav-icon{color:var(--accent)}
-.side-bottom{margin-top:34px;padding:17px 15px;border:1px solid var(--line);border-radius:14px;color:var(--muted);font-size:11px}
-.side-bottom strong{display:block;color:var(--ink);font-size:11px;letter-spacing:.1em;margin-bottom:6px}
-.content{min-width:0}.hero{background:var(--dark);color:#f8f6ef;border-radius:22px;padding:27px 30px 25px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
-.hero:after{content:"I";position:absolute;right:35px;top:-55px;font:230px/1 "DM Mono",monospace;color:#ffffff08;pointer-events:none}
-.hero-top{font:10px "DM Mono",monospace;color:var(--accent);letter-spacing:.2em;text-transform:uppercase}
-.hero h1{font-size:clamp(25px,3vw,37px);line-height:1.16;letter-spacing:-.055em;font-weight:600;margin:12px 0 8px;max-width:650px}
-.hero p{margin:0;color:#b9b9ae;font-size:12px;max-width:520px}
-.hero-foot{display:flex;align-items:center;justify-content:space-between;margin-top:25px;padding-top:15px;border-top:1px solid #ffffff20;color:#a9aa9f;font:10px "DM Mono",monospace;letter-spacing:.1em}
-.hero-foot span:last-child{color:var(--accent)}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:17px 0 27px}
-.stat{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:15px 17px;box-shadow:0 4px 15px #20211e05}
-.stat-label{font:9px "DM Mono",monospace;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
-.stat-value{font-size:25px;font-weight:600;letter-spacing:-.06em;margin-top:5px}.stat-note{font-size:10px;color:var(--muted);margin-top:1px}
-.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:27px 0 15px}
-.kicker{font:10px "DM Mono",monospace;color:#a49c7a;letter-spacing:.18em;text-transform:uppercase}
-.section-head h2{font-size:21px;letter-spacing:-.045em;margin:4px 0 2px;font-weight:700}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.app{max-width:1480px;margin:auto;padding:26px 32px 44px}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 22px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:13px}
+.brand-mark{width:36px;height:36px;background:var(--dark);color:#c5cfc0;display:grid;place-items:center;border-radius:10px;font:500 16px "DM Mono",monospace}
+.brand-name{font-size:15px;font-weight:800;letter-spacing:.22em}
+.top-right{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:11px}
+.today{font:11px "DM Mono",monospace;letter-spacing:.04em}
+.layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:28px;padding-top:26px}
+.sidebar{align-self:start;position:sticky;top:22px}
+.side-label{font:10px "DM Mono",monospace;letter-spacing:.15em;color:#9a9b95;padding:0 12px 11px}
+.nav{display:grid;gap:4px}
+.nav button{display:flex;align-items:center;gap:11px;width:100%;border:0;background:transparent;color:#6e6f69;text-align:left;padding:11px 12px;border-radius:10px;font-weight:600;font-size:12px;transition:.16s}
+.nav button:hover{background:#eceeef;color:var(--ink)}
+.nav button.active{background:var(--dark);color:#f7f8f6;box-shadow:0 4px 14px #1a1b1820}
+.nav-icon{width:18px;text-align:center;font-size:14px;color:var(--muted)}
+.nav button.active .nav-icon{color:#b8c2b0}
+.side-bottom{margin-top:32px;padding:15px 14px;border:1px solid var(--line);border-radius:13px;color:var(--muted);font-size:11px;line-height:1.5}
+.content{min-width:0}
+.hero{background:var(--dark);color:#f4f5f2;border-radius:20px;padding:26px 28px 22px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero:after{content:"I";position:absolute;right:32px;top:-48px;font:210px/1 "DM Mono",monospace;color:#ffffff07;pointer-events:none}
+.hero-top{font:10px "DM Mono",monospace;color:#b8c2b0;letter-spacing:.18em;text-transform:uppercase}
+.hero h1{font-size:clamp(24px,2.8vw,34px);line-height:1.18;letter-spacing:-.04em;font-weight:600;margin:11px 0 7px;max-width:620px}
+.hero p{margin:0;color:#a8aaa3;font-size:12px;max-width:480px}
+.hero-foot{display:flex;align-items:center;justify-content:flex-end;margin-top:22px;padding-top:14px;border-top:1px solid #ffffff18;color:#b8c2b0;font:10px "DM Mono",monospace;letter-spacing:.1em}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:24px 0 14px}
+.kicker{font:10px "DM Mono",monospace;color:#8a9085;letter-spacing:.16em;text-transform:uppercase}
+.section-head h2{font-size:20px;letter-spacing:-.04em;margin:3px 0 2px;font-weight:700}
 .section-head p{font-size:11px;color:var(--muted);margin:0}
-.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:10px 14px;font-size:11px;font-weight:700;transition:.18s}
-.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}.btn.primary{background:var(--dark);color:#fffefa;border-color:var(--dark)}.btn.primary em{color:var(--accent);font-style:normal}
-.toolbar{display:flex;align-items:center;gap:9px;margin:0 0 14px}.search,.filter{height:39px;border:1px solid var(--line);background:#fffefa;border-radius:10px;padding:0 12px;color:var(--ink);outline:none;font-size:11px}
-.search{width:min(100%,340px)}.search:focus,.filter:focus,.field input:focus,.field textarea:focus,.field select:focus{border-color:#b7a765;box-shadow:0 0 0 3px #d9c77d25}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.entry{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;transition:.18s}
-.entry:hover{border-color:#d1c9ad;transform:translateY(-1px);box-shadow:var(--shadow)}
-.entry-title{font-size:12px;font-weight:600;line-height:1.5;overflow-wrap:anywhere}.entry-index{font:9px "DM Mono",monospace;color:#b0aa96;margin-bottom:5px}
-.tools{display:flex;gap:3px;flex-shrink:0}.iconbtn{width:29px;height:29px;border:0;border-radius:8px;background:transparent;color:#9a9a91;font-size:14px}.iconbtn:hover{background:#efede5;color:var(--ink)}
-.events{display:grid;gap:8px}.event{display:grid;grid-template-columns:70px minmax(0,1fr) 65px 72px auto;gap:13px;align-items:center;padding:12px 15px;background:var(--surface);border:1px solid var(--line);border-radius:13px}
-.event-date{font:11px "DM Mono",monospace;color:#82764b}.event-name{font-weight:700;font-size:12px}.event-type{font:9px "DM Mono",monospace;letter-spacing:.08em;color:#77776f;background:#f0eee7;border-radius:6px;padding:5px 7px;text-align:center}
-.event-age{font:10px "DM Mono",monospace;color:var(--muted);text-align:right}.event-age b{color:var(--ink);font-size:13px;font-weight:500}.event-tools{display:flex;gap:2px}
-.assets-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.asset{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:13px 13px 11px;min-width:0;transition:.18s}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:9px;padding:9px 13px;font-size:11px;font-weight:700;transition:.16s}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.btn.primary{background:var(--dark);color:#f7f8f6;border-color:var(--dark)}
+.btn.primary em{color:#b8c2b0;font-style:normal}
+.toolbar{display:flex;align-items:center;gap:8px;margin:0 0 13px}
+.search,.filter{height:38px;border:1px solid var(--line);background:#fff;border-radius:9px;padding:0 12px;color:var(--ink);outline:none;font-size:11px}
+.search{width:min(100%,320px)}
+.search:focus,.filter:focus,.field input:focus,.field textarea:focus,.field select:focus{border-color:#9aa58f;box-shadow:0 0 0 3px #7a857018}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.entry{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:14px 15px;display:flex;align-items:center;justify-content:space-between;gap:11px;min-width:0;transition:.16s}
+.entry:hover{border-color:#d4d6d9;transform:translateY(-1px);box-shadow:var(--shadow)}
+.entry-title{font-size:12px;font-weight:600;line-height:1.45;overflow-wrap:anywhere}
+.entry-index{font:9px "DM Mono",monospace;color:#a0a29a;margin-bottom:4px}
+.tools{display:flex;gap:2px;flex-shrink:0}
+.iconbtn{width:28px;height:28px;border:0;border-radius:7px;background:transparent;color:#91938c;font-size:13px}
+.iconbtn:hover{background:#eef0ef;color:var(--ink)}
+.events{display:grid;gap:7px}
+.event{display:grid;grid-template-columns:68px minmax(0,1fr) 62px 68px auto;gap:12px;align-items:center;padding:11px 14px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.event-date{font:11px "DM Mono",monospace;color:#6d7568}
+.event-name{font-weight:700;font-size:12px}
+.event-type{font:9px "DM Mono",monospace;letter-spacing:.07em;color:#6e6f69;background:#f0f1f2;border-radius:5px;padding:4px 6px;text-align:center}
+.event-age{font:10px "DM Mono",monospace;color:var(--muted);text-align:right}
+.event-age b{color:var(--ink);font-size:13px;font-weight:500}
+.event-tools{display:flex;gap:2px}
+.assets-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.asset{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 12px 10px;min-width:0;transition:.16s}
 .asset:hover{box-shadow:var(--shadow);transform:translateY(-1px)}
-.asset-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.asset-name{font-size:11px;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
-.status{margin-top:12px;border:0;border-radius:7px;padding:5px 8px;font:9px "DM Mono",monospace;letter-spacing:.04em}
-.status.owned{background:var(--green-bg);color:var(--green)}.status.missing{background:var(--red-bg);color:var(--red)}.status.unknown{background:#efeee9;color:#85857d}
-.asset-actions{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
-.asset .tools{opacity:.35}.asset:hover .tools{opacity:1}
-.empty{padding:38px 20px;text-align:center;color:var(--muted);border:1px dashed #d8d5ca;border-radius:14px;font-size:12px}
-.footer{display:flex;justify-content:space-between;gap:12px;margin-top:42px;padding:17px 2px 0;border-top:1px solid var(--line);color:#a09f95;font:9px "DM Mono",monospace;letter-spacing:.13em}
-.modal-back{position:fixed;inset:0;background:#17181375;backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal-back.show{display:flex}
-.modal{width:min(100%,450px);background:var(--surface);border-radius:19px;padding:23px;box-shadow:0 25px 80px #0003}
-.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.modal h3{margin:0;font-size:18px;letter-spacing:-.04em}.close{border:0;background:#f0eee7;width:30px;height:30px;border-radius:9px;color:#777}
-.field{margin:13px 0}.field label{display:block;font:10px "DM Mono",monospace;color:var(--muted);letter-spacing:.1em;margin-bottom:7px;text-transform:uppercase}
-.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:#fffefa;color:var(--ink);outline:none;font-size:12px}
-.field textarea{min-height:100px;resize:vertical}.hint{font-size:10px;color:var(--muted);line-height:1.5;margin-top:8px}
-.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
-@media(max-width:900px){.app{padding:20px}.layout{grid-template-columns:1fr;gap:18px}.sidebar{position:static}.side-label,.side-bottom{display:none}.nav{display:flex;overflow:auto;padding-bottom:4px}.nav button{width:auto;white-space:nowrap;padding:10px 12px}.stats{grid-template-columns:repeat(2,1fr)}.assets-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.app{padding:14px}.topbar{padding-bottom:17px}.top-right{font-size:10px}.brand-name{font-size:13px}.layout{padding-top:17px}.hero{padding:22px 20px;border-radius:17px}.hero:after{right:12px;font-size:170px}.hero-foot{font-size:8px}.stats{gap:8px;margin-bottom:22px}.stat{padding:12px}.stat-value{font-size:22px}.grid{grid-template-columns:1fr}.section-head{align-items:center}.section-head h2{font-size:18px}.section-head p{max-width:230px}.btn{padding:9px 10px}.event{grid-template-columns:55px minmax(0,1fr) 45px auto;gap:8px;padding:11px}.event-type{display:none}.event-age{font-size:9px}.assets-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.asset{padding:11px}.footer{font-size:8px}}
+.asset-top{display:flex;justify-content:space-between;align-items:flex-start;gap:7px}
+.asset-name{font-size:11px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.status{margin-top:11px;border:0;border-radius:6px;padding:5px 8px;font:9px "DM Mono",monospace;letter-spacing:.03em}
+.status.owned{background:var(--green-bg);color:var(--green)}
+.status.missing{background:var(--red-bg);color:var(--red)}
+.status.unknown{background:#f1f2f3;color:#85878a}
+.asset-actions{display:flex;justify-content:space-between;align-items:center;margin-top:7px}
+.asset .tools{opacity:.3}
+.asset:hover .tools{opacity:1}
+.empty{padding:36px 18px;text-align:center;color:var(--muted);border:1px dashed #d6d8db;border-radius:13px;font-size:12px}
+.footer{display:flex;justify-content:space-between;gap:12px;margin-top:40px;padding:16px 2px 0;border-top:1px solid var(--line);color:#9a9b95;font:9px "DM Mono",monospace;letter-spacing:.12em}
+.modal-back{position:fixed;inset:0;background:#14151470;backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+.modal-back.show{display:flex}
+.modal{width:min(100%,430px);background:var(--surface);border-radius:18px;padding:22px;box-shadow:0 22px 70px #00000030}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.modal h3{margin:0;font-size:17px;letter-spacing:-.03em}
+.close{border:0;background:#f0f1f2;width:29px;height:29px;border-radius:8px;color:#6e6f69}
+.field{margin:12px 0}
+.field label{display:block;font:10px "DM Mono",monospace;color:var(--muted);letter-spacing:.09em;margin-bottom:6px;text-transform:uppercase}
+.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 11px;background:#fff;color:var(--ink);outline:none;font-size:12px}
+.field textarea{min-height:96px;resize:vertical}
+.hint{font-size:10px;color:var(--muted);line-height:1.45;margin-top:7px}
+.modal-actions{display:flex;justify-content:flex-end;gap:7px;margin-top:18px}
+@media(max-width:900px){
+  .app{padding:18px}
+  .layout{grid-template-columns:1fr;gap:16px}
+  .sidebar{position:static}
+  .side-label,.side-bottom{display:none}
+  .nav{display:flex;overflow:auto;padding-bottom:3px}
+  .nav button{width:auto;white-space:nowrap;padding:9px 11px}
+  .assets-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+  .app{padding:12px}
+  .topbar{padding-bottom:15px}
+  .brand-name{font-size:13px}
+  .layout{padding-top:15px}
+  .hero{padding:20px 18px;border-radius:16px}
+  .hero:after{right:10px;font-size:160px}
+  .grid{grid-template-columns:1fr}
+  .section-head h2{font-size:17px}
+  .event{grid-template-columns:52px minmax(0,1fr) auto;gap:7px;padding:10px}
+  .event-type{display:none}
+  .assets-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+}
 </style>
 </head>
 <body>
 <div class="app">
- <header class="topbar">
-  <div class="brand"><div class="brand-mark">i.</div><div><div class="brand-name">INJECTUM</div><div class="brand-sub">PERSONAL SYSTEM / 2026</div></div></div>
-  <div class="top-right"><span class="today" id="today"></span><span>● LOCAL</span></div>
- </header>
- <div class="layout">
-  <aside class="sidebar">
-   <div class="side-label">WORKSPACE</div>
-   <nav class="nav">
-    <button class="active" data-tab="notes"><span class="nav-icon">⌁</span> Notes</button>
-    <button data-tab="plans"><span class="nav-icon">↗</span> Plans</button>
-    <button data-tab="events"><span class="nav-icon">◷</span> Events</button>
-    <button data-tab="assets"><span class="nav-icon">▦</span> Doctrine of property</button>
-   </nav>
-   <div class="side-bottom"><strong>ENGINEERING LIFE</strong>Structure creates freedom.<br><br><span style="color:#aaa58f">Одобрено кокосом 🥥</span></div>
-  </aside>
-  <main class="content">
-   <section class="hero">
-    <div class="hero-top">Personal operating system</div>
-    <h1>Structure creates<br>freedom.</h1>
-    <p>Личное пространство для мыслей, целей, важных дат и имущества. Всё необходимое — в одной системе.</p>
-    <div class="hero-foot"><span>INJECTUM / PRIVATE EDITION</span><span>EST. 2026</span></div>
-   </section>
-   <section class="stats" id="stats"></section>
-   <section id="view"></section>
-   <footer class="footer"><span>INJECTUM © 2026</span><span>ENGINEERED WITH INTENTION</span></footer>
-  </main>
- </div>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">i.</div>
+      <div class="brand-name">INJECTUM</div>
+    </div>
+    <div class="top-right">
+      <span class="today" id="today"></span>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav">
+        <button class="active" data-tab="notes"><span class="nav-icon">⌁</span> NOTES · Заметки</button>
+        <button data-tab="plans"><span class="nav-icon">↗</span> PLANS · Планы</button>
+        <button data-tab="events"><span class="nav-icon">◷</span> EVENTS · События</button>
+        <button data-tab="assets"><span class="nav-icon">▦</span> ASSETS · Имущество</button>
+      </nav>
+      <div class="side-bottom">Одобрено кокосом 🥥</div>
+    </aside>
+    <main class="content">
+      <section class="hero">
+        <div class="hero-top" id="greeting">Добрый день, Дмитрий</div>
+        <h1>Structure creates<br>freedom.</h1>
+        <p>Личное пространство. Мысли, планы, события и имущество в единой системе.</p>
+        <div class="hero-foot"><span>26</span></div>
+      </section>
+      <section id="view"></section>
+      <footer class="footer">
+        <span>INJECTUM © 2026</span>
+        <span>ENGINEERED WITH INTENTION</span>
+      </footer>
+    </main>
+  </div>
 </div>
-<div class="modal-back" id="modal"><div class="modal">
- <div class="modal-head"><h3 id="modal-title">Новая запись</h3><button class="close" id="close">×</button></div>
- <div id="modal-fields"></div><div class="modal-actions"><button class="btn" id="cancel">Отмена</button><button class="btn primary" id="save"><em>Сохранить</em></button></div>
-</div></div>
+<div class="modal-back" id="modal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="modal-title">Новая запись</h3>
+      <button class="close" id="close">×</button>
+    </div>
+    <div id="modal-fields"></div>
+    <div class="modal-actions">
+      <button class="btn" id="cancel">Отмена</button>
+      <button class="btn primary" id="save"><em>Сохранить</em></button>
+    </div>
+  </div>
+</div>
 <script>
 const initial={
- notes:["Трудоустроиться в РЖД","Переезд в новую квартиру в феврале","Оптимизация работы через ИИ","Поменять аккумулятор на телефоне","Попробовать сделать сайт"],
- plans:["Отработать целевой договор в РЖД","Купить машину весной 2027","Ипотека в дальнейшей перспективе","Купить 3D-принтер за 60000"],
- events:[
- {name:"Марий",type:"НГ",date:"2000-01-01"},{name:"Ольга",type:"НГ",date:"2000-01-01"},{name:"Артем",type:"НГ",date:"2000-01-01"},{name:"Денис",type:"НГ",date:"2000-01-01"},{name:"Влад-р",type:"НГ",date:"2000-01-01"},{name:"Юлия",type:"НГ",date:"2000-01-01"},
- {name:"Мария",type:"ДР",date:"1979-01-22"},{name:"Ольга",type:"14",date:"2000-02-14"},{name:"Влад-р",type:"23",date:"2000-02-23"},{name:"Денис",type:"23",date:"2000-02-23"},{name:"Артем",type:"23",date:"2000-02-23"},{name:"Ольга",type:"ДР",date:"2003-03-01"},{name:"Ольга",type:"8М",date:"2000-03-08"},{name:"Мария",type:"8М",date:"2000-03-08"},{name:"Юлия",type:"8М",date:"2000-03-08"},{name:"Артем",type:"ДР",date:"2014-06-10"},{name:"Денис",type:"ДР",date:"1976-09-23"},{name:"Артем П",type:"ДР",date:"1990-10-10"},{name:"Влад-р",type:"ДР",date:"1977-10-27"},{name:"Юлия",type:"ДР",date:"1983-11-26"},{name:"Евгений",type:"ДР",date:"1979-12-26"}
- ],
- assets:["Фен","Часы","Утюг","Кейс","Икона","Плита","Насос","Книга","Одежда","Машина","Посуда","Чайник","Бритва","Мебель","SOS box","Блендер","Принтер","Пылесос","Картина","Награды","Монитор","Квартира","Проектор","Документы","Телевизор","Кофемашина","Инструменты","Вентилятор","JBL Flip 5","Apple iMac","Apple Watch","Холодильник","JBL Boombox","Apple iPhone","Apple AirTag","Отпариватель","Apple MacBook","PlayStation 4","Робот-пылесос","Яндекс Станция","Электросамокат","Стиральная машина","Альбом фотографий","Apple Magic Mouse","Очиститель воздуха","Камера видеонаблюдения","3D-принтер"].map(name=>({name,status:"unknown"}))
+  notes:["Трудоустроиться в РЖД","Переезд в новую квартиру в феврале","Оптимизация работы через ИИ","Поменять аккумулятор на телефоне","Попробовать сделать сайт"],
+  plans:["Отработать целевой договор в РЖД","Купить машину весной 2027","Ипотека в дальнейшей перспективе","Купить 3D-принтер за 60000"],
+  events:[
+    {name:"Марий",type:"НГ",date:"2000-01-01"},{name:"Ольга",type:"НГ",date:"2000-01-01"},{name:"Артем",type:"НГ",date:"2000-01-01"},{name:"Денис",type:"НГ",date:"2000-01-01"},{name:"Влад-р",type:"НГ",date:"2000-01-01"},{name:"Юлия",type:"НГ",date:"2000-01-01"},
+    {name:"Мария",type:"ДР",date:"1979-01-22"},{name:"Ольга",type:"14",date:"2000-02-14"},{name:"Влад-р",type:"23",date:"2000-02-23"},{name:"Денис",type:"23",date:"2000-02-23"},{name:"Артем",type:"23",date:"2000-02-23"},{name:"Ольга",type:"ДР",date:"2003-03-01"},{name:"Ольга",type:"8М",date:"2000-03-08"},{name:"Мария",type:"8М",date:"2000-03-08"},{name:"Юлия",type:"8М",date:"2000-03-08"},{name:"Артем",type:"ДР",date:"2014-06-10"},{name:"Денис",type:"ДР",date:"1976-09-23"},{name:"Артем П",type:"ДР",date:"1990-10-10"},{name:"Влад-р",type:"ДР",date:"1977-10-27"},{name:"Юлия",type:"ДР",date:"1983-11-26"},{name:"Евгений",type:"ДР",date:"1979-12-26"}
+  ],
+  assets:["Фен","Часы","Утюг","Кейс","Икона","Плита","Насос","Книга","Одежда","Машина","Посуда","Чайник","Бритва","Мебель","SOS box","Блендер","Принтер","Пылесос","Картина","Награды","Монитор","Квартира","Проектор","Документы","Телевизор","Кофемашина","Инструменты","Вентилятор","JBL Flip 5","Apple iMac","Apple Watch","Холодильник","JBL Boombox","Apple iPhone","Apple AirTag","Отпариватель","Apple MacBook","PlayStation 4","Робот-пылесос","Яндекс Станция","Электросамокат","Стиральная машина","Альбом фотографий","Apple Magic Mouse","Очиститель воздуха","Камера видеонаблюдения","3D-принтер"].map(name=>({name,status:"unknown"}))
 };
-let data;try{const saved=localStorage.getItem("injectum-data");data=saved?JSON.parse(saved):structuredClone(initial);if(!data.assets)data.assets=structuredClone(initial.assets)}catch(e){data=structuredClone(initial)}
+let data;
+try{
+  const saved=localStorage.getItem("injectum-data");
+  data=saved?JSON.parse(saved):structuredClone(initial);
+  if(!data.assets)data.assets=structuredClone(initial.assets);
+}catch(e){data=structuredClone(initial)}
 let active="notes",editing=null,search="",assetFilter="all";
-const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function persist(){localStorage.setItem("injectum-data",JSON.stringify(data))}
-function age(date){let d=new Date(date+"T12:00:00"),n=new Date();let a=n.getFullYear()-d.getFullYear();if(n.getMonth()<d.getMonth()||(n.getMonth()===d.getMonth()&&n.getDate()<d.getDate()))a--;return a}
-function fmt(date){if(!date)return "";let d=new Date(date+"T12:00:00");return d.toLocaleDateString("ru-RU",{day:"2-digit",month:"short"}).replace(".","")}
-function stat(label,value,note){return `<div class="stat"><div class="stat-label">${label}</div><div class="stat-value">${value}</div><div class="stat-note">${note}</div></div>`}
-function renderStats(){let owned=data.assets.filter(x=>x.status==="owned").length,missing=data.assets.filter(x=>x.status==="missing").length;$("#stats").innerHTML=stat("NOTES",data.notes.length,"Текущие записи")+stat("PLANS",data.plans.length,"Цели и покупки")+stat("EVENTS",data.events.length,"Важные даты")+stat("PROPERTY",owned+" / "+missing,"Имеется / приобрести")}
-function heading(k,title,desc,add=true){return `<div class="section-head"><div><div class="kicker">${k}</div><h2>${title}</h2><p>${desc}</p></div>${add?'<button class="btn primary" id="add">＋ Добавить</button>':""}</div>`}
-function tools(type,i){return `<div class="tools"><button class="iconbtn" data-edit="${type}" data-i="${i}" title="Изменить">↗</button><button class="iconbtn" data-del="${type}" data-i="${i}" title="Удалить">×</button></div>`}
+function age(date){
+  let d=new Date(date+"T12:00:00"),n=new Date();
+  let a=n.getFullYear()-d.getFullYear();
+  if(n.getMonth()<d.getMonth()||(n.getMonth()===d.getMonth()&&n.getDate()<d.getDate()))a--;
+  return a;
+}
+function fmt(date){
+  if(!date)return "";
+  let d=new Date(date+"T12:00:00");
+  return d.toLocaleDateString("ru-RU",{day:"2-digit",month:"short"}).replace(".","");
+}
+function heading(k,title,desc,add=true){
+  return `<div class="section-head"><div><div class="kicker">${k}</div><h2>${title}</h2><p>${desc}</p></div>${add?'<button class="btn primary" id="add">＋ Добавить</button>':""}</div>`;
+}
+function tools(type,i){
+  return `<div class="tools"><button class="iconbtn" data-edit="${type}" data-i="${i}" title="Изменить">↗</button><button class="iconbtn" data-del="${type}" data-i="${i}" title="Удалить">×</button></div>`;
+}
 function render(){
- renderStats();document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===active));
- let v=$("#view"),html="";
- if(active==="notes"||active==="plans"){
-  let arr=data[active].map((x,i)=>({x,i})).filter(o=>o.x.toLowerCase().includes(search.toLowerCase()));
-  html=heading(active.toUpperCase(),active==="notes"?"Заметки":"Планы",active==="notes"?"Мысли, текущие задачи и идеи.":"Долгосрочные цели и то, к чему предстоит прийти.")+
-  `<div class="toolbar"><input class="search" id="search" placeholder="Поиск по записям..." value="${esc(search)}"></div>`+
-  (arr.length?`<div class="grid">${arr.map(o=>`<article class="entry"><div><div class="entry-index">${String(o.i+1).padStart(2,"0")} / ${active.toUpperCase()}</div><div class="entry-title">${esc(o.x)}</div></div>${tools(active,o.i)}</article>`).join("")}</div>`:'<div class="empty">Записей пока нет.</div>');
- }
- if(active==="events"){
-  let arr=data.events.map((x,i)=>({...x,i})).filter(x=>(x.name+" "+x.type+" "+x.date).toLowerCase().includes(search.toLowerCase())).sort((a,b)=>a.date.slice(5).localeCompare(b.date.slice(5)));
-  html=heading("CALENDAR","События","Дни рождения, семейные даты и памятные события.")+
-  `<div class="toolbar"><input class="search" id="search" placeholder="Поиск по событиям..." value="${esc(search)}"></div>`+
-  (arr.length?`<div class="events">${arr.map(x=>`<div class="event"><div class="event-date">${fmt(x.date)}</div><div class="event-name">${esc(x.name)}</div><div class="event-type">${esc(x.type)}</div><div class="event-age">${x.type==="ДР"?`<b>${age(x.date)}</b> лет`:""}</div><div class="event-tools">${tools("events",x.i)}</div></div>`).join("")}</div>`:'<div class="empty">Событий не найдено.</div>');
- }
- if(active==="assets"){
-  let arr=data.assets.map((x,i)=>({...x,i})).filter(x=>x.name.toLowerCase().includes(search.toLowerCase())&&(assetFilter==="all"||x.status===assetFilter));
-  html=heading("DOCTRINE OF PROPERTY","Доктрина имущества","Личный каталог вещей. Нажми на статус, чтобы изменить состояние.")+
-  `<div class="toolbar"><input class="search" id="search" placeholder="Найти имущество..." value="${esc(search)}"><select class="filter" id="asset-filter"><option value="all">Всё имущество</option><option value="owned">Имеется</option><option value="missing">Необходимо купить</option><option value="unknown">Не отмечено</option></select></div>`+
-  `<div class="assets-grid">${arr.map(x=>`<article class="asset"><div class="asset-top"><div class="asset-name">${esc(x.name)}</div>${tools("assets",x.i)}</div><div class="asset-actions"><button class="status ${x.status}" data-status="${x.i}">${x.status==="owned"?"✓ Имеется":x.status==="missing"?"＋ Купить":"○ Не отмечено"}</button></div></article>`).join("")}</div>`+(arr.length?"":'<div class="empty">Ничего не найдено.</div>');
- }
- v.innerHTML=html;
- let add=$("#add");if(add)add.onclick=()=>openModal();
- let si=$("#search");if(si)si.oninput=e=>{search=e.target.value;let p=search.length;render();$("#search").focus();$("#search").setSelectionRange(p,p)};
- let fi=$("#asset-filter");if(fi){fi.value=assetFilter;fi.onchange=e=>{assetFilter=e.target.value;render()}}
- v.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>openModal(b.dataset.edit,+b.dataset.i));
- v.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{let t=b.dataset.del,i=+b.dataset.i;if(confirm("Удалить запись?")){data[t].splice(i,1);persist();render()}});
- v.querySelectorAll("[data-status]").forEach(b=>b.onclick=()=>{let x=data.assets[+b.dataset.status];x.status=x.status==="unknown"?"owned":x.status==="owned"?"missing":"unknown";persist();render()});
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===active));
+  let v=$("#view"),html="";
+  if(active==="notes"||active==="plans"){
+    let arr=data[active].map((x,i)=>({x,i})).filter(o=>o.x.toLowerCase().includes(search.toLowerCase()));
+    html=heading(active.toUpperCase(),active==="notes"?"Заметки":"Планы",active==="notes"?"Мысли, текущие задачи и идеи.":"Долгосрочные цели и то, к чему предстоит прийти.")+
+    `<div class="toolbar"><input class="search" id="search" placeholder="Поиск по записям..." value="${esc(search)}"></div>`+
+    (arr.length?`<div class="grid">${arr.map(o=>`<article class="entry"><div><div class="entry-index">${String(o.i+1).padStart(2,"0")} / ${active.toUpperCase()}</div><div class="entry-title">${esc(o.x)}</div></div>${tools(active,o.i)}</article>`).join("")}</div>`:'<div class="empty">Записей пока нет.</div>');
+  }
+  if(active==="events"){
+    let arr=data.events.map((x,i)=>({...x,i})).filter(x=>(x.name+" "+x.type+" "+x.date).toLowerCase().includes(search.toLowerCase())).sort((a,b)=>a.date.slice(5).localeCompare(b.date.slice(5)));
+    html=heading("CALENDAR","События","Дни рождения, семейные даты и памятные события.")+
+    `<div class="toolbar"><input class="search" id="search" placeholder="Поиск по событиям..." value="${esc(search)}"></div>`+
+    (arr.length?`<div class="events">${arr.map(x=>`<div class="event"><div class="event-date">${fmt(x.date)}</div><div class="event-name">${esc(x.name)}</div><div class="event-type">${esc(x.type)}</div><div class="event-age">${x.type==="ДР"?`<b>${age(x.date)}</b> лет`:""}</div><div class="event-tools">${tools("events",x.i)}</div></div>`).join("")}</div>`:'<div class="empty">Событий не найдено.</div>');
+  }
+  if(active==="assets"){
+    let arr=data.assets.map((x,i)=>({...x,i})).filter(x=>x.name.toLowerCase().includes(search.toLowerCase())&&(assetFilter==="all"||x.status===assetFilter));
+    html=heading("DOCTRINE OF PROPERTY","Доктрина имущества","Личный каталог вещей. Нажми на статус, чтобы изменить состояние.")+
+    `<div class="toolbar"><input class="search" id="search" placeholder="Найти имущество..." value="${esc(search)}"><select class="filter" id="asset-filter"><option value="all">Всё имущество</option><option value="owned">Имеется</option><option value="missing">Необходимо купить</option><option value="unknown">Не отмечено</option></select></div>`+
+    `<div class="assets-grid">${arr.map(x=>`<article class="asset"><div class="asset-top"><div class="asset-name">${esc(x.name)}</div>${tools("assets",x.i)}</div><div class="asset-actions"><button class="status ${x.status}" data-status="${x.i}">${x.status==="owned"?"✓ Имеется":x.status==="missing"?"＋ Купить":"○ Не отмечено"}</button></div></article>`).join("")}</div>`+(arr.length?"":'<div class="empty">Ничего не найдено.</div>');
+  }
+  v.innerHTML=html;
+  let add=$("#add");if(add)add.onclick=()=>openModal();
+  let si=$("#search");if(si)si.oninput=e=>{search=e.target.value;let p=search.length;render();$("#search").focus();$("#search").setSelectionRange(p,p)};
+  let fi=$("#asset-filter");if(fi){fi.value=assetFilter;fi.onchange=e=>{assetFilter=e.target.value;render()}}
+  v.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>openModal(b.dataset.edit,+b.dataset.i));
+  v.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{let t=b.dataset.del,i=+b.dataset.i;if(confirm("Удалить запись?")){data[t].splice(i,1);persist();render()}});
+  v.querySelectorAll("[data-status]").forEach(b=>b.onclick=()=>{let x=data.assets[+b.dataset.status];x.status=x.status==="unknown"?"owned":x.status==="owned"?"missing":"unknown";persist();render()});
 }
 function openModal(type=active,index=null){
- editing={type,index};let item=index===null?null:data[type][index];$("#modal-title").textContent=index===null?"Новая запись":"Редактировать запись";let f="";
- if(type==="notes"||type==="plans")f=`<div class="field"><label>Текст записи</label><textarea id="f-text" autofocus>${esc(item||"")}</textarea></div>`;
- if(type==="assets")f=`<div class="field"><label>Название имущества</label><input id="f-name" value="${esc(item?.name||"")}" autofocus></div><div class="field"><label>Состояние</label><select id="f-status"><option value="unknown">Не отмечено</option><option value="owned">Имеется</option><option value="missing">Необходимо купить</option></select></div>`;
- if(type==="events")f=`<div class="field"><label>Имя / событие</label><input id="f-name" value="${esc(item?.name||"")}"></div><div class="field"><label>Тип события</label><select id="f-type">${["ДР","НГ","8М","14","23","Другое"].map(t=>`<option ${item?.type===t?"selected":""}>${t}</option>`).join("")}</select></div><div class="field"><label>Дата</label><input id="f-date" type="date" value="${esc(item?.date||"")}"></div><div class="hint">Для события «ДР» возраст будет рассчитан автоматически по дате рождения.</div>`;
- $("#modal-fields").innerHTML=f;if(type==="assets"&&item)$("#f-status").value=item.status;$("#modal").classList.add("show");
+  editing={type,index};
+  let item=index===null?null:data[type][index];
+  $("#modal-title").textContent=index===null?"Новая запись":"Редактировать запись";
+  let f="";
+  if(type==="notes"||type==="plans")f=`<div class="field"><label>Текст записи</label><textarea id="f-text" autofocus>${esc(item||"")}</textarea></div>`;
+  if(type==="assets")f=`<div class="field"><label>Название имущества</label><input id="f-name" value="${esc(item?.name||"")}" autofocus></div><div class="field"><label>Состояние</label><select id="f-status"><option value="unknown">Не отмечено</option><option value="owned">Имеется</option><option value="missing">Необходимо купить</option></select></div>`;
+  if(type==="events")f=`<div class="field"><label>Имя / событие</label><input id="f-name" value="${esc(item?.name||"")}"></div><div class="field"><label>Тип события</label><select id="f-type">${["ДР","НГ","8М","14","23","Другое"].map(t=>`<option ${item?.type===t?"selected":""}>${t}</option>`).join("")}</select></div><div class="field"><label>Дата</label><input id="f-date" type="date" value="${esc(item?.date||"")}"></div><div class="hint">Для события «ДР» возраст будет рассчитан автоматически по дате рождения.</div>`;
+  $("#modal-fields").innerHTML=f;
+  if(type==="assets"&&item)$("#f-status").value=item.status;
+  $("#modal").classList.add("show");
 }
 function closeModal(){$("#modal").classList.remove("show");editing=null}
-$("#cancel").onclick=closeModal;$("#close").onclick=closeModal;$("#modal").onclick=e=>{if(e.target.id==="modal")closeModal()};
-$("#save").onclick=()=>{if(!editing)return;let {type,index}=editing,item;
- if(type==="notes"||type==="plans"){item=$("#f-text").value.trim();if(!item)return alert("Заполни текст записи.") }
- else if(type==="assets"){let name=$("#f-name").value.trim();if(!name)return alert("Укажи название имущества.");item={name,status:$("#f-status").value}}
- else{let name=$("#f-name").value.trim(),date=$("#f-date").value,typeVal=$("#f-type").value;if(!name||!date)return alert("Заполни имя и дату.");item={name,type:typeVal,date}}
- if(index===null)data[type].push(item);else data[type][index]=item;persist();closeModal();render();
+$("#cancel").onclick=closeModal;
+$("#close").onclick=closeModal;
+$("#modal").onclick=e=>{if(e.target.id==="modal")closeModal()};
+$("#save").onclick=()=>{
+  if(!editing)return;
+  let {type,index}=editing,item;
+  if(type==="notes"||type==="plans"){
+    item=$("#f-text").value.trim();
+    if(!item)return alert("Заполни текст записи.");
+  }else if(type==="assets"){
+    let name=$("#f-name").value.trim();
+    if(!name)return alert("Укажи название имущества.");
+    item={name,status:$("#f-status").value};
+  }else{
+    let name=$("#f-name").value.trim(),date=$("#f-date").value,typeVal=$("#f-type").value;
+    if(!name||!date)return alert("Заполни имя и дату.");
+    item={name,type:typeVal,date};
+  }
+  if(index===null)data[type].push(item);
+  else data[type][index]=item;
+  persist();closeModal();render();
 };
 document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{active=b.dataset.tab;search="";render()});
+function setGreeting(){
+  const h=new Date().getHours();
+  let g="Добрый день";
+  if(h<5||h>=23)g="Доброй ночи";
+  else if(h<12)g="Доброе утро";
+  else if(h>=18)g="Добрый вечер";
+  $("#greeting").textContent=g+", Дмитрий";
+}
 $("#today").textContent=new Date().toLocaleDateString("ru-RU",{day:"2-digit",month:"long",year:"numeric"});
+setGreeting();
 render();
 </script>
-</body></html>
+</body>
+</html>
