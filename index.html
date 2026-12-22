@@ -4,133 +4,140 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f7f7f5" id="themeColor">
+<meta name="theme-color" content="#f5f5f2" id="themeColor">
 <title>INJECTUM LITE</title>
 <style>
 :root{
   color-scheme:light;
-  --bg:#f7f7f5;
-  --surface:#fff;
-  --text:#20201e;
-  --muted:#898982;
-  --line:#e6e6e0;
-  --soft:#efefeb;
-  --accent:#242421;
-  --accentText:#fff;
-  --danger:#a34e43;
+  --bg:#f5f5f2;--surface:#fff;--text:#20201e;
+  --muted:#85857e;--line:#e4e4de;--soft:#eeeeea;
+  --accent:#242421;--accentText:#fff;
+  --danger:#a34e43;--sticky:#f5f5f2;
 }
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --bg:#171716;
-  --surface:#20201f;
-  --text:#f1f1ed;
-  --muted:#92928b;
-  --line:#353532;
-  --soft:#292927;
-  --accent:#f1f1ed;
-  --accentText:#171716;
-  --danger:#d58b7e;
+  --bg:#151514;--surface:#20201e;--text:#eeeeea;
+  --muted:#96968e;--line:#363632;--soft:#2a2a27;
+  --accent:#eeeeea;--accentText:#171716;
+  --danger:#e09a8e;--sticky:#151514;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;width:100%;min-height:100%;background:var(--bg)}
-html{overflow-x:hidden}
+html{min-height:100%;background:var(--bg);overflow-x:hidden}
 body{
-  color:var(--text);
+  margin:0;min-height:100vh;background:var(--bg);color:var(--text);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  -webkit-text-size-adjust:100%;
-  text-size-adjust:100%;
-  overflow-x:hidden;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
+  overflow-x:hidden;transition:background .2s,color .2s;
 }
 button,input{font-family:inherit;font-size:16px}
 button{cursor:pointer}
-.app{width:100%;max-width:560px;margin:0 auto;padding:24px 23px 48px}
+.app{width:100%;max-width:570px;margin:auto;padding:22px 23px 45px}
 header{
-  height:43px;display:flex;align-items:flex-start;
-  justify-content:space-between;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;
+  height:43px;border-bottom:1px solid var(--line);
 }
-.logo{font-size:13px;font-weight:750;letter-spacing:2.1px;padding-top:3px}
+.logo{font-size:13px;font-weight:750;letter-spacing:2.1px}
+.header-right{display:flex;align-items:center;gap:12px}
+.date{font-size:10px;color:var(--muted)}
 .theme{
-  padding:6px 11px;border:1px solid var(--line);border-radius:20px;
-  color:var(--text);background:transparent;font-size:11px;
+  height:32px;padding:0 12px;border:1px solid var(--line);
+  border-radius:5px;background:var(--surface);color:var(--text);
+  font-size:11px;
 }
-.balance{padding:43px 0 34px;border-bottom:1px solid var(--line)}
-.kicker{font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted)}
+
+/* Закреплённый баланс */
+.sticky-wrap{
+  position:sticky;top:0;z-index:20;
+  margin:0 -23px;padding:10px 23px 0;
+  background:var(--sticky);
+}
+.balance{
+  min-height:76px;padding:13px 17px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:var(--accent);color:var(--accentText);
+  border-radius:7px;
+}
+.balance-label{font-size:9px;letter-spacing:1.35px;text-transform:uppercase;opacity:.72}
 .balance-value{
-  margin-top:12px;font-size:clamp(39px,10vw,53px);
-  font-weight:580;letter-spacing:-2.3px;line-height:1.12;
+  margin-top:5px;font-size:clamp(23px,6vw,29px);
+  font-weight:650;letter-spacing:-1px;line-height:1.1;
   font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
 }
-.subtle{margin-top:9px;color:var(--muted);font-size:12px;line-height:1.5}
-.section{padding:29px 0;border-bottom:1px solid var(--line)}
+.balance-caption{font-size:10px;opacity:.65;text-align:right;white-space:nowrap}
+.balance-side{text-align:right;min-width:0}
+main{padding-top:12px}
+.section{padding:27px 0;border-bottom:1px solid var(--line)}
 .section-head{
-  display:flex;justify-content:space-between;align-items:baseline;
-  gap:12px;margin-bottom:20px;
+  display:flex;align-items:baseline;justify-content:space-between;
+  gap:12px;margin-bottom:19px;
 }
 .section-head h2{margin:0;font-size:15px;font-weight:650;letter-spacing:-.2px}
-.section-head span{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.section-meta{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
 .income-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .field{
   display:block;width:100%;min-width:0;height:47px;padding:0 13px;
-  border:1px solid var(--line);border-radius:7px;
+  border:1px solid var(--line);border-radius:6px;
   background:var(--surface);color:var(--text);
-  font-size:16px;outline:none;appearance:none;-webkit-appearance:none;
+  font-size:16px!important;line-height:normal;outline:none;
+  appearance:none;-webkit-appearance:none;
 }
 .field::placeholder{color:var(--muted);opacity:1}
-.field:focus{border-color:var(--muted)}
+.field:focus,.amount-input:focus{border-color:var(--muted)}
 .primary{
-  display:block;width:100%;height:45px;margin-top:10px;border:0;
-  border-radius:7px;background:var(--accent);color:var(--accentText);
+  width:100%;height:46px;margin-top:10px;border:0;
+  border-radius:6px;background:var(--accent);color:var(--accentText);
   font-size:12px;font-weight:650;letter-spacing:.2px;
 }
-.category{padding:17px 0;border-bottom:1px solid var(--line)}
+.section-note{font-size:10px;color:var(--muted);margin-top:9px}
+.category{padding:16px 0;border-bottom:1px solid var(--line)}
 .category:last-child{border-bottom:0}
 .cat-head{
   display:flex;align-items:center;justify-content:space-between;
-  gap:12px;margin-bottom:13px;
+  gap:10px;margin-bottom:12px;
 }
 .cat-name{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cat-total{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cat-right{display:flex;align-items:center;gap:9px;flex-shrink:0}
+.cat-total{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.remove{
+  width:25px;height:25px;border:0;background:transparent;
+  color:var(--muted);font-size:19px;padding:0;
+}
 .amount-control{
-  display:grid;grid-template-columns:44px minmax(0,1fr) 44px;
+  display:grid;grid-template-columns:43px minmax(0,1fr) 43px;
   gap:8px;align-items:center;
 }
 .step-button{
-  height:42px;width:44px;border:1px solid var(--line);
-  border-radius:7px;background:transparent;color:var(--text);
+  height:42px;width:43px;border:1px solid var(--line);
+  border-radius:6px;background:var(--surface);color:var(--text);
   font-size:20px;font-weight:400;line-height:1;
-  display:flex;align-items:center;justify-content:center;
 }
 .step-button:disabled{opacity:.25;cursor:default}
 .amount-input{
-  width:100%;min-width:0;height:42px;border:1px solid var(--line);
-  border-radius:7px;background:var(--surface);color:var(--text);
-  text-align:center;font-size:16px;font-weight:620;
+  display:block;width:100%;min-width:0;height:42px;
+  border:1px solid var(--line);border-radius:6px;
+  background:var(--surface);color:var(--text);
+  text-align:center;font-size:16px!important;font-weight:620;
   font-variant-numeric:tabular-nums;outline:none;padding:0 5px;
   appearance:none;-webkit-appearance:none;
 }
-.amount-input:focus{border-color:var(--muted)}
 .amount-hint{
   display:flex;justify-content:space-between;gap:8px;
   margin-top:8px;color:var(--muted);font-size:10px;
-}
-.remove{
-  width:24px;height:24px;border:0;background:transparent;
-  color:var(--muted);font-size:19px;padding:0;margin-right:-5px;
 }
 .add-row{display:flex;gap:8px;margin-top:17px}
 .add-row .field{flex:1}
 .add-button,.minor{
   height:45px;padding:0 14px;border:1px solid var(--line);
-  border-radius:7px;background:transparent;color:var(--text);
+  border-radius:6px;background:transparent;color:var(--text);
   font-size:11px;font-weight:550;white-space:nowrap;
 }
-.savings{padding:29px 0;border-bottom:1px solid var(--line)}
+.savings{padding:27px 0;border-bottom:1px solid var(--line)}
 .savings-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .savings-value{
-  margin-top:8px;font-size:29px;font-weight:620;letter-spacing:-1px;
+  margin-top:7px;font-size:28px;font-weight:620;letter-spacing:-.8px;
   font-variant-numeric:tabular-nums;
 }
-.savings-control{margin-top:19px}
+.savings-control{margin-top:17px}
 .summary{padding-top:27px}
 .summary-title{
   font-size:10px;letter-spacing:1.5px;text-transform:uppercase;
@@ -149,28 +156,30 @@ header{
 }
 .summary-row.total strong{font-size:16px;font-weight:650}
 footer{
-  text-align:center;padding-top:42px;color:var(--muted);
+  text-align:center;padding-top:40px;color:var(--muted);
   font-size:9px;letter-spacing:2px;
 }
 .dialog-backdrop{
-  position:fixed;inset:0;z-index:10;display:flex;
+  position:fixed;inset:0;z-index:50;display:flex;
   align-items:center;justify-content:center;padding:20px;
-  background:rgba(0,0,0,.42);
+  background:rgba(0,0,0,.45);
 }
 .dialog{
-  width:100%;max-width:350px;padding:22px;border-radius:10px;
+  width:100%;max-width:350px;padding:22px;border-radius:9px;
   background:var(--surface);border:1px solid var(--line);
 }
 .dialog-title{font-size:14px;font-weight:650;margin-bottom:16px}
-.dialog-actions{display:flex;gap:8px;margin-top:10px}
+.dialog-actions{display:flex;gap:8px;margin-top:12px}
 .dialog-actions button{flex:1}
 .dialog-error{color:var(--danger);font-size:11px;margin-top:9px;min-height:14px}
 .empty{padding:10px 0;color:var(--muted);font-size:12px}
 @media(max-width:370px){
   .app{padding-left:17px;padding-right:17px}
+  .sticky-wrap{margin-left:-17px;margin-right:-17px;padding-left:17px;padding-right:17px}
   .income-grid{grid-template-columns:1fr}
-  .amount-control{grid-template-columns:42px minmax(0,1fr) 42px;gap:6px}
-  .step-button{width:42px}
+  .amount-control{grid-template-columns:41px minmax(0,1fr) 41px;gap:6px}
+  .step-button{width:41px}
+  .balance{padding-left:13px;padding-right:13px}
 }
 </style>
 </head>
@@ -178,46 +187,54 @@ footer{
 <div class="app">
 <header>
   <div class="logo">INJECTUM LITE</div>
-  <button class="theme" id="themeButton" type="button">Тёмная тема</button>
+  <div class="header-right">
+    <span class="date" id="today"></span>
+    <button class="theme" id="themeButton" type="button">Тёмная тема</button>
+  </div>
 </header>
 
-<main>
-<section class="balance">
-  <div class="kicker">Свободный остаток</div>
-  <div class="balance-value" id="freeBalance">0 ₽</div>
-  <div class="subtle">Средства, которые ещё не распределены</div>
-</section>
+<div class="sticky-wrap">
+  <section class="balance">
+    <div>
+      <div class="balance-label">Свободный остаток</div>
+      <div class="balance-value" id="freeBalance">0 ₽</div>
+    </div>
+    <div class="balance-side">
+      <div class="balance-caption">Доступно</div>
+      <div class="balance-caption">к распределению</div>
+    </div>
+  </section>
+</div>
 
+<main>
 <section class="section">
   <div class="section-head">
-    <h2>Доход</h2>
-    <span>Новое поступление</span>
+    <h2>Доход</h2><span class="section-meta">Новое поступление</span>
   </div>
   <form id="incomeForm">
     <div class="income-grid">
-      <input class="field" id="incomeAmount" type="number" min="1" step="100" inputmode="decimal" placeholder="Сумма, ₽" required>
-      <input class="field" id="incomeSource" type="text" maxlength="40" placeholder="Источник" required>
+      <input class="field" id="incomeAmount" type="text" inputmode="decimal" autocomplete="off" placeholder="Сумма, ₽">
+      <input class="field" id="incomeSource" type="text" maxlength="40" placeholder="Источник (необязательно)">
     </div>
     <button class="primary" type="submit">Добавить доход</button>
+    <div class="section-note" id="incomeError"></div>
   </form>
 </section>
 
 <section class="section">
   <div class="section-head">
-    <h2>Расходы</h2>
-    <span id="distributed">0 ₽</span>
+    <h2>Расходы</h2><span class="section-meta" id="distributed">0 ₽</span>
   </div>
   <div id="categories"></div>
   <form class="add-row" id="categoryForm">
-    <input class="field" id="categoryName" type="text" maxlength="24" placeholder="Новая категория" required>
+    <input class="field" id="categoryName" type="text" maxlength="24" placeholder="Новая категория">
     <button class="add-button" type="submit">+ Добавить</button>
   </form>
 </section>
 
 <section class="savings">
   <div class="section-head">
-    <h2>Копилка</h2>
-    <span>Накопления</span>
+    <h2>Копилка</h2><span class="section-meta">Накопления</span>
   </div>
   <div class="savings-top">
     <div>
@@ -252,8 +269,7 @@ var THEME_KEY='injectum_lite_theme';
 var STEP=100;
 
 var defaults={
-  income:0,
-  savings:0,
+  income:0,savings:0,
   categories:[
     {id:1,name:'Еда',amount:0},
     {id:2,name:'Шопинг',amount:0},
@@ -268,12 +284,12 @@ function load(){
     if(d&&typeof d.income==='number'&&typeof d.savings==='number'&&Array.isArray(d.categories)){
       return{
         income:Math.max(0,d.income),
-        savings:Math.max(0,Math.floor(d.savings/STEP)*STEP),
+        savings:Math.max(0,Math.floor(d.savings)),
         categories:d.categories.filter(function(c){return c&&typeof c.name==='string';}).map(function(c,i){
           return{
             id:typeof c.id==='number'?c.id:i+1,
             name:c.name.slice(0,24),
-            amount:Math.max(0,Math.floor((Number(c.amount)||0)/STEP)*STEP)
+            amount:Math.max(0,Math.floor(Number(c.amount)||0))
           };
         })
       };
@@ -289,11 +305,14 @@ state.categories.forEach(function(c){
 });
 
 function save(){
-  try{
-    localStorage.setItem(KEY,JSON.stringify(state));
-  }catch(e){
-    alert('Не удалось сохранить данные на устройстве.');
-  }
+  try{localStorage.setItem(KEY,JSON.stringify(state));}
+  catch(e){console.log('Не удалось сохранить данные');}
+}
+
+function parseAmount(value){
+  var s=String(value).replace(/\s/g,'').replace(/,/g,'.');
+  if(!s||! /^\d+(\.\d{1,2})?$/.test(s))return NaN;
+  return Math.round(Number(s));
 }
 
 function money(n){
@@ -312,13 +331,11 @@ function categoryMaximum(item){
   var other=state.categories.reduce(function(sum,c){
     return sum+(c.id===item.id?0:c.amount);
   },0);
-  var available=Math.max(0,state.income-state.savings-other);
-  return Math.max(item.amount,Math.floor(available/STEP)*STEP);
+  return Math.max(item.amount,Math.max(0,state.income-state.savings-other));
 }
 
 function savingsMaximum(){
-  var available=Math.max(0,state.income-expenses());
-  return Math.max(state.savings,Math.floor(available/STEP)*STEP);
+  return Math.max(state.savings,Math.max(0,state.income-expenses()));
 }
 
 function updateNumbers(){
@@ -345,13 +362,11 @@ function createAmountControl(value,max,onChange){
   minus.disabled=value<=0;
 
   var input=document.createElement('input');
-  input.type='number';
+  input.type='text';
   input.inputMode='numeric';
-  input.min='0';
-  input.step=String(STEP);
-  input.max=String(max);
-  input.value=String(value);
+  input.autocomplete='off';
   input.className='amount-input';
+  input.value=String(value);
   input.setAttribute('aria-label','Сумма в рублях');
 
   var plus=document.createElement('button');
@@ -362,38 +377,40 @@ function createAmountControl(value,max,onChange){
   plus.disabled=value>=max;
 
   function commit(n){
-    if(!isFinite(n)||n<0)n=0;
-    n=Math.floor(n/STEP)*STEP;
-    n=Math.min(n,max);
+    if(!isFinite(n)||n<0)return false;
+    n=Math.round(n);
+    if(n>max)return false;
     onChange(n);
+    return true;
   }
 
   minus.addEventListener('click',function(){
-    commit(value-STEP);
+    commit(Math.max(0,value-STEP));
   });
   plus.addEventListener('click',function(){
-    commit(value+STEP);
+    commit(Math.min(max,value+STEP));
   });
 
   input.addEventListener('change',function(){
-    if(input.value.trim()===''){
+    var n=parseAmount(input.value);
+    if(!isFinite(n)){
       input.value=String(value);
       return;
     }
-    commit(Number(input.value));
+    if(n>max){
+      input.value=String(value);
+      showMessage(wrap,'Недостаточно свободных средств. Максимум: '+money(max));
+      return;
+    }
+    commit(n);
   });
 
   input.addEventListener('blur',function(){
-    if(input.value.trim()===''){
-      input.value=String(value);
-    }
+    if(input.value.trim()==='')input.value=String(value);
   });
 
   input.addEventListener('keydown',function(e){
-    if(e.key==='Enter'){
-      e.preventDefault();
-      input.blur();
-    }
+    if(e.key==='Enter'){e.preventDefault();input.blur();}
   });
 
   control.appendChild(minus);
@@ -403,15 +420,25 @@ function createAmountControl(value,max,onChange){
   var hint=document.createElement('div');
   hint.className='amount-hint';
   var left=document.createElement('span');
-  left.textContent='Шаг 100 ₽';
+  left.textContent='Шаг кнопок: 100 ₽';
   var right=document.createElement('span');
-  right.textContent='Доступно до '+money(max);
+  right.textContent='Максимум: '+money(max);
   hint.appendChild(left);
   hint.appendChild(right);
 
   wrap.appendChild(control);
   wrap.appendChild(hint);
   return wrap;
+}
+
+function showMessage(parent,message){
+  var old=parent.querySelector('.control-error');
+  if(old)old.parentNode.removeChild(old);
+  var el=document.createElement('div');
+  el.className='control-error';
+  el.style.cssText='font-size:11px;color:var(--danger);margin-top:8px';
+  el.textContent=message;
+  parent.appendChild(el);
 }
 
 function makeCategory(item){
@@ -426,9 +453,7 @@ function makeCategory(item){
   name.textContent=item.name;
 
   var right=document.createElement('div');
-  right.style.display='flex';
-  right.style.alignItems='center';
-  right.style.gap='9px';
+  right.className='cat-right';
 
   var total=document.createElement('span');
   total.className='cat-total';
@@ -443,8 +468,7 @@ function makeCategory(item){
   remove.addEventListener('click',function(){
     if(item.amount&&!confirm('Удалить категорию? Деньги вернутся в свободный остаток.'))return;
     state.categories=state.categories.filter(function(c){return c.id!==item.id;});
-    save();
-    render();
+    save();render();
   });
 
   right.appendChild(total);
@@ -452,11 +476,8 @@ function makeCategory(item){
   head.appendChild(name);
   head.appendChild(right);
 
-  var max=categoryMaximum(item);
-  var control=createAmountControl(item.amount,max,function(n){
-    item.amount=n;
-    save();
-    render();
+  var control=createAmountControl(item.amount,categoryMaximum(item),function(n){
+    item.amount=n;save();render();
   });
 
   row.appendChild(head);
@@ -481,31 +502,33 @@ function render(){
 
   var savingsRoot=$('savingsControl');
   savingsRoot.innerHTML='';
-  savingsRoot.appendChild(createAmountControl(
-    state.savings,
-    savingsMaximum(),
-    function(n){
-      state.savings=n;
-      save();
-      render();
-    }
-  ));
+  savingsRoot.appendChild(createAmountControl(state.savings,savingsMaximum(),function(n){
+    state.savings=n;save();render();
+  }));
 
   updateNumbers();
 }
 
 $('incomeForm').addEventListener('submit',function(e){
   e.preventDefault();
-  var amount=Number($('incomeAmount').value);
-  var source=$('incomeSource').value.trim();
+  var amount=parseAmount($('incomeAmount').value);
+  var error=$('incomeError');
 
-  if(!isFinite(amount)||amount<=0||!source)return;
+  if(!isFinite(amount)||amount<=0){
+    error.textContent='Введите корректную сумму дохода.';
+    return;
+  }
 
+  error.textContent='';
   state.income+=amount;
   save();
   $('incomeAmount').value='';
   $('incomeSource').value='';
   render();
+});
+
+$('incomeAmount').addEventListener('input',function(){
+  $('incomeError').textContent='';
 });
 
 $('categoryForm').addEventListener('submit',function(e){
@@ -516,15 +539,11 @@ $('categoryForm').addEventListener('submit',function(e){
   var exists=state.categories.some(function(c){
     return c.name.toLowerCase()===name.toLowerCase();
   });
-  if(exists){
-    alert('Такая категория уже существует.');
-    return;
-  }
+  if(exists){alert('Такая категория уже существует.');return;}
 
   state.categories.push({id:nextId++,name:name.slice(0,24),amount:0});
   $('categoryName').value='';
-  save();
-  render();
+  save();render();
 });
 
 function dialog(title,callback){
@@ -533,7 +552,6 @@ function dialog(title,callback){
 
   var backdrop=document.createElement('div');
   backdrop.className='dialog-backdrop';
-
   var box=document.createElement('div');
   box.className='dialog';
 
@@ -543,9 +561,7 @@ function dialog(title,callback){
 
   var input=document.createElement('input');
   input.className='field';
-  input.type='number';
-  input.min='100';
-  input.step='100';
+  input.type='text';
   input.inputMode='numeric';
   input.placeholder='Сумма, ₽';
 
@@ -563,8 +579,8 @@ function dialog(title,callback){
   var confirmButton=document.createElement('button');
   confirmButton.className='primary';
   confirmButton.type='button';
-  confirmButton.textContent='Продолжить';
   confirmButton.style.marginTop='0';
+  confirmButton.textContent='Продолжить';
 
   function close(){root.innerHTML='';}
   cancel.addEventListener('click',close);
@@ -573,16 +589,18 @@ function dialog(title,callback){
   });
 
   confirmButton.addEventListener('click',function(){
-    var n=Number(input.value);
-    if(!isFinite(n)||n<=0||n%STEP!==0){
-      error.textContent='Введите сумму, кратную 100 ₽.';
+    var n=parseAmount(input.value);
+    if(!isFinite(n)||n<=0){
+      error.textContent='Введите корректную сумму.';
       return;
     }
     if(callback(n)){
-      close();
-      save();
-      render();
+      close();save();render();
     }
+  });
+
+  input.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){e.preventDefault();confirmButton.click();}
   });
 
   actions.appendChild(cancel);
@@ -593,18 +611,13 @@ function dialog(title,callback){
   box.appendChild(actions);
   backdrop.appendChild(box);
   root.appendChild(backdrop);
-  input.focus();
 }
 
 $('takeSavings').addEventListener('click',function(){
-  if(state.savings<=0){
-    alert('Копилка пока пуста.');
-    return;
-  }
+  if(state.savings<=0){alert('Копилка пока пуста.');return;}
   dialog('Снять из копилки',function(n){
     if(n>state.savings){
-      var error=$('dialogRoot').querySelector('.dialog-error');
-      error.textContent='В копилке недостаточно средств.';
+      $('dialogRoot').querySelector('.dialog-error').textContent='В копилке недостаточно средств.';
       return false;
     }
     state.savings-=n;
@@ -616,7 +629,7 @@ function applyTheme(theme){
   var selected=theme==='dark'?'dark':'light';
   document.documentElement.setAttribute('data-theme',selected);
   $('themeButton').textContent=selected==='dark'?'Светлая тема':'Тёмная тема';
-  $('themeColor').setAttribute('content',selected==='dark'?'#171716':'#f7f7f5');
+  $('themeColor').setAttribute('content',selected==='dark'?'#151514':'#f5f5f2');
   try{localStorage.setItem(THEME_KEY,selected);}catch(e){}
 }
 
@@ -628,6 +641,9 @@ $('themeButton').addEventListener('click',function(){
   var current=document.documentElement.getAttribute('data-theme');
   applyTheme(current==='dark'?'light':'dark');
 });
+
+var now=new Date();
+$('today').textContent=now.toLocaleDateString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric'});
 
 render();
 })();
