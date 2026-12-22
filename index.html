@@ -3,284 +3,526 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
 <title>INJECTUM LITE</title>
+
 <style>
 :root{
- --bg:#f5f5f2;
- --white:#fff;
- --ink:#20201e;
- --muted:#92928c;
- --line:#e9e9e4;
- --accent:#b9ad83;
- --green:#66836c;
- --red:#b46b62;
+ --bg:#f7f7f7;
+ --surface:#fff;
+ --surface2:#f2f2f2;
+ --text:#171717;
+ --muted:#898989;
+ --border:#e9e9e9;
+ --accent:#171717;
+ --positive:#333;
+ --shadow:none;
+}
+[data-theme="dark"]{
+ --bg:#111;
+ --surface:#1a1a1a;
+ --surface2:#242424;
+ --text:#f4f4f4;
+ --muted:#929292;
+ --border:#303030;
+ --accent:#f4f4f4;
+ --positive:#fff;
+ --shadow:none;
 }
 *{box-sizing:border-box}
 body{
- margin:0;background:var(--bg);color:var(--ink);
- font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",
+ "Segoe UI",sans-serif;
+ font-size:14px;
+ -webkit-font-smoothing:antialiased;
+ transition:background .2s,color .2s;
 }
 button,input{font:inherit}
-.app{max-width:760px;margin:auto;padding:35px 22px 65px}
+button{cursor:pointer}
+.app{
+ max-width:790px;
+ margin:0 auto;
+ padding:30px 25px 55px;
+}
 header{
- display:flex;justify-content:space-between;align-items:center;
- padding-bottom:22px;border-bottom:1px solid var(--line)
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:5px 0 22px;
+ border-bottom:1px solid var(--border);
 }
-.logo{font-size:20px;font-weight:750;letter-spacing:1.5px}
-.logo span{font-weight:300;color:var(--muted)}
-.status{font-size:10px;color:var(--muted);letter-spacing:1px}
-.intro{margin:38px 0 25px}
-h1{font-size:29px;letter-spacing:-1.3px;margin:0 0 8px}
-.sub{font-size:12px;color:var(--muted)}
-.balance{
- background:var(--ink);color:white;border-radius:14px;
- padding:25px;margin-bottom:14px;
+.brand{
+ font-size:17px;
+ font-weight:750;
+ letter-spacing:1.5px;
 }
-.balance-label{font-size:10px;color:#aaa;letter-spacing:1.3px}
+.brand span{
+ font-weight:350;
+ color:var(--muted);
+}
+.header-right{
+ display:flex;
+ align-items:center;
+ gap:17px;
+}
+.date{
+ color:var(--muted);
+ font-size:10px;
+ letter-spacing:.6px;
+}
+.theme-btn{
+ width:35px;height:35px;
+ display:grid;place-items:center;
+ border:1px solid var(--border);
+ background:var(--surface);
+ color:var(--text);
+ border-radius:50%;
+ font-size:15px;
+}
+.intro{padding:37px 0 23px}
+h1{
+ font-size:28px;
+ font-weight:650;
+ letter-spacing:-1.3px;
+ margin:0 0 7px;
+}
+.subtitle{font-size:12px;color:var(--muted)}
+.main-balance{
+ background:var(--accent);
+ color:var(--bg);
+ border-radius:12px;
+ padding:25px;
+ margin-bottom:12px;
+}
+.balance-label{
+ font-size:10px;
+ letter-spacing:1.4px;
+ opacity:.65;
+}
 .balance-number{
- font-size:37px;font-weight:650;letter-spacing:-1.5px;
- margin:14px 0 22px;
+ font-size:clamp(32px,7vw,43px);
+ font-weight:650;
+ letter-spacing:-2px;
+ margin:17px 0 23px;
+ overflow-wrap:anywhere;
 }
-.balance-bottom{
- display:flex;justify-content:space-between;
- border-top:1px solid #444;padding-top:16px;
+.balance-info{
+ display:flex;
+ gap:35px;
+ border-top:1px solid currentColor;
+ padding-top:16px;
 }
-.balance-bottom div{display:flex;flex-direction:column;gap:6px}
-.balance-bottom span{font-size:10px;color:#aaa}
-.balance-bottom b{font-size:14px;font-weight:550}
-.cards{
- display:grid;grid-template-columns:1fr 1fr;gap:12px;
- margin-bottom:30px;
+.balance-info div{display:flex;flex-direction:column;gap:6px}
+.balance-info span{font-size:10px;opacity:.65}
+.balance-info b{font-size:13px;font-weight:550}
+.metrics{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+ margin-bottom:32px;
 }
-.card{
- background:var(--white);border:1px solid var(--line);
- border-radius:11px;padding:17px;
+.metric{
+ padding:17px 18px;
+ border:1px solid var(--border);
+ border-radius:10px;
+ background:var(--surface);
 }
-.card-label{font-size:11px;color:var(--muted)}
-.card-value{font-size:21px;font-weight:650;margin-top:12px}
-.section{margin:30px 0 13px}
+.metric-label{font-size:11px;color:var(--muted)}
+.metric-value{
+ font-size:21px;
+ font-weight:650;
+ letter-spacing:-.7px;
+ margin-top:11px;
+}
+.section{margin-top:32px}
 .section-head{
- display:flex;justify-content:space-between;
- align-items:center;margin-bottom:15px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ margin-bottom:14px;
 }
-.section-head h2{font-size:16px;margin:0;letter-spacing:-.4px}
-button{
- cursor:pointer;border:0;border-radius:7px;
- background:var(--ink);color:white;
- padding:12px 16px;font-size:12px;
+.section-title{
+ font-size:15px;
+ font-weight:650;
+ letter-spacing:-.3px;
 }
-button:hover{opacity:.82}
-button.light{background:#eeeee9;color:var(--ink)}
-button.textbtn{background:transparent;color:var(--muted);padding:5px}
-button.remove{background:transparent;color:var(--red);padding:5px}
+.section-caption{
+ font-size:11px;
+ color:var(--muted);
+ margin-top:5px;
+}
+.btn{
+ display:inline-flex;
+ justify-content:center;
+ align-items:center;
+ border:1px solid var(--accent);
+ background:var(--accent);
+ color:var(--bg);
+ padding:10px 15px;
+ border-radius:6px;
+ font-size:11px;
+ font-weight:550;
+ transition:opacity .15s;
+}
+.btn:hover{opacity:.75}
+.btn.secondary{
+ background:var(--surface);
+ color:var(--text);
+ border-color:var(--border);
+}
+.btn.full{width:100%;padding:13px}
+.panel{
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:10px;
+ padding:19px;
+}
+.field{margin-bottom:14px}
+label{
+ display:block;
+ font-size:10px;
+ color:var(--muted);
+ margin-bottom:7px;
+ letter-spacing:.5px;
+}
 input{
- width:100%;border:1px solid var(--line);border-radius:7px;
- background:#fafaf8;padding:13px;color:var(--ink);
- outline:none;font-size:14px;
+ display:block;
+ width:100%;
+ padding:12px 13px;
+ border:1px solid var(--border);
+ border-radius:6px;
+ outline:none;
+ background:var(--bg);
+ color:var(--text);
+ font-size:13px;
 }
-input:focus{border-color:#aaa}
-label{font-size:10px;color:var(--muted);display:block;margin-bottom:7px}
-.field{margin-bottom:13px}
-.add-income{padding:20px}
-.add-income button{width:100%;margin-top:5px}
-.alloc-list{display:flex;flex-direction:column;gap:9px}
-.alloc{
- background:white;border:1px solid var(--line);
- border-radius:10px;padding:15px;
+input:focus{border-color:var(--text)}
+input::placeholder{color:var(--muted)}
+.categories{
+ display:flex;
+ flex-direction:column;
+ gap:8px;
 }
-.alloc-top{display:flex;justify-content:space-between;align-items:center}
-.alloc-name{font-size:13px;font-weight:600}
-.alloc-amount{font-size:15px;font-weight:650}
-.alloc-sub{font-size:10px;color:var(--muted);margin-top:6px}
-.progress{
- height:4px;background:#eeeeea;border-radius:10px;
- overflow:hidden;margin-top:12px;
+.category{
+ border:1px solid var(--border);
+ background:var(--surface);
+ border-radius:9px;
+ padding:15px 16px;
 }
-.progress div{height:100%;background:var(--accent);border-radius:10px}
-.alloc-actions{display:flex;gap:8px;margin-top:10px}
-.alloc-actions button{padding:6px 9px;font-size:10px}
-.savings{
- background:#ece9df;border:1px solid #e1ddcf;
- border-radius:12px;padding:20px;margin-top:15px;
-}
-.savings-top{display:flex;justify-content:space-between}
-.savings-title{font-size:13px;font-weight:650}
-.savings-value{font-size:23px;font-weight:650;margin-top:12px}
-.savings small{font-size:10px;color:#777}
-.empty{text-align:center;padding:30px;color:var(--muted);font-size:12px}
-.history-item{
- display:flex;justify-content:space-between;align-items:center;
- padding:14px 0;border-bottom:1px solid var(--line);
+.category-top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
  gap:10px;
 }
+.category-name{font-size:13px;font-weight:600}
+.category-amount{font-size:14px;font-weight:650}
+.category-meta{
+ display:flex;
+ justify-content:space-between;
+ color:var(--muted);
+ font-size:10px;
+ margin-top:9px;
+}
+.track{
+ height:3px;
+ background:var(--surface2);
+ border-radius:5px;
+ overflow:hidden;
+ margin-top:12px;
+}
+.track div{
+ height:100%;
+ background:var(--accent);
+ border-radius:5px;
+}
+.category-actions{
+ display:flex;
+ gap:7px;
+ margin-top:10px;
+}
+.mini-btn{
+ border:0;
+ background:var(--surface2);
+ color:var(--text);
+ padding:6px 9px;
+ border-radius:5px;
+ font-size:10px;
+}
+.savings{
+ border:1px solid var(--border);
+ border-radius:10px;
+ background:var(--surface);
+ padding:20px;
+}
+.savings-top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+.savings-name{font-size:13px;font-weight:650}
+.savings-tag{font-size:9px;color:var(--muted);letter-spacing:1px}
+.savings-amount{
+ font-size:27px;
+ font-weight:650;
+ letter-spacing:-1px;
+ margin:16px 0 5px;
+}
+.savings-caption{font-size:10px;color:var(--muted)}
+.savings-actions{display:flex;gap:8px;margin-top:18px}
+.savings-actions button{flex:1}
+.history-item{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ padding:14px 0;
+ border-bottom:1px solid var(--border);
+}
 .history-item:last-child{border:0}
-.history-title{font-size:12px;font-weight:600}
+.history-name{font-size:12px;font-weight:600}
 .history-date{font-size:10px;color:var(--muted);margin-top:5px}
-.history-amount{font-size:13px;font-weight:650;white-space:nowrap}
+.history-value{font-size:13px;font-weight:650;white-space:nowrap}
+.empty{
+ text-align:center;
+ padding:25px 10px;
+ font-size:11px;
+ color:var(--muted);
+}
+.data-actions{
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
+}
+.footer{
+ border-top:1px solid var(--border);
+ margin-top:42px;
+ padding-top:18px;
+ display:flex;
+ justify-content:space-between;
+ color:var(--muted);
+ font-size:9px;
+ letter-spacing:1px;
+}
 .modal{
- display:none;position:fixed;inset:0;background:#0006;
- z-index:10;align-items:center;justify-content:center;padding:18px;
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:10;
+ background:#0008;
+ align-items:center;
+ justify-content:center;
+ padding:18px;
 }
 .modal-box{
- background:white;width:100%;max-width:390px;
- padding:23px;border-radius:13px;
+ width:100%;
+ max-width:390px;
+ max-height:90vh;
+ overflow:auto;
+ background:var(--surface);
+ color:var(--text);
+ border:1px solid var(--border);
+ border-radius:11px;
+ padding:23px;
 }
-.modal-box h3{font-size:17px;margin:0 0 20px}
-.modal-buttons{display:flex;gap:8px;margin-top:15px}
-.modal-buttons button{flex:1}
-.footer{
- border-top:1px solid var(--line);margin-top:40px;
- padding-top:18px;display:flex;justify-content:space-between;
- font-size:9px;letter-spacing:1px;color:var(--muted)
+.modal-box h3{
+ font-size:17px;
+ margin:0 0 22px;
 }
+.modal-actions{display:flex;gap:8px;margin-top:18px}
+.modal-actions button{flex:1}
+.toast{
+ position:fixed;
+ bottom:25px;
+ left:50%;
+ transform:translateX(-50%);
+ background:var(--accent);
+ color:var(--bg);
+ border-radius:7px;
+ padding:12px 18px;
+ font-size:11px;
+ opacity:0;
+ pointer-events:none;
+ transition:opacity .2s;
+ z-index:20;
+ white-space:nowrap;
+}
+.toast.show{opacity:1}
 @media(max-width:500px){
- .app{padding:23px 15px 50px}
+ .app{padding:19px 15px 40px}
+ .intro{padding-top:30px}
  h1{font-size:25px}
- .balance-number{font-size:32px}
+ .main-balance{padding:21px}
+ .metric{padding:15px}
+ .metric-value{font-size:19px}
+ .date{display:none}
+ .footer{font-size:8px}
 }
 </style>
 </head>
+
 <body>
 <div class="app">
 
 <header>
- <div class="logo">INJECTUM <span>LITE</span></div>
- <div class="status">PERSONAL FINANCE</div>
+ <div class="brand">INJECTUM <span>LITE</span></div>
+ <div class="header-right">
+  <div class="date" id="date"></div>
+  <button class="theme-btn" id="themeBtn" aria-label="Переключить тему">☾</button>
+ </div>
 </header>
 
 <div class="intro">
  <h1>My Finances.</h1>
- <div class="sub">Простое управление личными деньгами.</div>
+ <div class="subtitle">Твои деньги. Твои правила.</div>
 </div>
 
-<div class="balance">
- <div class="balance-label">СВОБОДНЫЙ ОСТАТОК</div>
+<div class="main-balance">
+ <div class="balance-label">AVAILABLE BALANCE</div>
  <div class="balance-number" id="available">0 ₽</div>
- <div class="balance-bottom">
+ <div class="balance-info">
   <div>
    <span>Общий доход</span>
-   <b id="totalIncome">0 ₽</b>
+   <b id="incomeTotal">0 ₽</b>
   </div>
   <div>
    <span>Распределено</span>
-   <b id="totalAllocated">0 ₽</b>
+   <b id="allocatedTotal">0 ₽</b>
   </div>
  </div>
 </div>
 
-<div class="cards">
- <div class="card">
-  <div class="card-label">Копилка</div>
-  <div class="card-value" id="savings">0 ₽</div>
+<div class="metrics">
+ <div class="metric">
+  <div class="metric-label">Копилка</div>
+  <div class="metric-value" id="savingMetric">0 ₽</div>
  </div>
- <div class="card">
-  <div class="card-label">Количество доходов</div>
-  <div class="card-value" id="incomeCount">0</div>
+ <div class="metric">
+  <div class="metric-label">Поступления</div>
+  <div class="metric-value" id="incomeCount">0</div>
  </div>
 </div>
 
 <div class="section">
  <div class="section-head">
-  <h2>Новый доход</h2>
+  <div class="section-title">Новый доход</div>
  </div>
- <div class="card add-income">
+ <div class="panel">
   <div class="field">
-   <label>ОТКУДА ПОСТУПИЛИ ДЕНЬГИ</label>
+   <label for="incomeName">ИСТОЧНИК</label>
    <input id="incomeName" placeholder="Например, зарплата">
   </div>
   <div class="field">
-   <label>СУММА, ₽</label>
-   <input id="incomeAmount" type="number" min="0.01" step="0.01" placeholder="0">
+   <label for="incomeAmount">СУММА</label>
+   <input id="incomeAmount" type="number" min="0.01" step="0.01" placeholder="0 ₽">
   </div>
-  <button onclick="addIncome()">Добавить доход</button>
+  <button class="btn full" onclick="addIncome()">Добавить доход</button>
  </div>
 </div>
 
 <div class="section">
  <div class="section-head">
-  <h2>Распределение</h2>
-  <button class="light" onclick="openCategory()">+ Категория</button>
+  <div>
+   <div class="section-title">Распределение</div>
+   <div class="section-caption">Распредели поступившие деньги</div>
+  </div>
+  <button class="btn secondary" onclick="openCategory()">+ Категория</button>
  </div>
- <div class="sub" style="margin-bottom:14px">
-  Куда направляются поступившие деньги.
- </div>
- <div class="alloc-list" id="categories"></div>
+ <div class="categories" id="categories"></div>
+</div>
 
+<div class="section">
+ <div class="section-head">
+  <div>
+   <div class="section-title">Копилка</div>
+   <div class="section-caption">Твои накопления</div>
+  </div>
+ </div>
  <div class="savings">
   <div class="savings-top">
-   <div class="savings-title">Копилка</div>
-   <div style="font-size:10px;color:#888">SAVINGS</div>
+   <div class="savings-name">Savings</div>
+   <div class="savings-tag">INJECTUM</div>
   </div>
-  <div class="savings-value" id="savingsMain">0 ₽</div>
-  <small>Всего накоплено</small>
-  <div class="progress"><div id="savingProgress" style="width:0%"></div></div>
-  <div style="display:flex;gap:8px;margin-top:15px">
-   <button class="light" onclick="openSaving()" style="flex:1">Пополнить</button>
-   <button class="light" onclick="withdrawSaving()" style="flex:1">Снять</button>
+  <div class="savings-amount" id="savingsMain">0 ₽</div>
+  <div class="savings-caption">Всего накоплено</div>
+  <div class="track"><div id="savingProgress" style="width:0%"></div></div>
+  <div class="savings-actions">
+   <button class="btn" onclick="openSaving()">Пополнить</button>
+   <button class="btn secondary" onclick="withdrawSaving()">Снять</button>
   </div>
  </div>
 </div>
 
 <div class="section">
  <div class="section-head">
-  <h2>История доходов</h2>
+  <div class="section-title">История</div>
  </div>
- <div class="card" id="history"></div>
+ <div class="panel" id="history"></div>
 </div>
 
 <div class="section">
  <div class="section-head">
-  <h2>Данные</h2>
+  <div class="section-title">Настройки данных</div>
  </div>
- <div style="display:flex;gap:8px;flex-wrap:wrap">
-  <button class="light" onclick="backup()">Экспорт данных</button>
-  <button class="light" onclick="document.getElementById('restore').click()">Восстановить</button>
-  <button class="textbtn" onclick="resetAll()">Сбросить</button>
+ <div class="data-actions">
+  <button class="btn secondary" onclick="backup()">Экспорт</button>
+  <button class="btn secondary" onclick="document.getElementById('restore').click()">Импорт</button>
+  <button class="btn secondary" onclick="resetAll()">Сбросить</button>
   <input id="restore" type="file" accept=".json" hidden>
  </div>
 </div>
 
-<div class="footer">
+<footer class="footer">
  <span>INJECTUM LITE © 2026</span>
  <span>STRUCTURE CREATES FREEDOM</span>
-</div>
+</footer>
+
 </div>
 
+<!-- CATEGORY -->
 <div class="modal" id="categoryModal">
  <div class="modal-box">
   <h3 id="categoryHeading">Новая категория</h3>
   <div class="field">
    <label>НАЗВАНИЕ</label>
-   <input id="categoryName" placeholder="Например, Транспорт">
+   <input id="categoryName" placeholder="Название">
   </div>
   <div class="field">
-   <label>СУММА, ₽</label>
+   <label>СУММА</label>
    <input id="categoryAmount" type="number" min="0" step="0.01" placeholder="0">
   </div>
-  <div class="modal-buttons">
-   <button class="light" onclick="closeModal('categoryModal')">Отмена</button>
-   <button onclick="saveCategory()">Сохранить</button>
+  <div class="modal-actions">
+   <button class="btn secondary" onclick="closeModal('categoryModal')">Отмена</button>
+   <button class="btn" onclick="saveCategory()">Сохранить</button>
   </div>
  </div>
 </div>
 
+<!-- SAVINGS -->
 <div class="modal" id="savingModal">
  <div class="modal-box">
-  <h3>Копилка</h3>
+  <h3>Пополнение копилки</h3>
   <div class="field">
-   <label>СУММА, ₽</label>
+   <label>СУММА</label>
    <input id="savingAmount" type="number" min="0.01" step="0.01" placeholder="0">
   </div>
-  <div class="modal-buttons">
-   <button class="light" onclick="closeModal('savingModal')">Отмена</button>
-   <button onclick="saveMoney()">Пополнить</button>
+  <div class="modal-actions">
+   <button class="btn secondary" onclick="closeModal('savingModal')">Отмена</button>
+   <button class="btn" onclick="saveMoney()">Пополнить</button>
   </div>
  </div>
 </div>
+
+<div class="toast" id="toast"></div>
 
 <script>
 const KEY='injectum_lite_v1';
+const THEME='injectum_lite_theme';
 
 const defaults=[
  {id:'food',name:'Еда',amount:0},
@@ -291,226 +533,294 @@ const defaults=[
  {id:'other',name:'Другое',amount:0}
 ];
 
-let state;
-try{
- state=JSON.parse(localStorage.getItem(KEY));
-}catch(e){state=null}
-
-if(!state || !Array.isArray(state.categories)){
- state={
+function freshState(){
+ return {
   income:0,
   savings:0,
-  categories:defaults,
-  history:[],
-  operations:[]
+  categories:defaults.map(x=>({...x})),
+  history:[]
  };
 }
 
-function persist(){
- localStorage.setItem(KEY,JSON.stringify(state));
- render();
+function load(){
+ try{
+  const d=JSON.parse(localStorage.getItem(KEY));
+  if(!d||!Array.isArray(d.categories)||!Array.isArray(d.history))return freshState();
+  if(!Number.isFinite(d.income)||!Number.isFinite(d.savings))return freshState();
+  return d;
+ }catch{return freshState()}
 }
-function money(n){
- return (Number(n)||0).toLocaleString('ru-RU',{
-  maximumFractionDigits:2
- })+' ₽';
+
+let state=load();
+let editingId=null;
+
+const $=id=>document.getElementById(id);
+const fmt=n=>(Number(n)||0).toLocaleString('ru-RU',{
+ maximumFractionDigits:2
+})+' ₽';
+
+const sumCategories=()=>state.categories.reduce((s,c)=>s+c.amount,0);
+const free=()=>state.income-sumCategories()-state.savings;
+
+function save(){
+ try{
+  localStorage.setItem(KEY,JSON.stringify(state));
+  render();
+ }catch{
+  toast('Не удалось сохранить данные');
+ }
 }
-function available(){
- return state.income-state.categories.reduce((s,c)=>s+c.amount,0)-state.savings;
-}
-function totalAllocated(){
- return state.categories.reduce((s,c)=>s+c.amount,0)+state.savings;
-}
-function safe(s){
+
+function escapeHTML(s){
  return String(s??'').replace(/[&<>"']/g,c=>({
-  '&':'&amp;','<':'&lt;','>':'&gt;',
-  '"':'&quot;',"'":'&#39;'
+ '&':'&amp;','<':'&lt;','>':'&gt;',
+ '"':'&quot;',"'":'&#39;'
  }[c]));
 }
 
+function toast(msg){
+ const t=$('toast');
+ t.textContent=msg;
+ t.classList.add('show');
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>t.classList.remove('show'),2000);
+}
+
 function render(){
- const free=available();
- document.getElementById('available').textContent=money(free);
- document.getElementById('totalIncome').textContent=money(state.income);
- document.getElementById('totalAllocated').textContent=money(totalAllocated());
- document.getElementById('savings').textContent=money(state.savings);
- document.getElementById('savingsMain').textContent=money(state.savings);
- document.getElementById('incomeCount').textContent=state.history.length;
+ $('available').textContent=fmt(free());
+ $('incomeTotal').textContent=fmt(state.income);
+ $('allocatedTotal').textContent=fmt(sumCategories()+state.savings);
+ $('savingMetric').textContent=fmt(state.savings);
+ $('savingsMain').textContent=fmt(state.savings);
+ $('incomeCount').textContent=state.history.length;
 
- const total=state.income;
- document.getElementById('savingProgress').style.width=
-  Math.min(100,total>0?state.savings/total*100:0)+'%';
+ $('savingProgress').style.width=
+ Math.min(100,state.income>0?state.savings/state.income*100:0)+'%';
 
- document.getElementById('categories').innerHTML=
+ $('categories').innerHTML=state.categories.length?
  state.categories.map(c=>{
-  const percent=total>0?Math.min(100,c.amount/total*100):0;
+  const percent=state.income>0?c.amount/state.income*100:0;
   return `
-   <div class="alloc">
-    <div class="alloc-top">
-     <div class="alloc-name">${safe(c.name)}</div>
-     <div class="alloc-amount">${money(c.amount)}</div>
-    </div>
-    <div class="alloc-sub">${percent.toFixed(1)}% от общего дохода</div>
-    <div class="progress"><div style="width:${percent}%"></div></div>
-    <div class="alloc-actions">
-     <button class="light" onclick="changeCategory('${c.id}')">Изменить сумму</button>
-     <button class="light" onclick="renameCategory('${c.id}')">Название</button>
-     <button class="textbtn" onclick="deleteCategory('${c.id}')">×</button>
-    </div>
-   </div>`;
- }).join('');
+  <div class="category">
+   <div class="category-top">
+    <div class="category-name">${escapeHTML(c.name)}</div>
+    <div class="category-amount">${fmt(c.amount)}</div>
+   </div>
+   <div class="category-meta">
+    <span>${percent.toFixed(1)}% от дохода</span>
+    <span>Распределено</span>
+   </div>
+   <div class="track"><div style="width:${Math.min(100,percent)}%"></div></div>
+   <div class="category-actions">
+    <button class="mini-btn" onclick="changeCategory('${c.id}')">Изменить сумму</button>
+    <button class="mini-btn" onclick="renameCategory('${c.id}')">Переименовать</button>
+    <button class="mini-btn" onclick="deleteCategory('${c.id}')">Удалить</button>
+   </div>
+  </div>`;
+ }).join(''):'<div class="empty">Категорий пока нет</div>';
 
- document.getElementById('history').innerHTML=
- state.history.length?
+ $('history').innerHTML=state.history.length?
  [...state.history].reverse().map(h=>`
   <div class="history-item">
    <div>
-    <div class="history-title">${safe(h.name)}</div>
-    <div class="history-date">${safe(h.date)}</div>
+    <div class="history-name">${escapeHTML(h.name)}</div>
+    <div class="history-date">${escapeHTML(h.date)}</div>
    </div>
-   <div class="history-amount">${money(h.amount)}</div>
-  </div>
- `).join(''):
- '<div class="empty">Доходов пока нет</div>';
+   <div style="display:flex;align-items:center;gap:10px">
+    <div class="history-value">${fmt(h.amount)}</div>
+    <button class="mini-btn" onclick="deleteIncome('${h.id}')">×</button>
+   </div>
+  </div>`).join(''):
+ '<div class="empty">История пока пуста</div>';
 }
 
 function addIncome(){
- const name=document.getElementById('incomeName').value.trim();
- const amount=Number(document.getElementById('incomeAmount').value);
+ const name=$('incomeName').value.trim();
+ const amount=Number($('incomeAmount').value);
  if(!name||!Number.isFinite(amount)||amount<=0){
-  alert('Укажите источник и сумму дохода.');
+  toast('Заполни источник и сумму');
   return;
  }
  state.income+=amount;
  state.history.push({
-  id:crypto.randomUUID(),name,amount,
+  id:crypto.randomUUID(),
+  name,amount,
   date:new Date().toLocaleDateString('ru-RU')
  });
- state.operations.push({type:'income',name,amount});
- document.getElementById('incomeName').value='';
- document.getElementById('incomeAmount').value='';
- persist();
+ $('incomeName').value='';
+ $('incomeAmount').value='';
+ save();
+ toast('Доход добавлен');
 }
 
 function openCategory(){
- document.getElementById('categoryHeading').textContent='Новая категория';
- document.getElementById('categoryName').value='';
- document.getElementById('categoryAmount').value='';
- document.getElementById('categoryModal').dataset.id='';
+ editingId=null;
+ $('categoryHeading').textContent='Новая категория';
+ $('categoryName').value='';
+ $('categoryAmount').value='';
  openModal('categoryModal');
 }
+
 function saveCategory(){
- const name=document.getElementById('categoryName').value.trim();
- const amount=Number(document.getElementById('categoryAmount').value)||0;
- if(!name||amount<0||!Number.isFinite(amount))return;
- if(amount>available()){
-  alert('Недостаточно свободных денег.');
-  return;
+ const name=$('categoryName').value.trim();
+ const amount=Number($('categoryAmount').value)||0;
+ if(!name||amount<0||!Number.isFinite(amount)){
+  toast('Проверь данные');return;
  }
- state.categories.push({id:crypto.randomUUID(),name,amount});
+ if(editingId){
+  const c=state.categories.find(x=>x.id===editingId);
+  if(!c)return;
+  if(amount-c.amount>free()){
+   toast('Недостаточно свободных денег');return;
+  }
+  c.name=name;
+  c.amount=amount;
+ }else{
+  if(amount>free()){
+   toast('Недостаточно свободных денег');return;
+  }
+  state.categories.push({id:crypto.randomUUID(),name,amount});
+ }
  closeModal('categoryModal');
- persist();
+ save();
+ toast('Сохранено');
 }
+
 function changeCategory(id){
  const c=state.categories.find(x=>x.id===id);
  if(!c)return;
- const value=prompt('Новая сумма для '+c.name,c.amount);
- if(value===null)return;
- const amount=Number(value);
- if(!Number.isFinite(amount)||amount<0){
-  alert('Введите корректную сумму.');return;
- }
- if(amount-c.amount>available()){
-  alert('Недостаточно свободных денег.');return;
- }
- c.amount=amount;
- state.operations.push({type:'allocation',name:c.name,amount});
- persist();
+ editingId=id;
+ $('categoryHeading').textContent='Изменить категорию';
+ $('categoryName').value=c.name;
+ $('categoryAmount').value=c.amount;
+ openModal('categoryModal');
 }
+
 function renameCategory(id){
  const c=state.categories.find(x=>x.id===id);
  if(!c)return;
- const name=prompt('Новое название категории',c.name);
+ const name=prompt('Название категории',c.name);
  if(name&&name.trim()){
-  c.name=name.trim();persist();
+  c.name=name.trim();
+  save();
  }
 }
+
 function deleteCategory(id){
  const c=state.categories.find(x=>x.id===id);
  if(!c)return;
- if(!confirm('Удалить категорию и вернуть её сумму в свободный остаток?'))return;
+ if(!confirm('Удалить категорию? Сумма вернётся в свободный остаток.'))return;
  state.categories=state.categories.filter(x=>x.id!==id);
- persist();
+ save();
+}
+
+function deleteIncome(id){
+ const h=state.history.find(x=>x.id===id);
+ if(!h)return;
+ if(!confirm('Удалить доход?'))return;
+ if(h.amount>free()+0.000001){
+  toast('Сначала верни деньги из распределения');
+  return;
+ }
+ state.income-=h.amount;
+ state.history=state.history.filter(x=>x.id!==id);
+ save();
 }
 
 function openSaving(){
- document.getElementById('savingAmount').value='';
+ $('savingAmount').value='';
  openModal('savingModal');
 }
 function saveMoney(){
- const amount=Number(document.getElementById('savingAmount').value);
- if(!Number.isFinite(amount)||amount<=0)return;
- if(amount>available()){
-  alert('Недостаточно свободных денег.');return;
+ const amount=Number($('savingAmount').value);
+ if(!Number.isFinite(amount)||amount<=0){
+  toast('Укажи корректную сумму');return;
+ }
+ if(amount>free()){
+  toast('Недостаточно свободных денег');return;
  }
  state.savings+=amount;
- state.operations.push({type:'saving',amount});
  closeModal('savingModal');
- persist();
+ save();
+ toast('Копилка пополнена');
 }
 function withdrawSaving(){
  const amount=Number(prompt('Сколько снять из копилки?',0));
  if(!Number.isFinite(amount)||amount<=0)return;
  if(amount>state.savings){
-  alert('В копилке недостаточно денег.');return;
+  toast('Недостаточно средств в копилке');return;
  }
  state.savings-=amount;
- persist();
+ save();
+ toast('Средства возвращены');
 }
-function openModal(id){
- document.getElementById(id).style.display='flex';
-}
-function closeModal(id){
- document.getElementById(id).style.display='none';
-}
+
+function openModal(id){$(id).style.display='flex'}
+function closeModal(id){$(id).style.display='none'}
 
 function backup(){
  const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
  const url=URL.createObjectURL(blob);
  const a=document.createElement('a');
  a.href=url;
- a.download='injectum-lite-backup.json';
+ a.download='INJECTUM-LITE-backup.json';
  a.click();
  URL.revokeObjectURL(url);
+ toast('Резервная копия создана');
 }
-document.getElementById('restore').onchange=async e=>{
+
+$('restore').onchange=async e=>{
  const file=e.target.files[0];
  if(!file)return;
  try{
   const d=JSON.parse(await file.text());
-  if(!Number.isFinite(d.income)||!Number.isFinite(d.savings)||
-     !Array.isArray(d.categories)||!Array.isArray(d.history)||
-     d.categories.some(c=>!Number.isFinite(c.amount)||c.amount<0)||
-     d.savings<0||d.income<0||
-     d.categories.reduce((s,c)=>s+c.amount,0)+d.savings>d.income){
+  if(!Number.isFinite(d.income)||d.income<0||
+   !Number.isFinite(d.savings)||d.savings<0||
+   !Array.isArray(d.categories)||!Array.isArray(d.history)||
+   d.categories.some(c=>typeof c.name!=='string'||
+   !Number.isFinite(c.amount)||c.amount<0)||
+   d.history.some(h=>!Number.isFinite(h.amount)||h.amount<=0)||
+   sumImported(d)>d.income){
    throw Error();
   }
-  if(confirm('Заменить текущие данные?')){
-   state=d;persist();
+  if(confirm('Заменить текущие данные резервной копией?')){
+   state=d;
+   save();
+   toast('Данные восстановлены');
   }
- }catch(e){alert('Не удалось прочитать резервную копию.')}
+ }catch{
+  toast('Ошибка файла');
+ }
  e.target.value='';
 };
 
-function resetAll(){
- if(!confirm('Удалить все финансовые данные? Это действие необратимо.'))return;
- state={
-  income:0,savings:0,
-  categories:defaults.map(c=>({...c})),
-  history:[],operations:[]
- };
- persist();
+function sumImported(d){
+ return d.savings+d.categories.reduce((s,c)=>s+c.amount,0);
 }
+
+function resetAll(){
+ if(!confirm('Удалить все данные INJECTUM LITE?'))return;
+ state=freshState();
+ save();
+ toast('Данные сброшены');
+}
+
+function setTheme(theme){
+ document.documentElement.dataset.theme=theme;
+ localStorage.setItem(THEME,theme);
+ $('themeBtn').textContent=theme==='dark'?'☀':'☾';
+ document.querySelector('meta[name="theme-color"]')
+  .setAttribute('content',theme==='dark'?'#111111':'#f7f7f7');
+}
+const initialTheme=localStorage.getItem(THEME)==='dark'?'dark':'light';
+setTheme(initialTheme);
+$('themeBtn').onclick=()=>{
+ setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+};
+
+$('date').textContent=new Date().toLocaleDateString('ru-RU',{
+ day:'numeric',month:'long',year:'numeric'
+}).toUpperCase();
 
 render();
 </script>
