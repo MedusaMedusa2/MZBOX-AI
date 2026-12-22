@@ -18,6 +18,7 @@
   --accent:#20201e;
   --accentText:#ffffff;
   --danger:#a34e43;
+  background-color:#ffffff;
 }
 :root[data-theme="dark"]{
   color-scheme:dark;
@@ -29,6 +30,7 @@
   --accent:#ffffff;
   --accentText:#111110;
   --danger:#e09a8e;
+  background-color:#111110;
 }
 *{
   box-sizing:border-box;
@@ -39,15 +41,13 @@ html,body{
   max-width:100%;
   min-height:100%;
   margin:0;
-  background:var(--bg);
+  background-color:var(--bg);
   overflow-x:clip;
   overscroll-behavior-x:none;
   -webkit-text-size-adjust:100%;
   text-size-adjust:100%;
 }
-html{
-  touch-action:pan-y;
-}
+html{touch-action:pan-y;}
 body{
   position:relative;
   color:var(--text);
@@ -63,9 +63,7 @@ button{
   touch-action:manipulation;
   -webkit-appearance:none;
 }
-input{
-  touch-action:pan-y;
-}
+input{touch-action:pan-y;}
 
 .balance-fixed{
   position:fixed;
@@ -76,7 +74,7 @@ input{
   width:100%;
   max-width:100%;
   padding-top:env(safe-area-inset-top);
-  background:var(--bg);
+  background-color:var(--bg);
   border-bottom:1px solid var(--line);
   isolation:isolate;
 }
@@ -121,7 +119,6 @@ input{
 .balance-spacer{
   height:calc(87px + env(safe-area-inset-top));
 }
-
 .app{
   width:100%;
   max-width:570px;
@@ -227,9 +224,7 @@ header{
   padding:16px 0;
   border-bottom:1px solid var(--line);
 }
-.category:last-child{
-  border-bottom:0;
-}
+.category:last-child{border-bottom:0;}
 .cat-head{
   display:flex;
   align-items:center;
@@ -308,9 +303,7 @@ header{
   gap:8px;
   margin-top:17px;
 }
-.add-row .field{
-  flex:1;
-}
+.add-row .field{flex:1;}
 .add-button,.minor{
   height:45px;
   padding:0 14px;
@@ -339,18 +332,14 @@ header{
   letter-spacing:-.8px;
   font-variant-numeric:tabular-nums;
 }
-.savings-control{
-  margin-top:17px;
-}
+.savings-control{margin-top:17px;}
 .kicker{
   font-size:10px;
   letter-spacing:1.5px;
   text-transform:uppercase;
   color:var(--muted);
 }
-.summary{
-  padding-top:27px;
-}
+.summary{padding-top:27px;}
 .summary-title{
   font-size:10px;
   letter-spacing:1.5px;
@@ -443,16 +432,13 @@ footer{
   gap:8px;
   margin-top:12px;
 }
-.dialog-actions button{
-  flex:1;
-}
+.dialog-actions button{flex:1;}
 .dialog-error{
   color:var(--danger);
   font-size:11px;
   margin-top:9px;
   min-height:14px;
 }
-
 @media(max-width:370px){
   .app{
     padding-left:17px;
@@ -462,19 +448,13 @@ footer{
     padding-left:17px;
     padding-right:17px;
   }
-  .income-grid{
-    grid-template-columns:1fr;
-  }
+  .income-grid{grid-template-columns:1fr;}
   .amount-control{
     grid-template-columns:41px minmax(0,1fr) 41px;
     gap:6px;
   }
-  .step-button{
-    width:41px;
-  }
-  .actions{
-    grid-template-columns:1fr;
-  }
+  .step-button{width:41px;}
+  .actions{grid-template-columns:1fr;}
 }
 </style>
 </head>
@@ -550,12 +530,8 @@ footer{
 </section>
 
 <section class="actions">
-  <button class="action-button" id="transferButton" type="button">
-    Перенести остаток в копилку
-  </button>
-  <button class="action-button secondary" id="clearButton" type="button">
-    Очистить всё
-  </button>
+  <button class="action-button" id="transferButton" type="button">Перенести остаток в копилку</button>
+  <button class="action-button secondary" id="clearButton" type="button">Очистить всё</button>
 </section>
 </main>
 
