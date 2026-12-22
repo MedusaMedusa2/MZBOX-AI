@@ -20,79 +20,45 @@
   --muted:#96968e;--line:#363632;--accent:#eeeeea;
   --accentText:#171716;--danger:#e09a8e;
 }
-
-/* Базовая фиксация ширины */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{
-  width:100%;
-  max-width:100%;
-  min-height:100%;
-  margin:0;
-  background:var(--bg);
-  overflow-x:clip;
-  overscroll-behavior-x:none;
-  -webkit-text-size-adjust:100%;
-  text-size-adjust:100%;
+  width:100%;max-width:100%;min-height:100%;margin:0;
+  background:var(--bg);overflow-x:clip;overscroll-behavior-x:none;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
 }
 body{
-  position:relative;
-  color:var(--text);
+  position:relative;color:var(--text);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   touch-action:pan-y pinch-zoom;
 }
 button,input{font-family:inherit;font-size:16px}
-button{
-  cursor:pointer;
-  touch-action:manipulation;
-  -webkit-appearance:none;
-}
+button{cursor:pointer;touch-action:manipulation;-webkit-appearance:none}
 input{touch-action:pan-y pinch-zoom}
 
-/* Закреплённая верхняя панель */
 .balance-fixed{
-  position:fixed;
-  z-index:100;
-  top:0;left:0;right:0;
-  width:100%;
-  max-width:100%;
+  position:fixed;z-index:100;top:0;left:0;right:0;
+  width:100%;max-width:100%;
   padding-top:env(safe-area-inset-top);
-  background:var(--bg);
-  border-bottom:1px solid var(--line);
+  background:var(--bg);border-bottom:1px solid var(--line);
 }
 .balance-inner{
-  width:100%;
-  max-width:570px;
-  margin:0 auto;
-  padding:10px 23px;
+  width:100%;max-width:570px;margin:0 auto;padding:10px 23px;
 }
 .balance-panel{
   min-height:65px;padding:10px 17px;
   display:flex;align-items:center;justify-content:space-between;
-  gap:12px;border-radius:7px;
-  background:var(--accent);color:var(--accentText);
+  gap:12px;border-radius:7px;background:var(--accent);color:var(--accentText);
 }
-.balance-label{
-  font-size:9px;letter-spacing:1.5px;text-transform:uppercase;opacity:.7;
-}
+.balance-label{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;opacity:.7}
 .balance-value{
   margin-top:4px;font-size:27px;font-weight:650;
   letter-spacing:-1px;line-height:1.1;
   font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
 }
-.balance-caption{
-  font-size:10px;opacity:.65;text-align:right;line-height:1.5;
-}
-.balance-spacer{
-  height:calc(87px + env(safe-area-inset-top));
-}
+.balance-caption{font-size:10px;opacity:.65;text-align:right;line-height:1.5}
+.balance-spacer{height:calc(87px + env(safe-area-inset-top))}
 
-/* Основной интерфейс */
-.app{
-  width:100%;
-  max-width:570px;
-  margin:0 auto;
-  padding:0 23px 45px;
-}
+.app{width:100%;max-width:570px;margin:0 auto;padding:0 23px 45px}
 header{
   display:flex;align-items:center;justify-content:space-between;
   height:48px;border-bottom:1px solid var(--line);
@@ -102,8 +68,7 @@ header{
 .date{font-size:10px;color:var(--muted)}
 .theme{
   height:32px;padding:0 12px;border:1px solid var(--line);
-  border-radius:5px;background:var(--surface);color:var(--text);
-  font-size:11px;
+  border-radius:5px;background:var(--surface);color:var(--text);font-size:11px;
 }
 .section{padding:27px 0;border-bottom:1px solid var(--line)}
 .section-head{
@@ -148,8 +113,7 @@ header{
 .step-button{
   height:43px;width:44px;border:1px solid var(--line);
   border-radius:6px;background:var(--surface);color:var(--text);
-  font-size:20px;font-weight:400;line-height:1;
-  touch-action:manipulation;
+  font-size:20px;font-weight:400;line-height:1;touch-action:manipulation;
 }
 .step-button:disabled{opacity:.25;cursor:default}
 .amount-input{
@@ -158,10 +122,6 @@ header{
   text-align:center;font-size:16px!important;font-weight:620;
   font-variant-numeric:tabular-nums;outline:none;padding:0 5px;
   appearance:none;-webkit-appearance:none;
-}
-.amount-hint{
-  display:flex;justify-content:space-between;gap:8px;
-  margin-top:8px;color:var(--muted);font-size:10px;
 }
 .add-row{display:flex;gap:8px;margin-top:17px}
 .add-row .field{flex:1}
@@ -250,7 +210,7 @@ footer{
 <main>
 <section class="section">
   <div class="section-head">
-    <h2>Доход</h2><span class="section-meta">Новое поступление</span>
+    <h2>Доход</h2>
   </div>
   <form id="incomeForm">
     <div class="income-grid">
@@ -468,17 +428,7 @@ function createAmountControl(value,max,onChange){
   control.appendChild(input);
   control.appendChild(plus);
 
-  var hint=document.createElement('div');
-  hint.className='amount-hint';
-  var left=document.createElement('span');
-  left.textContent='Шаг кнопок: 100 ₽';
-  var right=document.createElement('span');
-  right.textContent='Максимум: '+money(max);
-  hint.appendChild(left);
-  hint.appendChild(right);
-
   wrap.appendChild(control);
-  wrap.appendChild(hint);
   return wrap;
 }
 
