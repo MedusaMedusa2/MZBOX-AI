@@ -3,578 +3,515 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Balance — Finance System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INJECTUM LITE</title>
 <style>
-:root {
-  --bg:#f4f4f1;
-  --card:#fff;
-  --ink:#191919;
-  --muted:#888;
-  --line:#e9e9e5;
-  --green:#327b58;
-  --red:#b44d4d;
-  --yellow:#e9dfb9;
+:root{
+ --bg:#f5f5f2;
+ --white:#fff;
+ --ink:#20201e;
+ --muted:#92928c;
+ --line:#e9e9e4;
+ --accent:#b9ad83;
+ --green:#66836c;
+ --red:#b46b62;
 }
 *{box-sizing:border-box}
 body{
-  margin:0;background:var(--bg);color:var(--ink);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  padding:35px 20px;
+ margin:0;background:var(--bg);color:var(--ink);
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 }
-.app{max-width:1100px;margin:auto}
+button,input{font:inherit}
+.app{max-width:760px;margin:auto;padding:35px 22px 65px}
 header{
-  display:flex;justify-content:space-between;align-items:center;
-  padding-bottom:25px;border-bottom:1px solid var(--line);
+ display:flex;justify-content:space-between;align-items:center;
+ padding-bottom:22px;border-bottom:1px solid var(--line)
 }
-.logo{font-size:21px;font-weight:750;letter-spacing:-1px}
-.logo span{font-weight:300;color:#999}
-.date{font-size:11px;color:var(--muted);letter-spacing:1px}
-h1{font-size:32px;letter-spacing:-1.5px;margin:32px 0 5px}
-.subtitle{font-size:12px;color:var(--muted)}
-.stats{
- display:grid;grid-template-columns:repeat(4,1fr);
- gap:12px;margin:27px 0;
+.logo{font-size:20px;font-weight:750;letter-spacing:1.5px}
+.logo span{font-weight:300;color:var(--muted)}
+.status{font-size:10px;color:var(--muted);letter-spacing:1px}
+.intro{margin:38px 0 25px}
+h1{font-size:29px;letter-spacing:-1.3px;margin:0 0 8px}
+.sub{font-size:12px;color:var(--muted)}
+.balance{
+ background:var(--ink);color:white;border-radius:14px;
+ padding:25px;margin-bottom:14px;
+}
+.balance-label{font-size:10px;color:#aaa;letter-spacing:1.3px}
+.balance-number{
+ font-size:37px;font-weight:650;letter-spacing:-1.5px;
+ margin:14px 0 22px;
+}
+.balance-bottom{
+ display:flex;justify-content:space-between;
+ border-top:1px solid #444;padding-top:16px;
+}
+.balance-bottom div{display:flex;flex-direction:column;gap:6px}
+.balance-bottom span{font-size:10px;color:#aaa}
+.balance-bottom b{font-size:14px;font-weight:550}
+.cards{
+ display:grid;grid-template-columns:1fr 1fr;gap:12px;
+ margin-bottom:30px;
 }
 .card{
- background:var(--card);border:1px solid var(--line);
- border-radius:12px;padding:20px;
+ background:var(--white);border:1px solid var(--line);
+ border-radius:11px;padding:17px;
 }
-.stat-label{font-size:11px;color:var(--muted);margin-bottom:13px}
-.stat-value{font-size:25px;font-weight:650;letter-spacing:-1px}
-.stat-value small{font-size:13px;font-weight:400}
-.green{color:var(--green)}
-.red{color:var(--red)}
-.section-title{
- display:flex;justify-content:space-between;align-items:center;
- margin:35px 0 14px;
+.card-label{font-size:11px;color:var(--muted)}
+.card-value{font-size:21px;font-weight:650;margin-top:12px}
+.section{margin:30px 0 13px}
+.section-head{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-bottom:15px;
 }
-.section-title h2{font-size:16px;margin:0;letter-spacing:-.4px}
+.section-head h2{font-size:16px;margin:0;letter-spacing:-.4px}
 button{
- border:0;background:var(--ink);color:white;padding:11px 16px;
- border-radius:7px;font-size:12px;cursor:pointer;
+ cursor:pointer;border:0;border-radius:7px;
+ background:var(--ink);color:white;
+ padding:12px 16px;font-size:12px;
 }
-button:hover{opacity:.8}
-button.secondary{background:#eee;color:#222}
-button.danger{background:#f8eaea;color:var(--red)}
-button.small{padding:7px 10px;font-size:11px}
-.people{
- display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
- gap:12px;
+button:hover{opacity:.82}
+button.light{background:#eeeee9;color:var(--ink)}
+button.textbtn{background:transparent;color:var(--muted);padding:5px}
+button.remove{background:transparent;color:var(--red);padding:5px}
+input{
+ width:100%;border:1px solid var(--line);border-radius:7px;
+ background:#fafaf8;padding:13px;color:var(--ink);
+ outline:none;font-size:14px;
 }
-.person{padding:18px}
-.person-head{display:flex;justify-content:space-between;align-items:center}
-.person-name{font-weight:650;font-size:15px}
-.person-total{font-size:22px;font-weight:650;margin:17px 0 5px}
-.wallets{border-top:1px solid var(--line);margin-top:15px;padding-top:10px}
-.wallet{display:flex;justify-content:space-between;padding:7px 0;font-size:12px}
-.wallet span:first-child{color:var(--muted)}
-.wallet-actions{display:flex;gap:6px;margin-top:12px}
-.wallet-actions button{flex:1}
-.layout{
- display:grid;grid-template-columns:1fr 1fr;gap:14px;
+input:focus{border-color:#aaa}
+label{font-size:10px;color:var(--muted);display:block;margin-bottom:7px}
+.field{margin-bottom:13px}
+.add-income{padding:20px}
+.add-income button{width:100%;margin-top:5px}
+.alloc-list{display:flex;flex-direction:column;gap:9px}
+.alloc{
+ background:white;border:1px solid var(--line);
+ border-radius:10px;padding:15px;
 }
-.panel{padding:20px}
-.panel h3{font-size:13px;margin:0 0 18px}
-form{display:flex;flex-direction:column;gap:12px}
-label{font-size:11px;color:var(--muted);display:block;margin-bottom:6px}
-input,select{
- width:100%;padding:12px;border:1px solid var(--line);
- border-radius:7px;background:#fafaf9;color:var(--ink);
- font:inherit;font-size:13px;outline:none;
+.alloc-top{display:flex;justify-content:space-between;align-items:center}
+.alloc-name{font-size:13px;font-weight:600}
+.alloc-amount{font-size:15px;font-weight:650}
+.alloc-sub{font-size:10px;color:var(--muted);margin-top:6px}
+.progress{
+ height:4px;background:#eeeeea;border-radius:10px;
+ overflow:hidden;margin-top:12px;
 }
-input:focus,select:focus{border-color:#888}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.submit{margin-top:4px;width:100%;padding:13px}
-.transactions{overflow:hidden}
-.tx{
- display:grid;grid-template-columns:1fr auto auto;
- gap:15px;align-items:center;padding:15px 0;
- border-bottom:1px solid var(--line);
+.progress div{height:100%;background:var(--accent);border-radius:10px}
+.alloc-actions{display:flex;gap:8px;margin-top:10px}
+.alloc-actions button{padding:6px 9px;font-size:10px}
+.savings{
+ background:#ece9df;border:1px solid #e1ddcf;
+ border-radius:12px;padding:20px;margin-top:15px;
 }
-.tx:last-child{border:0}
-.tx-title{font-size:13px;font-weight:600}
-.tx-info{font-size:11px;color:var(--muted);margin-top:5px}
-.tx-amount{font-size:14px;font-weight:650;white-space:nowrap}
-.tx-delete{background:transparent;color:#aaa;padding:5px}
-.empty{text-align:center;padding:35px;color:var(--muted);font-size:12px}
-.note{font-size:10px;color:var(--muted);margin-top:15px;line-height:1.6}
-.overlay{
- position:fixed;inset:0;background:#0007;display:none;
- align-items:center;justify-content:center;padding:15px;z-index:5;
+.savings-top{display:flex;justify-content:space-between}
+.savings-title{font-size:13px;font-weight:650}
+.savings-value{font-size:23px;font-weight:650;margin-top:12px}
+.savings small{font-size:10px;color:#777}
+.empty{text-align:center;padding:30px;color:var(--muted);font-size:12px}
+.history-item{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:14px 0;border-bottom:1px solid var(--line);
+ gap:10px;
 }
+.history-item:last-child{border:0}
+.history-title{font-size:12px;font-weight:600}
+.history-date{font-size:10px;color:var(--muted);margin-top:5px}
+.history-amount{font-size:13px;font-weight:650;white-space:nowrap}
 .modal{
- background:white;width:100%;max-width:400px;padding:24px;
- border-radius:13px;max-height:90vh;overflow:auto;
+ display:none;position:fixed;inset:0;background:#0006;
+ z-index:10;align-items:center;justify-content:center;padding:18px;
 }
-.modal h3{margin:0 0 20px}
-.modal form{gap:14px}
-.modal-buttons{display:flex;gap:8px;margin-top:5px}
+.modal-box{
+ background:white;width:100%;max-width:390px;
+ padding:23px;border-radius:13px;
+}
+.modal-box h3{font-size:17px;margin:0 0 20px}
+.modal-buttons{display:flex;gap:8px;margin-top:15px}
 .modal-buttons button{flex:1}
-footer{
- margin-top:40px;padding-top:18px;border-top:1px solid var(--line);
- display:flex;justify-content:space-between;color:#aaa;font-size:10px;
- letter-spacing:1px;
+.footer{
+ border-top:1px solid var(--line);margin-top:40px;
+ padding-top:18px;display:flex;justify-content:space-between;
+ font-size:9px;letter-spacing:1px;color:var(--muted)
 }
-@media(max-width:700px){
- body{padding:20px 14px}
- .stats{grid-template-columns:1fr 1fr}
- .stat-value{font-size:21px}
- .layout{grid-template-columns:1fr}
- h1{font-size:27px}
- .tx{gap:8px}
+@media(max-width:500px){
+ .app{padding:23px 15px 50px}
+ h1{font-size:25px}
+ .balance-number{font-size:32px}
 }
 </style>
 </head>
 <body>
 <div class="app">
+
 <header>
- <div class="logo">BALANCE <span>/ finance</span></div>
- <div class="date" id="today"></div>
+ <div class="logo">INJECTUM <span>LITE</span></div>
+ <div class="status">PERSONAL FINANCE</div>
 </header>
 
-<h1>Financial Overview</h1>
-<div class="subtitle">Общий финансовый учёт участников</div>
+<div class="intro">
+ <h1>My Finances.</h1>
+ <div class="sub">Простое управление личными деньгами.</div>
+</div>
 
-<div class="stats">
+<div class="balance">
+ <div class="balance-label">СВОБОДНЫЙ ОСТАТОК</div>
+ <div class="balance-number" id="available">0 ₽</div>
+ <div class="balance-bottom">
+  <div>
+   <span>Общий доход</span>
+   <b id="totalIncome">0 ₽</b>
+  </div>
+  <div>
+   <span>Распределено</span>
+   <b id="totalAllocated">0 ₽</b>
+  </div>
+ </div>
+</div>
+
+<div class="cards">
  <div class="card">
-  <div class="stat-label">ОБЩИЙ БАЛАНС</div>
-  <div class="stat-value" id="total">0 ₽</div>
+  <div class="card-label">Копилка</div>
+  <div class="card-value" id="savings">0 ₽</div>
  </div>
  <div class="card">
-  <div class="stat-label">ДОХОДЫ</div>
-  <div class="stat-value green" id="income">0 ₽</div>
- </div>
- <div class="card">
-  <div class="stat-label">РАСХОДЫ</div>
-  <div class="stat-value red" id="expense">0 ₽</div>
- </div>
- <div class="card">
-  <div class="stat-label">ДОЛГ ПО КРЕДИТКАМ</div>
-  <div class="stat-value red" id="debt">0 ₽</div>
+  <div class="card-label">Количество доходов</div>
+  <div class="card-value" id="incomeCount">0</div>
  </div>
 </div>
 
-<div class="section-title">
- <h2>Участники</h2>
- <button onclick="openPerson()">+ Добавить человека</button>
-</div>
-<div class="people" id="people"></div>
-
-<div class="section-title">
- <h2>Новая операция</h2>
-</div>
-<div class="layout">
- <div class="card panel">
-  <h3>Операция</h3>
-  <form id="txForm">
-   <div>
-    <label>ТИП ОПЕРАЦИИ</label>
-    <select id="type">
-     <option value="income">Доход</option>
-     <option value="expense">Расход</option>
-     <option value="transfer">Перевод между счетами</option>
-    </select>
-   </div>
-   <div>
-    <label>УЧАСТНИК</label>
-    <select id="person" required></select>
-   </div>
-   <div class="row">
-    <div>
-     <label id="fromLabel">СЧЁТ / ИСТОЧНИК</label>
-     <select id="from"></select>
-    </div>
-    <div id="toWrap" style="display:none">
-     <label>КУДА</label>
-     <select id="to"></select>
-    </div>
-   </div>
-   <div>
-    <label>СУММА, ₽</label>
-    <input id="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required>
-   </div>
-   <div>
-    <label>НАЗНАЧЕНИЕ / КАТЕГОРИЯ</label>
-    <input id="category" placeholder="Например: продукты, зарплата">
-   </div>
-   <div>
-    <label>КОММЕНТАРИЙ</label>
-    <input id="comment" placeholder="Откуда или на что">
-   </div>
-   <button class="submit" type="submit">Сохранить операцию</button>
-  </form>
+<div class="section">
+ <div class="section-head">
+  <h2>Новый доход</h2>
  </div>
+ <div class="card add-income">
+  <div class="field">
+   <label>ОТКУДА ПОСТУПИЛИ ДЕНЬГИ</label>
+   <input id="incomeName" placeholder="Например, зарплата">
+  </div>
+  <div class="field">
+   <label>СУММА, ₽</label>
+   <input id="incomeAmount" type="number" min="0.01" step="0.01" placeholder="0">
+  </div>
+  <button onclick="addIncome()">Добавить доход</button>
+ </div>
+</div>
 
- <div class="card panel">
-  <h3>Структура финансов</h3>
-  <div class="wallet" style="font-size:13px">
-   <span>Наличные</span><b id="cashTotal">0 ₽</b>
+<div class="section">
+ <div class="section-head">
+  <h2>Распределение</h2>
+  <button class="light" onclick="openCategory()">+ Категория</button>
+ </div>
+ <div class="sub" style="margin-bottom:14px">
+  Куда направляются поступившие деньги.
+ </div>
+ <div class="alloc-list" id="categories"></div>
+
+ <div class="savings">
+  <div class="savings-top">
+   <div class="savings-title">Копилка</div>
+   <div style="font-size:10px;color:#888">SAVINGS</div>
   </div>
-  <div class="wallet" style="font-size:13px">
-   <span>Копилки</span><b id="savingTotal">0 ₽</b>
-  </div>
-  <div class="wallet" style="font-size:13px">
-   <span>Долг по кредитным картам</span><b class="red" id="creditTotal">0 ₽</b>
-  </div>
-  <div class="wallet" style="font-size:13px">
-   <span>Чистый капитал</span><b id="netTotal">0 ₽</b>
-  </div>
-  <div class="note">
-   Чистый капитал = наличные + накопления − задолженность по кредитным картам.
-   Переводы между своими счетами не считаются доходами или расходами.
-  </div>
-  <div style="border-top:1px solid var(--line);margin-top:20px;padding-top:18px">
-   <h3>Управление данными</h3>
-   <button class="secondary" onclick="exportData()">Экспорт JSON</button>
-   <button class="secondary" onclick="document.getElementById('importFile').click()">Импорт JSON</button>
-   <input type="file" id="importFile" accept=".json" style="display:none">
+  <div class="savings-value" id="savingsMain">0 ₽</div>
+  <small>Всего накоплено</small>
+  <div class="progress"><div id="savingProgress" style="width:0%"></div></div>
+  <div style="display:flex;gap:8px;margin-top:15px">
+   <button class="light" onclick="openSaving()" style="flex:1">Пополнить</button>
+   <button class="light" onclick="withdrawSaving()" style="flex:1">Снять</button>
   </div>
  </div>
 </div>
 
-<div class="section-title">
- <h2>История операций</h2>
- <button class="secondary small" onclick="clearHistory()">Очистить историю</button>
-</div>
-<div class="card transactions" id="history"></div>
-
-<footer>
- <span>BALANCE © 2026</span>
- <span>PERSONAL FINANCE SYSTEM</span>
-</footer>
+<div class="section">
+ <div class="section-head">
+  <h2>История доходов</h2>
+ </div>
+ <div class="card" id="history"></div>
 </div>
 
-<div class="overlay" id="personModal">
- <div class="modal">
-  <h3>Новый участник</h3>
-  <form id="personForm">
-   <div><label>ИМЯ</label><input id="newName" placeholder="Имя человека" required></div>
-   <div class="row">
-    <div><label>НАЛИЧНЫЕ, ₽</label><input id="newCash" type="number" min="0" value="0"></div>
-    <div><label>КОПИЛКА, ₽</label><input id="newSavings" type="number" min="0" value="0"></div>
-   </div>
-   <div class="row">
-    <div><label>ЛИМИТ КРЕДИТКИ, ₽</label><input id="newLimit" type="number" min="0" value="0"></div>
-    <div><label>УЖЕ ДОЛЖЕН, ₽</label><input id="newDebt" type="number" min="0" value="0"></div>
-   </div>
-   <div class="modal-buttons">
-    <button type="button" class="secondary" onclick="closePerson()">Отмена</button>
-    <button type="submit">Добавить</button>
-   </div>
-  </form>
+<div class="section">
+ <div class="section-head">
+  <h2>Данные</h2>
+ </div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap">
+  <button class="light" onclick="backup()">Экспорт данных</button>
+  <button class="light" onclick="document.getElementById('restore').click()">Восстановить</button>
+  <button class="textbtn" onclick="resetAll()">Сбросить</button>
+  <input id="restore" type="file" accept=".json" hidden>
  </div>
 </div>
 
-<div class="overlay" id="editModal">
- <div class="modal">
-  <h3>Настройка счёта</h3>
-  <form id="editForm">
-   <div><label>СЧЁТ</label><select id="editWallet"></select></div>
-   <div><label id="editLabel">СУММА, ₽</label><input id="editValue" type="number" min="0" step="0.01" required></div>
-   <div class="modal-buttons">
-    <button type="button" class="secondary" onclick="closeEdit()">Отмена</button>
-    <button type="submit">Сохранить</button>
-   </div>
-  </form>
+<div class="footer">
+ <span>INJECTUM LITE © 2026</span>
+ <span>STRUCTURE CREATES FREEDOM</span>
+</div>
+</div>
+
+<div class="modal" id="categoryModal">
+ <div class="modal-box">
+  <h3 id="categoryHeading">Новая категория</h3>
+  <div class="field">
+   <label>НАЗВАНИЕ</label>
+   <input id="categoryName" placeholder="Например, Транспорт">
+  </div>
+  <div class="field">
+   <label>СУММА, ₽</label>
+   <input id="categoryAmount" type="number" min="0" step="0.01" placeholder="0">
+  </div>
+  <div class="modal-buttons">
+   <button class="light" onclick="closeModal('categoryModal')">Отмена</button>
+   <button onclick="saveCategory()">Сохранить</button>
+  </div>
+ </div>
+</div>
+
+<div class="modal" id="savingModal">
+ <div class="modal-box">
+  <h3>Копилка</h3>
+  <div class="field">
+   <label>СУММА, ₽</label>
+   <input id="savingAmount" type="number" min="0.01" step="0.01" placeholder="0">
+  </div>
+  <div class="modal-buttons">
+   <button class="light" onclick="closeModal('savingModal')">Отмена</button>
+   <button onclick="saveMoney()">Пополнить</button>
+  </div>
  </div>
 </div>
 
 <script>
-const KEY='balance_finance_v1';
-let data=JSON.parse(localStorage.getItem(KEY)||'null')||{
- people:[],transactions:[]
-};
-let editingPerson=null;
+const KEY='injectum_lite_v1';
 
-const money=n=>(Number(n)||0).toLocaleString('ru-RU',{
- maximumFractionDigits:2
-})+' ₽';
-const el=id=>document.getElementById(id);
-const save=()=>{
- localStorage.setItem(KEY,JSON.stringify(data));
+const defaults=[
+ {id:'food',name:'Еда',amount:0},
+ {id:'shopping',name:'Шопинг',amount:0},
+ {id:'transport',name:'Транспорт',amount:0},
+ {id:'home',name:'Дом',amount:0},
+ {id:'entertainment',name:'Развлечения',amount:0},
+ {id:'other',name:'Другое',amount:0}
+];
+
+let state;
+try{
+ state=JSON.parse(localStorage.getItem(KEY));
+}catch(e){state=null}
+
+if(!state || !Array.isArray(state.categories)){
+ state={
+  income:0,
+  savings:0,
+  categories:defaults,
+  history:[],
+  operations:[]
+ };
+}
+
+function persist(){
+ localStorage.setItem(KEY,JSON.stringify(state));
  render();
-};
-
-const walletNames={
- cash:'Наличные',
- savings:'Копилка',
- credit:'Кредитная карта'
-};
-
-function personById(id){
- return data.people.find(p=>p.id===id);
 }
-function getBalance(p,w){
- return Number(p[w])||0;
+function money(n){
+ return (Number(n)||0).toLocaleString('ru-RU',{
+  maximumFractionDigits:2
+ })+' ₽';
 }
-function net(p){
- return p.cash+p.savings-p.credit;
+function available(){
+ return state.income-state.categories.reduce((s,c)=>s+c.amount,0)-state.savings;
 }
-function openPerson(){el('personModal').style.display='flex'}
-function closePerson(){el('personModal').style.display='none'}
-
-el('personForm').onsubmit=e=>{
- e.preventDefault();
- const limit=Number(el('newLimit').value)||0;
- const debt=Number(el('newDebt').value)||0;
- if(debt>limit && limit>0){
-  alert('Задолженность не может превышать лимит.');
-  return;
- }
- data.people.push({
-  id:crypto.randomUUID(),
-  name:el('newName').value.trim(),
-  cash:Number(el('newCash').value)||0,
-  savings:Number(el('newSavings').value)||0,
-  credit:debt,
-  limit:limit
- });
- e.target.reset();
- closePerson();
- save();
-};
-
-function render(){
- let cash=0,savings=0,credit=0,income=0,expense=0;
- data.people.forEach(p=>{
-  cash+=p.cash;savings+=p.savings;credit+=p.credit;
- });
- data.transactions.forEach(t=>{
-  if(t.type==='income')income+=t.amount;
-  if(t.type==='expense')expense+=t.amount;
- });
- el('cashTotal').textContent=money(cash);
- el('savingTotal').textContent=money(savings);
- el('creditTotal').textContent=money(credit);
- el('netTotal').textContent=money(cash+savings-credit);
- el('total').textContent=money(cash+savings-credit);
- el('income').textContent=money(income);
- el('expense').textContent=money(expense);
- el('debt').textContent=money(credit);
-
- el('people').innerHTML=data.people.length?
- data.people.map(p=>`
- <div class="card person">
-  <div class="person-head">
-   <div class="person-name">${esc(p.name)}</div>
-   <button class="danger small" onclick="removePerson('${p.id}')">×</button>
-  </div>
-  <div class="person-total">${money(net(p))}</div>
-  <div class="subtitle">Чистый баланс</div>
-  <div class="wallets">
-   <div class="wallet"><span>Наличные</span><b>${money(p.cash)}</b></div>
-   <div class="wallet"><span>Копилка</span><b>${money(p.savings)}</b></div>
-   <div class="wallet"><span>Долг по кредитке</span><b class="red">${money(p.credit)}</b></div>
-   <div class="wallet"><span>Свободный лимит</span><b>${money(Math.max(0,p.limit-p.credit))}</b></div>
-  </div>
-  <div class="wallet-actions">
-   <button class="secondary small" onclick="editAccount('${p.id}')">Счета</button>
-  </div>
- </div>`).join(''):
- '<div class="empty">Добавьте первого участника</div>';
-
- el('person').innerHTML=data.people.map(p=>
- `<option value="${p.id}">${esc(p.name)}</option>`).join('');
-
- updateWallets();
-
- el('history').innerHTML=data.transactions.length?
- [...data.transactions].reverse().map(t=>`
- <div class="tx">
-  <div>
-   <div class="tx-title">${esc(t.category||'Операция')}</div>
-   <div class="tx-info">${esc(t.personName)} · ${esc(t.details)} · ${esc(t.date)}</div>
-   ${t.comment?`<div class="tx-info">${esc(t.comment)}</div>`:''}
-  </div>
-  <div class="tx-amount ${t.type==='income'?'green':t.type==='expense'?'red':''}">
-   ${t.type==='income'?'+':t.type==='expense'?'−':'↔'}${money(t.amount)}
-  </div>
-  <button class="tx-delete" onclick="deleteTx('${t.id}')">×</button>
- </div>`).join(''):
- '<div class="empty">Операций пока нет</div>';
+function totalAllocated(){
+ return state.categories.reduce((s,c)=>s+c.amount,0)+state.savings;
 }
-
-function esc(s){
+function safe(s){
  return String(s??'').replace(/[&<>"']/g,c=>({
- '&':'&amp;','<':'&lt;','>':'&gt;',
- '"':'&quot;',"'":'&#39;'
+  '&':'&amp;','<':'&lt;','>':'&gt;',
+  '"':'&quot;',"'":'&#39;'
  }[c]));
 }
 
-function updateWallets(){
- const p=personById(el('person').value);
- const type=el('type').value;
- const options=Object.keys(walletNames).map(w=>
- `<option value="${w}">${walletNames[w]}</option>`).join('');
- el('from').innerHTML=options;
- el('to').innerHTML=options;
- el('toWrap').style.display=type==='transfer'?'block':'none';
- el('fromLabel').textContent=type==='income'?'ЗАЧИСЛЕНИЕ НА': 'СЧЁТ / ИСТОЧНИК';
- if(p){
-  el('from').value=type==='income'?'cash':'cash';
-  el('to').value='savings';
- }
+function render(){
+ const free=available();
+ document.getElementById('available').textContent=money(free);
+ document.getElementById('totalIncome').textContent=money(state.income);
+ document.getElementById('totalAllocated').textContent=money(totalAllocated());
+ document.getElementById('savings').textContent=money(state.savings);
+ document.getElementById('savingsMain').textContent=money(state.savings);
+ document.getElementById('incomeCount').textContent=state.history.length;
+
+ const total=state.income;
+ document.getElementById('savingProgress').style.width=
+  Math.min(100,total>0?state.savings/total*100:0)+'%';
+
+ document.getElementById('categories').innerHTML=
+ state.categories.map(c=>{
+  const percent=total>0?Math.min(100,c.amount/total*100):0;
+  return `
+   <div class="alloc">
+    <div class="alloc-top">
+     <div class="alloc-name">${safe(c.name)}</div>
+     <div class="alloc-amount">${money(c.amount)}</div>
+    </div>
+    <div class="alloc-sub">${percent.toFixed(1)}% от общего дохода</div>
+    <div class="progress"><div style="width:${percent}%"></div></div>
+    <div class="alloc-actions">
+     <button class="light" onclick="changeCategory('${c.id}')">Изменить сумму</button>
+     <button class="light" onclick="renameCategory('${c.id}')">Название</button>
+     <button class="textbtn" onclick="deleteCategory('${c.id}')">×</button>
+    </div>
+   </div>`;
+ }).join('');
+
+ document.getElementById('history').innerHTML=
+ state.history.length?
+ [...state.history].reverse().map(h=>`
+  <div class="history-item">
+   <div>
+    <div class="history-title">${safe(h.name)}</div>
+    <div class="history-date">${safe(h.date)}</div>
+   </div>
+   <div class="history-amount">${money(h.amount)}</div>
+  </div>
+ `).join(''):
+ '<div class="empty">Доходов пока нет</div>';
 }
-el('type').onchange=updateWallets;
-el('person').onchange=updateWallets;
 
-el('txForm').onsubmit=e=>{
- e.preventDefault();
- const p=personById(el('person').value);
- if(!p){alert('Сначала добавьте участника.');return}
- const type=el('type').value;
- const from=el('from').value;
- const to=el('to').value;
- const amount=Number(el('amount').value);
- if(!Number.isFinite(amount)||amount<=0)return;
- if(type==='transfer'&&from===to){
-  alert('Выберите разные счета.');return;
+function addIncome(){
+ const name=document.getElementById('incomeName').value.trim();
+ const amount=Number(document.getElementById('incomeAmount').value);
+ if(!name||!Number.isFinite(amount)||amount<=0){
+  alert('Укажите источник и сумму дохода.');
+  return;
  }
-
- if(type==='income'){
-  if(from==='credit'){
-   alert('Доход нельзя зачислить на кредитный долг. Используйте наличные или копилку.');return;
-  }
-  p[from]+=amount;
- }
- if(type==='expense'){
-  if(from==='credit'){
-   if(p.limit<=0||p.credit+amount>p.limit){
-    alert('Превышен лимит кредитной карты или он не задан.');return;
-   }
-   p.credit+=amount;
-  }else{
-   if(p[from]<amount){alert('Недостаточно средств на счёте.');return}
-   p[from]-=amount;
-  }
- }
- if(type==='transfer'){
-  if(from==='credit'){
-   if(p.credit<amount){alert('Нельзя перевести больше текущего долга.');return}
-   p.credit-=amount;
-  }else{
-   if(p[from]<amount){alert('Недостаточно средств на счёте.');return}
-   p[from]-=amount;
-  }
-  if(to==='credit'){
-   p.credit-=amount;
-   if(p.credit<0){
-    p[to]=0;
-    p[from]+=amount;
-    alert('Переплата по кредитке невозможна.');
-    return;
-   }
-  }else p[to]+=amount;
- }
-
- const details=type==='transfer'?
- `${walletNames[from]} → ${walletNames[to]}`:
- type==='income'?`Зачисление: ${walletNames[from]}`:
- `Списание: ${walletNames[from]}`;
-
- data.transactions.push({
-  id:crypto.randomUUID(),type,amount,
-  personId:p.id,personName:p.name,
-  category:el('category').value||'Без категории',
-  comment:el('comment').value,
-  details,
+ state.income+=amount;
+ state.history.push({
+  id:crypto.randomUUID(),name,amount,
   date:new Date().toLocaleDateString('ru-RU')
  });
- e.target.reset();
- save();
-};
-
-function removePerson(id){
- const p=personById(id);
- if(!confirm(`Удалить ${p.name} и его операции?`))return;
- data.people=data.people.filter(x=>x.id!==id);
- data.transactions=data.transactions.filter(t=>t.personId!==id);
- save();
-}
-function deleteTx(id){
- if(!confirm('Удалить операцию? Баланс будет пересчитан.'))return;
- const t=data.transactions.find(x=>x.id===id);
- if(!t)return;
- const p=personById(t.personId);
- if(!p){data.transactions=data.transactions.filter(x=>x.id!==id);save();return}
- const w=t.details.match(/(?:Зачисление: |Списание: )(.+)/);
- const wallet=Object.keys(walletNames).find(k=>walletNames[k]===w?.[1]);
- if(t.type==='income'){
-  if(wallet==='credit')return;
-  p[wallet]-=t.amount;
- }
- if(t.type==='expense'){
-  if(wallet==='credit')p.credit-=t.amount;
-  else p[wallet]+=t.amount;
- }
- if(t.type==='transfer'){
-  const parts=t.details.split(' → ');
-  const a=Object.keys(walletNames).find(k=>walletNames[k]===parts[0]);
-  const b=Object.keys(walletNames).find(k=>walletNames[k]===parts[1]);
-  if(a==='credit')p.credit+=t.amount;
-  else p[a]+=t.amount;
-  if(b==='credit')p.credit+=t.amount;
-  else p[b]-=t.amount;
- }
- data.transactions=data.transactions.filter(x=>x.id!==id);
- save();
-}
-function clearHistory(){
- if(!confirm('Очистить историю? Балансы останутся без изменений.'))return;
- data.transactions=[];save();
+ state.operations.push({type:'income',name,amount});
+ document.getElementById('incomeName').value='';
+ document.getElementById('incomeAmount').value='';
+ persist();
 }
 
-function editAccount(id){
- editingPerson=id;
- const p=personById(id);
- el('editWallet').innerHTML=`
- <option value="cash">Наличные</option>
- <option value="savings">Копилка</option>
- <option value="credit">Долг по кредитке</option>
- <option value="limit">Кредитный лимит</option>`;
- el('editValue').value=0;
- el('editLabel').textContent='НОВОЕ ЗНАЧЕНИЕ, ₽';
- el('editModal').style.display='flex';
+function openCategory(){
+ document.getElementById('categoryHeading').textContent='Новая категория';
+ document.getElementById('categoryName').value='';
+ document.getElementById('categoryAmount').value='';
+ document.getElementById('categoryModal').dataset.id='';
+ openModal('categoryModal');
 }
-function closeEdit(){el('editModal').style.display='none'}
-el('editForm').onsubmit=e=>{
- e.preventDefault();
- const p=personById(editingPerson);
- const w=el('editWallet').value;
- const v=Number(el('editValue').value);
- if(!p||!Number.isFinite(v)||v<0)return;
- if(w==='credit'&&p.limit>0&&v>p.limit){
-  alert('Долг не может превышать кредитный лимит.');return;
+function saveCategory(){
+ const name=document.getElementById('categoryName').value.trim();
+ const amount=Number(document.getElementById('categoryAmount').value)||0;
+ if(!name||amount<0||!Number.isFinite(amount))return;
+ if(amount>available()){
+  alert('Недостаточно свободных денег.');
+  return;
  }
- if(w==='limit'&&v<p.credit){
-  alert('Лимит не может быть меньше текущего долга.');return;
+ state.categories.push({id:crypto.randomUUID(),name,amount});
+ closeModal('categoryModal');
+ persist();
+}
+function changeCategory(id){
+ const c=state.categories.find(x=>x.id===id);
+ if(!c)return;
+ const value=prompt('Новая сумма для '+c.name,c.amount);
+ if(value===null)return;
+ const amount=Number(value);
+ if(!Number.isFinite(amount)||amount<0){
+  alert('Введите корректную сумму.');return;
  }
- p[w]=v;
- closeEdit();save();
-};
+ if(amount-c.amount>available()){
+  alert('Недостаточно свободных денег.');return;
+ }
+ c.amount=amount;
+ state.operations.push({type:'allocation',name:c.name,amount});
+ persist();
+}
+function renameCategory(id){
+ const c=state.categories.find(x=>x.id===id);
+ if(!c)return;
+ const name=prompt('Новое название категории',c.name);
+ if(name&&name.trim()){
+  c.name=name.trim();persist();
+ }
+}
+function deleteCategory(id){
+ const c=state.categories.find(x=>x.id===id);
+ if(!c)return;
+ if(!confirm('Удалить категорию и вернуть её сумму в свободный остаток?'))return;
+ state.categories=state.categories.filter(x=>x.id!==id);
+ persist();
+}
 
-function exportData(){
- const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+function openSaving(){
+ document.getElementById('savingAmount').value='';
+ openModal('savingModal');
+}
+function saveMoney(){
+ const amount=Number(document.getElementById('savingAmount').value);
+ if(!Number.isFinite(amount)||amount<=0)return;
+ if(amount>available()){
+  alert('Недостаточно свободных денег.');return;
+ }
+ state.savings+=amount;
+ state.operations.push({type:'saving',amount});
+ closeModal('savingModal');
+ persist();
+}
+function withdrawSaving(){
+ const amount=Number(prompt('Сколько снять из копилки?',0));
+ if(!Number.isFinite(amount)||amount<=0)return;
+ if(amount>state.savings){
+  alert('В копилке недостаточно денег.');return;
+ }
+ state.savings-=amount;
+ persist();
+}
+function openModal(id){
+ document.getElementById(id).style.display='flex';
+}
+function closeModal(id){
+ document.getElementById(id).style.display='none';
+}
+
+function backup(){
+ const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob);
  const a=document.createElement('a');
- a.href=URL.createObjectURL(blob);
- a.download='balance-backup.json';
+ a.href=url;
+ a.download='injectum-lite-backup.json';
  a.click();
- URL.revokeObjectURL(a.href);
+ URL.revokeObjectURL(url);
 }
-el('importFile').onchange=async e=>{
- const file=e.target.files[0];if(!file)return;
+document.getElementById('restore').onchange=async e=>{
+ const file=e.target.files[0];
+ if(!file)return;
  try{
   const d=JSON.parse(await file.text());
-  if(!Array.isArray(d.people)||!Array.isArray(d.transactions))throw Error();
-  if(!confirm('Заменить текущие данные импортированными?'))return;
-  data=d;save();
- }catch{alert('Некорректный файл.')}
+  if(!Number.isFinite(d.income)||!Number.isFinite(d.savings)||
+     !Array.isArray(d.categories)||!Array.isArray(d.history)||
+     d.categories.some(c=>!Number.isFinite(c.amount)||c.amount<0)||
+     d.savings<0||d.income<0||
+     d.categories.reduce((s,c)=>s+c.amount,0)+d.savings>d.income){
+   throw Error();
+  }
+  if(confirm('Заменить текущие данные?')){
+   state=d;persist();
+  }
+ }catch(e){alert('Не удалось прочитать резервную копию.')}
  e.target.value='';
 };
-el('today').textContent=new Date().toLocaleDateString('ru-RU',{
- day:'2-digit',month:'long',year:'numeric'
-}).toUpperCase();
+
+function resetAll(){
+ if(!confirm('Удалить все финансовые данные? Это действие необратимо.'))return;
+ state={
+  income:0,savings:0,
+  categories:defaults.map(c=>({...c})),
+  history:[],operations:[]
+ };
+ persist();
+}
+
 render();
 </script>
 </body>
