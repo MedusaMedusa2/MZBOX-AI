@@ -3,7 +3,7 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f5f5f2" id="themeColor">
 <title>INJECTUM LITE</title>
 
@@ -20,15 +20,25 @@
   --muted:#96968e;--line:#363632;--accent:#eeeeea;
   --accentText:#171716;--danger:#e09a8e;
 }
+
+/* Базовая фиксация ширины */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{
-  min-height:100%;background:var(--bg);
-  -webkit-text-size-adjust:100%;text-size-adjust:100%;
+html,body{
+  width:100%;
+  max-width:100%;
+  min-height:100%;
+  margin:0;
+  background:var(--bg);
+  overflow-x:clip;
+  overscroll-behavior-x:none;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
 }
 body{
-  margin:0;min-height:100vh;background:var(--bg);color:var(--text);
+  position:relative;
+  color:var(--text);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  overflow-x:clip;
+  touch-action:pan-y pinch-zoom;
 }
 button,input{font-family:inherit;font-size:16px}
 button{
@@ -36,19 +46,23 @@ button{
   touch-action:manipulation;
   -webkit-appearance:none;
 }
-input{touch-action:manipulation}
+input{touch-action:pan-y pinch-zoom}
 
-/* Постоянная верхняя панель */
+/* Закреплённая верхняя панель */
 .balance-fixed{
   position:fixed;
   z-index:100;
   top:0;left:0;right:0;
+  width:100%;
+  max-width:100%;
   padding-top:env(safe-area-inset-top);
   background:var(--bg);
   border-bottom:1px solid var(--line);
 }
 .balance-inner{
-  width:100%;max-width:570px;margin:auto;
+  width:100%;
+  max-width:570px;
+  margin:0 auto;
   padding:10px 23px;
 }
 .balance-panel{
@@ -73,7 +87,12 @@ input{touch-action:manipulation}
 }
 
 /* Основной интерфейс */
-.app{width:100%;max-width:570px;margin:auto;padding:0 23px 45px}
+.app{
+  width:100%;
+  max-width:570px;
+  margin:0 auto;
+  padding:0 23px 45px;
+}
 header{
   display:flex;align-items:center;justify-content:space-between;
   height:48px;border-bottom:1px solid var(--line);
@@ -193,7 +212,7 @@ footer{
 .dialog-actions{display:flex;gap:8px;margin-top:12px}
 .dialog-actions button{flex:1}
 .dialog-error{color:var(--danger);font-size:11px;margin-top:9px;min-height:14px}
-.empty{padding:10px 0;color:var(--muted);font-size:12px}
+
 @media(max-width:370px){
   .app{padding-left:17px;padding-right:17px}
   .balance-inner{padding-left:17px;padding-right:17px}
@@ -205,7 +224,6 @@ footer{
 </head>
 <body>
 
-<!-- Эта панель находится вне прокручиваемого содержимого -->
 <div class="balance-fixed">
   <div class="balance-inner">
     <div class="balance-panel">
@@ -372,6 +390,16 @@ function updateNumbers(){
   $('sumFree').textContent=money(f);
 }
 
+function showMessage(parent,message){
+  var old=parent.querySelector('.control-error');
+  if(old)old.parentNode.removeChild(old);
+  var el=document.createElement('div');
+  el.className='control-error';
+  el.style.cssText='font-size:11px;color:var(--danger);margin-top:8px';
+  el.textContent=message;
+  parent.appendChild(el);
+}
+
 function createAmountControl(value,max,onChange){
   var wrap=document.createElement('div');
   var control=document.createElement('div');
@@ -452,16 +480,6 @@ function createAmountControl(value,max,onChange){
   wrap.appendChild(control);
   wrap.appendChild(hint);
   return wrap;
-}
-
-function showMessage(parent,message){
-  var old=parent.querySelector('.control-error');
-  if(old)old.parentNode.removeChild(old);
-  var el=document.createElement('div');
-  el.className='control-error';
-  el.style.cssText='font-size:11px;color:var(--danger);margin-top:8px';
-  el.textContent=message;
-  parent.appendChild(el);
 }
 
 function makeCategory(item){
