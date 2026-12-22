@@ -1,292 +1,580 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f4f5f7">
-<title>INJECTUM</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Balance — Finance System</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
-:root{
-  --paper:#f4f5f7;
-  --surface:#ffffff;
-  --ink:#1c1d1b;
-  --muted:#8a8b86;
-  --line:#e8e9eb;
-  --dark:#1a1b18;
-  --accent:#7a8570;
-  --red:#b65d50;
-  --red-bg:#f8e9e5;
-  --green:#5a6b55;
-  --green-bg:#e8eee6;
-  --shadow:0 8px 22px rgba(28,29,27,.04);
+:root {
+  --bg:#f4f4f1;
+  --card:#fff;
+  --ink:#191919;
+  --muted:#888;
+  --line:#e9e9e5;
+  --green:#327b58;
+  --red:#b44d4d;
+  --yellow:#e9dfb9;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-.app{max-width:1480px;margin:auto;padding:24px 28px 40px}
-.topbar{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 20px;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:12px}
-.brand-mark{width:34px;height:34px;background:var(--dark);color:#c5cfc0;display:grid;place-items:center;border-radius:9px;font:500 15px "DM Mono",monospace}
-.brand-name{font-size:14px;font-weight:800;letter-spacing:.2em}
-.today{font:11px "DM Mono",monospace;color:var(--muted);letter-spacing:.04em}
-.layout{display:grid;grid-template-columns:190px minmax(0,1fr);gap:26px;padding-top:24px}
-.sidebar{align-self:start;position:sticky;top:20px}
-.side-label{font:10px "DM Mono",monospace;letter-spacing:.14em;color:#9a9b95;padding:0 10px 10px}
-.nav{display:grid;gap:3px}
-.nav button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;color:#6e6f69;text-align:left;padding:10px 11px;border-radius:9px;font-weight:600;font-size:12px;transition:.15s}
-.nav button:hover{background:#eceeef;color:var(--ink)}
-.nav button.active{background:var(--dark);color:#f7f8f6;box-shadow:0 4px 12px #1a1b1820}
-.nav-icon{width:16px;text-align:center;font-size:13px;color:var(--muted)}
-.nav button.active .nav-icon{color:#b8c2b0}
-.content{min-width:0}
-.hero{background:var(--dark);color:#f4f5f2;border-radius:18px;padding:24px 26px 20px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
-.hero:after{content:"I";position:absolute;right:28px;top:-44px;font:190px/1 "DM Mono",monospace;color:#ffffff06;pointer-events:none}
-.hero-top{font:10px "DM Mono",monospace;color:#b8c2b0;letter-spacing:.16em;text-transform:uppercase}
-.hero h1{font-size:clamp(22px,2.6vw,30px);line-height:1.2;letter-spacing:-.035em;font-weight:600;margin:10px 0 6px;white-space:nowrap}
-.hero p{margin:0;color:#a8aaa3;font-size:12px;max-width:460px}
-.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:22px 0 12px}
-.kicker{font:10px "DM Mono",monospace;color:#8a9085;letter-spacing:.14em;text-transform:uppercase}
-.section-head h2{font-size:19px;letter-spacing:-.03em;margin:2px 0 1px;font-weight:700}
-.section-head p{font-size:11px;color:var(--muted);margin:0}
-.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:8px 12px;font-size:11px;font-weight:700;transition:.15s}
-.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
-.btn.primary{background:var(--dark);color:#f7f8f6;border-color:var(--dark)}
-.btn.primary em{color:#b8c2b0;font-style:normal}
-.toolbar{display:flex;align-items:center;gap:8px;margin:0 0 12px;flex-wrap:wrap}
-.search,.filter{height:36px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:0 11px;color:var(--ink);outline:none;font-size:11px}
-.search{width:min(100%,300px)}
-.search:focus,.filter:focus,.field input:focus,.field textarea:focus,.field select:focus{border-color:#9aa58f;box-shadow:0 0 0 3px #7a857015}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.entry{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:12px 13px;display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;transition:.15s}
-.entry:hover{border-color:#d4d6d9;transform:translateY(-1px);box-shadow:var(--shadow)}
-.entry-title{font-size:12px;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
-.entry-index{font:9px "DM Mono",monospace;color:#a0a29a;margin-bottom:3px}
-.tools{display:flex;gap:2px;flex-shrink:0}
-.iconbtn{width:26px;height:26px;border:0;border-radius:6px;background:transparent;color:#91938c;font-size:12px}
-.iconbtn:hover{background:#eef0ef;color:var(--ink)}
-.events{display:grid;gap:6px}
-.event{display:grid;grid-template-columns:64px minmax(0,1fr) 58px 64px auto;gap:10px;align-items:center;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
-.event-date{font:11px "DM Mono",monospace;color:#6d7568}
-.event-name{font-weight:700;font-size:12px}
-.event-type{font:9px "DM Mono",monospace;letter-spacing:.06em;color:#6e6f69;background:#f0f1f2;border-radius:5px;padding:3px 6px;text-align:center}
-.event-age{font:10px "DM Mono",monospace;color:var(--muted);text-align:right}
-.event-age b{color:var(--ink);font-size:12px;font-weight:500}
-.event-tools{display:flex;gap:1px}
-.assets-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:7px}
-.asset{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 10px;min-width:0;transition:.15s;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.asset.owned{background:var(--green-bg);border-color:#d0d9cc}
-.asset.missing{background:var(--red-bg);border-color:#e8d5d0}
-.asset:hover{box-shadow:var(--shadow);transform:translateY(-1px)}
-.asset-name{font-size:11px;font-weight:650;line-height:1.3;overflow-wrap:anywhere;flex:1;min-width:0}
-.status{border:0;border-radius:5px;padding:4px 7px;font:9px "DM Mono",monospace;letter-spacing:.02em;white-space:nowrap;flex-shrink:0}
-.status.owned{background:#d8e2d4;color:var(--green)}
-.status.missing{background:#f0d9d4;color:var(--red)}
-.status.unknown{background:#f1f2f3;color:#85878a}
-.asset .tools{opacity:.25;flex-shrink:0}
-.asset:hover .tools{opacity:1}
-.empty{padding:32px 16px;text-align:center;color:var(--muted);border:1px dashed #d6d8db;border-radius:12px;font-size:12px}
-.footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:36px;padding:14px 2px 0;border-top:1px solid var(--line);color:#9a9b95;font:9px "DM Mono",monospace;letter-spacing:.1em}
-.easter{opacity:0;font-size:9px;transition:opacity .4s;cursor:default;user-select:none}
-.easter:hover{opacity:.35}
-.modal-back{position:fixed;inset:0;background:#14151470;backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
-.modal-back.show{display:flex}
-.modal{width:min(100%,420px);background:var(--surface);border-radius:16px;padding:20px;box-shadow:0 20px 60px #00000028}
-.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
-.modal h3{margin:0;font-size:16px;letter-spacing:-.03em}
-.close{border:0;background:#f0f1f2;width:28px;height:28px;border-radius:7px;color:#6e6f69}
-.field{margin:11px 0}
-.field label{display:block;font:10px "DM Mono",monospace;color:var(--muted);letter-spacing:.08em;margin-bottom:5px;text-transform:uppercase}
-.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px 10px;background:#fff;color:var(--ink);outline:none;font-size:12px}
-.field textarea{min-height:90px;resize:vertical}
-.hint{font-size:10px;color:var(--muted);line-height:1.4;margin-top:6px}
-.modal-actions{display:flex;justify-content:flex-end;gap:6px;margin-top:16px}
-@media(max-width:900px){
-  .app{padding:16px}
-  .layout{grid-template-columns:1fr;gap:14px}
-  .sidebar{position:static}
-  .side-label{display:none}
-  .nav{display:flex;overflow:auto;padding-bottom:2px}
-  .nav button{width:auto;white-space:nowrap;padding:8px 10px}
-  .hero h1{white-space:normal}
-  .assets-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  padding:35px 20px;
 }
-@media(max-width:560px){
-  .app{padding:12px}
-  .topbar{padding-bottom:14px}
-  .brand-name{font-size:13px}
-  .layout{padding-top:14px}
-  .hero{padding:18px 16px;border-radius:14px}
-  .hero:after{right:8px;font-size:150px}
-  .grid{grid-template-columns:1fr}
-  .section-head h2{font-size:16px}
-  .event{grid-template-columns:50px minmax(0,1fr) auto;gap:6px;padding:9px}
-  .event-type{display:none}
-  .assets-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}
+.app{max-width:1100px;margin:auto}
+header{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-bottom:25px;border-bottom:1px solid var(--line);
+}
+.logo{font-size:21px;font-weight:750;letter-spacing:-1px}
+.logo span{font-weight:300;color:#999}
+.date{font-size:11px;color:var(--muted);letter-spacing:1px}
+h1{font-size:32px;letter-spacing:-1.5px;margin:32px 0 5px}
+.subtitle{font-size:12px;color:var(--muted)}
+.stats{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:12px;margin:27px 0;
+}
+.card{
+ background:var(--card);border:1px solid var(--line);
+ border-radius:12px;padding:20px;
+}
+.stat-label{font-size:11px;color:var(--muted);margin-bottom:13px}
+.stat-value{font-size:25px;font-weight:650;letter-spacing:-1px}
+.stat-value small{font-size:13px;font-weight:400}
+.green{color:var(--green)}
+.red{color:var(--red)}
+.section-title{
+ display:flex;justify-content:space-between;align-items:center;
+ margin:35px 0 14px;
+}
+.section-title h2{font-size:16px;margin:0;letter-spacing:-.4px}
+button{
+ border:0;background:var(--ink);color:white;padding:11px 16px;
+ border-radius:7px;font-size:12px;cursor:pointer;
+}
+button:hover{opacity:.8}
+button.secondary{background:#eee;color:#222}
+button.danger{background:#f8eaea;color:var(--red)}
+button.small{padding:7px 10px;font-size:11px}
+.people{
+ display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+ gap:12px;
+}
+.person{padding:18px}
+.person-head{display:flex;justify-content:space-between;align-items:center}
+.person-name{font-weight:650;font-size:15px}
+.person-total{font-size:22px;font-weight:650;margin:17px 0 5px}
+.wallets{border-top:1px solid var(--line);margin-top:15px;padding-top:10px}
+.wallet{display:flex;justify-content:space-between;padding:7px 0;font-size:12px}
+.wallet span:first-child{color:var(--muted)}
+.wallet-actions{display:flex;gap:6px;margin-top:12px}
+.wallet-actions button{flex:1}
+.layout{
+ display:grid;grid-template-columns:1fr 1fr;gap:14px;
+}
+.panel{padding:20px}
+.panel h3{font-size:13px;margin:0 0 18px}
+form{display:flex;flex-direction:column;gap:12px}
+label{font-size:11px;color:var(--muted);display:block;margin-bottom:6px}
+input,select{
+ width:100%;padding:12px;border:1px solid var(--line);
+ border-radius:7px;background:#fafaf9;color:var(--ink);
+ font:inherit;font-size:13px;outline:none;
+}
+input:focus,select:focus{border-color:#888}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.submit{margin-top:4px;width:100%;padding:13px}
+.transactions{overflow:hidden}
+.tx{
+ display:grid;grid-template-columns:1fr auto auto;
+ gap:15px;align-items:center;padding:15px 0;
+ border-bottom:1px solid var(--line);
+}
+.tx:last-child{border:0}
+.tx-title{font-size:13px;font-weight:600}
+.tx-info{font-size:11px;color:var(--muted);margin-top:5px}
+.tx-amount{font-size:14px;font-weight:650;white-space:nowrap}
+.tx-delete{background:transparent;color:#aaa;padding:5px}
+.empty{text-align:center;padding:35px;color:var(--muted);font-size:12px}
+.note{font-size:10px;color:var(--muted);margin-top:15px;line-height:1.6}
+.overlay{
+ position:fixed;inset:0;background:#0007;display:none;
+ align-items:center;justify-content:center;padding:15px;z-index:5;
+}
+.modal{
+ background:white;width:100%;max-width:400px;padding:24px;
+ border-radius:13px;max-height:90vh;overflow:auto;
+}
+.modal h3{margin:0 0 20px}
+.modal form{gap:14px}
+.modal-buttons{display:flex;gap:8px;margin-top:5px}
+.modal-buttons button{flex:1}
+footer{
+ margin-top:40px;padding-top:18px;border-top:1px solid var(--line);
+ display:flex;justify-content:space-between;color:#aaa;font-size:10px;
+ letter-spacing:1px;
+}
+@media(max-width:700px){
+ body{padding:20px 14px}
+ .stats{grid-template-columns:1fr 1fr}
+ .stat-value{font-size:21px}
+ .layout{grid-template-columns:1fr}
+ h1{font-size:27px}
+ .tx{gap:8px}
 }
 </style>
 </head>
 <body>
 <div class="app">
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-mark">i.</div>
-      <div class="brand-name">INJECTUM</div>
-    </div>
-    <span class="today" id="today"></span>
-  </header>
-  <div class="layout">
-    <aside class="sidebar">
-      <div class="side-label">WORKSPACE</div>
-      <nav class="nav">
-        <button class="active" data-tab="notes"><span class="nav-icon">⌁</span> Заметки</button>
-        <button data-tab="plans"><span class="nav-icon">↗</span> Планы</button>
-        <button data-tab="events"><span class="nav-icon">◷</span> События</button>
-        <button data-tab="assets"><span class="nav-icon">▦</span> Имущество</button>
-      </nav>
-    </aside>
-    <main class="content">
-      <section class="hero">
-        <div class="hero-top" id="greeting">Добрый день, Дмитрий</div>
-        <h1>Structure creates freedom.</h1>
-        <p>Личное пространство. Мысли, планы, события и имущество в единой системе.</p>
-      </section>
-      <section id="view"></section>
-      <footer class="footer">
-        <span>INJECTUM © 2026</span>
-        <span class="easter" title="">одобрено кокосом 🥥</span>
-        <span>ENGINEERED WITH INTENTION</span>
-      </footer>
-    </main>
-  </div>
+<header>
+ <div class="logo">BALANCE <span>/ finance</span></div>
+ <div class="date" id="today"></div>
+</header>
+
+<h1>Financial Overview</h1>
+<div class="subtitle">Общий финансовый учёт участников</div>
+
+<div class="stats">
+ <div class="card">
+  <div class="stat-label">ОБЩИЙ БАЛАНС</div>
+  <div class="stat-value" id="total">0 ₽</div>
+ </div>
+ <div class="card">
+  <div class="stat-label">ДОХОДЫ</div>
+  <div class="stat-value green" id="income">0 ₽</div>
+ </div>
+ <div class="card">
+  <div class="stat-label">РАСХОДЫ</div>
+  <div class="stat-value red" id="expense">0 ₽</div>
+ </div>
+ <div class="card">
+  <div class="stat-label">ДОЛГ ПО КРЕДИТКАМ</div>
+  <div class="stat-value red" id="debt">0 ₽</div>
+ </div>
 </div>
-<div class="modal-back" id="modal">
-  <div class="modal">
-    <div class="modal-head">
-      <h3 id="modal-title">Новая запись</h3>
-      <button class="close" id="close">×</button>
-    </div>
-    <div id="modal-fields"></div>
-    <div class="modal-actions">
-      <button class="btn" id="cancel">Отмена</button>
-      <button class="btn primary" id="save"><em>Сохранить</em></button>
-    </div>
-  </div>
+
+<div class="section-title">
+ <h2>Участники</h2>
+ <button onclick="openPerson()">+ Добавить человека</button>
 </div>
+<div class="people" id="people"></div>
+
+<div class="section-title">
+ <h2>Новая операция</h2>
+</div>
+<div class="layout">
+ <div class="card panel">
+  <h3>Операция</h3>
+  <form id="txForm">
+   <div>
+    <label>ТИП ОПЕРАЦИИ</label>
+    <select id="type">
+     <option value="income">Доход</option>
+     <option value="expense">Расход</option>
+     <option value="transfer">Перевод между счетами</option>
+    </select>
+   </div>
+   <div>
+    <label>УЧАСТНИК</label>
+    <select id="person" required></select>
+   </div>
+   <div class="row">
+    <div>
+     <label id="fromLabel">СЧЁТ / ИСТОЧНИК</label>
+     <select id="from"></select>
+    </div>
+    <div id="toWrap" style="display:none">
+     <label>КУДА</label>
+     <select id="to"></select>
+    </div>
+   </div>
+   <div>
+    <label>СУММА, ₽</label>
+    <input id="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required>
+   </div>
+   <div>
+    <label>НАЗНАЧЕНИЕ / КАТЕГОРИЯ</label>
+    <input id="category" placeholder="Например: продукты, зарплата">
+   </div>
+   <div>
+    <label>КОММЕНТАРИЙ</label>
+    <input id="comment" placeholder="Откуда или на что">
+   </div>
+   <button class="submit" type="submit">Сохранить операцию</button>
+  </form>
+ </div>
+
+ <div class="card panel">
+  <h3>Структура финансов</h3>
+  <div class="wallet" style="font-size:13px">
+   <span>Наличные</span><b id="cashTotal">0 ₽</b>
+  </div>
+  <div class="wallet" style="font-size:13px">
+   <span>Копилки</span><b id="savingTotal">0 ₽</b>
+  </div>
+  <div class="wallet" style="font-size:13px">
+   <span>Долг по кредитным картам</span><b class="red" id="creditTotal">0 ₽</b>
+  </div>
+  <div class="wallet" style="font-size:13px">
+   <span>Чистый капитал</span><b id="netTotal">0 ₽</b>
+  </div>
+  <div class="note">
+   Чистый капитал = наличные + накопления − задолженность по кредитным картам.
+   Переводы между своими счетами не считаются доходами или расходами.
+  </div>
+  <div style="border-top:1px solid var(--line);margin-top:20px;padding-top:18px">
+   <h3>Управление данными</h3>
+   <button class="secondary" onclick="exportData()">Экспорт JSON</button>
+   <button class="secondary" onclick="document.getElementById('importFile').click()">Импорт JSON</button>
+   <input type="file" id="importFile" accept=".json" style="display:none">
+  </div>
+ </div>
+</div>
+
+<div class="section-title">
+ <h2>История операций</h2>
+ <button class="secondary small" onclick="clearHistory()">Очистить историю</button>
+</div>
+<div class="card transactions" id="history"></div>
+
+<footer>
+ <span>BALANCE © 2026</span>
+ <span>PERSONAL FINANCE SYSTEM</span>
+</footer>
+</div>
+
+<div class="overlay" id="personModal">
+ <div class="modal">
+  <h3>Новый участник</h3>
+  <form id="personForm">
+   <div><label>ИМЯ</label><input id="newName" placeholder="Имя человека" required></div>
+   <div class="row">
+    <div><label>НАЛИЧНЫЕ, ₽</label><input id="newCash" type="number" min="0" value="0"></div>
+    <div><label>КОПИЛКА, ₽</label><input id="newSavings" type="number" min="0" value="0"></div>
+   </div>
+   <div class="row">
+    <div><label>ЛИМИТ КРЕДИТКИ, ₽</label><input id="newLimit" type="number" min="0" value="0"></div>
+    <div><label>УЖЕ ДОЛЖЕН, ₽</label><input id="newDebt" type="number" min="0" value="0"></div>
+   </div>
+   <div class="modal-buttons">
+    <button type="button" class="secondary" onclick="closePerson()">Отмена</button>
+    <button type="submit">Добавить</button>
+   </div>
+  </form>
+ </div>
+</div>
+
+<div class="overlay" id="editModal">
+ <div class="modal">
+  <h3>Настройка счёта</h3>
+  <form id="editForm">
+   <div><label>СЧЁТ</label><select id="editWallet"></select></div>
+   <div><label id="editLabel">СУММА, ₽</label><input id="editValue" type="number" min="0" step="0.01" required></div>
+   <div class="modal-buttons">
+    <button type="button" class="secondary" onclick="closeEdit()">Отмена</button>
+    <button type="submit">Сохранить</button>
+   </div>
+  </form>
+ </div>
+</div>
+
 <script>
-const initial={
-  notes:["Трудоустроиться в РЖД","Переезд в новую квартиру в феврале","Оптимизация работы через ИИ","Поменять аккумулятор на телефоне","Попробовать сделать сайт"],
-  plans:["Отработать целевой договор в РЖД","Купить машину весной 2027","Ипотека в дальнейшей перспективе","Купить 3D-принтер за 60000"],
-  events:[
-    {name:"Марий",type:"НГ",date:"2000-01-01"},{name:"Ольга",type:"НГ",date:"2000-01-01"},{name:"Артем",type:"НГ",date:"2000-01-01"},{name:"Денис",type:"НГ",date:"2000-01-01"},{name:"Влад-р",type:"НГ",date:"2000-01-01"},{name:"Юлия",type:"НГ",date:"2000-01-01"},
-    {name:"Мария",type:"ДР",date:"1979-01-22"},{name:"Ольга",type:"14",date:"2000-02-14"},{name:"Влад-р",type:"23",date:"2000-02-23"},{name:"Денис",type:"23",date:"2000-02-23"},{name:"Артем",type:"23",date:"2000-02-23"},{name:"Ольга",type:"ДР",date:"2003-03-01"},{name:"Ольга",type:"8М",date:"2000-03-08"},{name:"Мария",type:"8М",date:"2000-03-08"},{name:"Юлия",type:"8М",date:"2000-03-08"},{name:"Артем",type:"ДР",date:"2014-06-10"},{name:"Денис",type:"ДР",date:"1976-09-23"},{name:"Артем П",type:"ДР",date:"1990-10-10"},{name:"Влад-р",type:"ДР",date:"1977-10-27"},{name:"Юлия",type:"ДР",date:"1983-11-26"},{name:"Евгений",type:"ДР",date:"1979-12-26"}
-  ],
-  assets:["Фен","Часы","Утюг","Кейс","Икона","Плита","Насос","Книга","Одежда","Машина","Посуда","Чайник","Бритва","Мебель","SOS box","Блендер","Принтер","Пылесос","Картина","Награды","Монитор","Квартира","Проектор","Документы","Телевизор","Кофемашина","Инструменты","Вентилятор","JBL Flip 5","Apple iMac","Apple Watch","Холодильник","JBL Boombox","Apple iPhone","Apple AirTag","Отпариватель","Apple MacBook","PlayStation 4","Робот-пылесос","Яндекс Станция","Электросамокат","Стиральная машина","Альбом фотографий","Apple Magic Mouse","Очиститель воздуха","Камера видеонаблюдения","3D-принтер"].map(name=>({name,status:"unknown"}))
+const KEY='balance_finance_v1';
+let data=JSON.parse(localStorage.getItem(KEY)||'null')||{
+ people:[],transactions:[]
 };
-let data;
-try{
-  const saved=localStorage.getItem("injectum-data");
-  data=saved?JSON.parse(saved):structuredClone(initial);
-  if(!data.assets)data.assets=structuredClone(initial.assets);
-}catch(e){data=structuredClone(initial)}
-let active="notes",editing=null,search="",assetFilter="all";
-const $=s=>document.querySelector(s);
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function persist(){localStorage.setItem("injectum-data",JSON.stringify(data))}
-function age(date){
-  let d=new Date(date+"T12:00:00"),n=new Date();
-  let a=n.getFullYear()-d.getFullYear();
-  if(n.getMonth()<d.getMonth()||(n.getMonth()===d.getMonth()&&n.getDate()<d.getDate()))a--;
-  return a;
+let editingPerson=null;
+
+const money=n=>(Number(n)||0).toLocaleString('ru-RU',{
+ maximumFractionDigits:2
+})+' ₽';
+const el=id=>document.getElementById(id);
+const save=()=>{
+ localStorage.setItem(KEY,JSON.stringify(data));
+ render();
+};
+
+const walletNames={
+ cash:'Наличные',
+ savings:'Копилка',
+ credit:'Кредитная карта'
+};
+
+function personById(id){
+ return data.people.find(p=>p.id===id);
 }
-function fmt(date){
-  if(!date)return "";
-  let d=new Date(date+"T12:00:00");
-  return d.toLocaleDateString("ru-RU",{day:"2-digit",month:"short"}).replace(".","");
+function getBalance(p,w){
+ return Number(p[w])||0;
 }
-function heading(k,title,desc,add=true){
-  return `<div class="section-head"><div><div class="kicker">${k}</div><h2>${title}</h2><p>${desc}</p></div>${add?'<button class="btn primary" id="add">＋ Добавить</button>':""}</div>`;
+function net(p){
+ return p.cash+p.savings-p.credit;
 }
-function tools(type,i){
-  return `<div class="tools"><button class="iconbtn" data-edit="${type}" data-i="${i}" title="Изменить">↗</button><button class="iconbtn" data-del="${type}" data-i="${i}" title="Удалить">×</button></div>`;
-}
+function openPerson(){el('personModal').style.display='flex'}
+function closePerson(){el('personModal').style.display='none'}
+
+el('personForm').onsubmit=e=>{
+ e.preventDefault();
+ const limit=Number(el('newLimit').value)||0;
+ const debt=Number(el('newDebt').value)||0;
+ if(debt>limit && limit>0){
+  alert('Задолженность не может превышать лимит.');
+  return;
+ }
+ data.people.push({
+  id:crypto.randomUUID(),
+  name:el('newName').value.trim(),
+  cash:Number(el('newCash').value)||0,
+  savings:Number(el('newSavings').value)||0,
+  credit:debt,
+  limit:limit
+ });
+ e.target.reset();
+ closePerson();
+ save();
+};
+
 function render(){
-  document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===active));
-  let v=$("#view"),html="";
-  if(active==="notes"||active==="plans"){
-    let arr=data[active].map((x,i)=>({x,i})).filter(o=>o.x.toLowerCase().includes(search.toLowerCase()));
-    html=heading(active==="notes"?"NOTES":"PLANS",active==="notes"?"Заметки":"Планы",active==="notes"?"Мысли, текущие задачи и идеи.":"Долгосрочные цели и то, к чему предстоит прийти.")+
-    `<div class="toolbar"><input class="search" id="search" placeholder="Поиск..." value="${esc(search)}"></div>`+
-    (arr.length?`<div class="grid">${arr.map(o=>`<article class="entry"><div><div class="entry-index">${String(o.i+1).padStart(2,"0")}</div><div class="entry-title">${esc(o.x)}</div></div>${tools(active,o.i)}</article>`).join("")}</div>`:'<div class="empty">Записей пока нет.</div>');
-  }
-  if(active==="events"){
-    let arr=data.events.map((x,i)=>({...x,i})).filter(x=>(x.name+" "+x.type+" "+x.date).toLowerCase().includes(search.toLowerCase())).sort((a,b)=>a.date.slice(5).localeCompare(b.date.slice(5)));
-    html=heading("CALENDAR","События","Дни рождения, семейные даты и памятные события.")+
-    `<div class="toolbar"><input class="search" id="search" placeholder="Поиск по событиям..." value="${esc(search)}"></div>`+
-    (arr.length?`<div class="events">${arr.map(x=>`<div class="event"><div class="event-date">${fmt(x.date)}</div><div class="event-name">${esc(x.name)}</div><div class="event-type">${esc(x.type)}</div><div class="event-age">${x.type==="ДР"?`<b>${age(x.date)}</b> лет`:""}</div><div class="event-tools">${tools("events",x.i)}</div></div>`).join("")}</div>`:'<div class="empty">Событий не найдено.</div>');
-  }
-  if(active==="assets"){
-    let arr=data.assets.map((x,i)=>({...x,i})).filter(x=>x.name.toLowerCase().includes(search.toLowerCase())&&(assetFilter==="all"||x.status===assetFilter));
-    html=heading("PROPERTY","Имущество","Личный каталог. Нажми на статус, чтобы изменить.")+
-    `<div class="toolbar"><input class="search" id="search" placeholder="Найти..." value="${esc(search)}"><select class="filter" id="asset-filter"><option value="all">Всё</option><option value="owned">Имеется</option><option value="missing">Купить</option><option value="unknown">Не отмечено</option></select></div>`+
-    `<div class="assets-grid">${arr.map(x=>`<article class="asset ${x.status}"><div class="asset-name">${esc(x.name)}</div><button class="status ${x.status}" data-status="${x.i}">${x.status==="owned"?"✓":x.status==="missing"?"＋":"○"}</button>${tools("assets",x.i)}</article>`).join("")}</div>`+(arr.length?"":'<div class="empty">Ничего не найдено.</div>');
-  }
-  v.innerHTML=html;
-  let add=$("#add");if(add)add.onclick=()=>openModal();
-  let si=$("#search");if(si)si.oninput=e=>{search=e.target.value;let p=search.length;render();$("#search").focus();$("#search").setSelectionRange(p,p)};
-  let fi=$("#asset-filter");if(fi){fi.value=assetFilter;fi.onchange=e=>{assetFilter=e.target.value;render()}}
-  v.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>openModal(b.dataset.edit,+b.dataset.i));
-  v.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{let t=b.dataset.del,i=+b.dataset.i;if(confirm("Удалить?")){data[t].splice(i,1);persist();render()}});
-  v.querySelectorAll("[data-status]").forEach(b=>b.onclick=()=>{let x=data.assets[+b.dataset.status];x.status=x.status==="unknown"?"owned":x.status==="owned"?"missing":"unknown";persist();render()});
+ let cash=0,savings=0,credit=0,income=0,expense=0;
+ data.people.forEach(p=>{
+  cash+=p.cash;savings+=p.savings;credit+=p.credit;
+ });
+ data.transactions.forEach(t=>{
+  if(t.type==='income')income+=t.amount;
+  if(t.type==='expense')expense+=t.amount;
+ });
+ el('cashTotal').textContent=money(cash);
+ el('savingTotal').textContent=money(savings);
+ el('creditTotal').textContent=money(credit);
+ el('netTotal').textContent=money(cash+savings-credit);
+ el('total').textContent=money(cash+savings-credit);
+ el('income').textContent=money(income);
+ el('expense').textContent=money(expense);
+ el('debt').textContent=money(credit);
+
+ el('people').innerHTML=data.people.length?
+ data.people.map(p=>`
+ <div class="card person">
+  <div class="person-head">
+   <div class="person-name">${esc(p.name)}</div>
+   <button class="danger small" onclick="removePerson('${p.id}')">×</button>
+  </div>
+  <div class="person-total">${money(net(p))}</div>
+  <div class="subtitle">Чистый баланс</div>
+  <div class="wallets">
+   <div class="wallet"><span>Наличные</span><b>${money(p.cash)}</b></div>
+   <div class="wallet"><span>Копилка</span><b>${money(p.savings)}</b></div>
+   <div class="wallet"><span>Долг по кредитке</span><b class="red">${money(p.credit)}</b></div>
+   <div class="wallet"><span>Свободный лимит</span><b>${money(Math.max(0,p.limit-p.credit))}</b></div>
+  </div>
+  <div class="wallet-actions">
+   <button class="secondary small" onclick="editAccount('${p.id}')">Счета</button>
+  </div>
+ </div>`).join(''):
+ '<div class="empty">Добавьте первого участника</div>';
+
+ el('person').innerHTML=data.people.map(p=>
+ `<option value="${p.id}">${esc(p.name)}</option>`).join('');
+
+ updateWallets();
+
+ el('history').innerHTML=data.transactions.length?
+ [...data.transactions].reverse().map(t=>`
+ <div class="tx">
+  <div>
+   <div class="tx-title">${esc(t.category||'Операция')}</div>
+   <div class="tx-info">${esc(t.personName)} · ${esc(t.details)} · ${esc(t.date)}</div>
+   ${t.comment?`<div class="tx-info">${esc(t.comment)}</div>`:''}
+  </div>
+  <div class="tx-amount ${t.type==='income'?'green':t.type==='expense'?'red':''}">
+   ${t.type==='income'?'+':t.type==='expense'?'−':'↔'}${money(t.amount)}
+  </div>
+  <button class="tx-delete" onclick="deleteTx('${t.id}')">×</button>
+ </div>`).join(''):
+ '<div class="empty">Операций пока нет</div>';
 }
-function openModal(type=active,index=null){
-  editing={type,index};
-  let item=index===null?null:data[type][index];
-  $("#modal-title").textContent=index===null?"Новая запись":"Редактировать";
-  let f="";
-  if(type==="notes"||type==="plans")f=`<div class="field"><label>Текст</label><textarea id="f-text" autofocus>${esc(item||"")}</textarea></div>`;
-  if(type==="assets")f=`<div class="field"><label>Название</label><input id="f-name" value="${esc(item?.name||"")}" autofocus></div><div class="field"><label>Состояние</label><select id="f-status"><option value="unknown">Не отмечено</option><option value="owned">Имеется</option><option value="missing">Купить</option></select></div>`;
-  if(type==="events")f=`<div class="field"><label>Имя / событие</label><input id="f-name" value="${esc(item?.name||"")}"></div><div class="field"><label>Тип</label><select id="f-type">${["ДР","НГ","8М","14","23","Другое"].map(t=>`<option ${item?.type===t?"selected":""}>${t}</option>`).join("")}</select></div><div class="field"><label>Дата</label><input id="f-date" type="date" value="${esc(item?.date||"")}"></div><div class="hint">Для «ДР» возраст считается автоматически.</div>`;
-  $("#modal-fields").innerHTML=f;
-  if(type==="assets"&&item)$("#f-status").value=item.status;
-  $("#modal").classList.add("show");
+
+function esc(s){
+ return String(s??'').replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;',
+ '"':'&quot;',"'":'&#39;'
+ }[c]));
 }
-function closeModal(){$("#modal").classList.remove("show");editing=null}
-$("#cancel").onclick=closeModal;
-$("#close").onclick=closeModal;
-$("#modal").onclick=e=>{if(e.target.id==="modal")closeModal()};
-$("#save").onclick=()=>{
-  if(!editing)return;
-  let {type,index}=editing,item;
-  if(type==="notes"||type==="plans"){
-    item=$("#f-text").value.trim();
-    if(!item)return alert("Заполни текст.");
-  }else if(type==="assets"){
-    let name=$("#f-name").value.trim();
-    if(!name)return alert("Укажи название.");
-    item={name,status:$("#f-status").value};
+
+function updateWallets(){
+ const p=personById(el('person').value);
+ const type=el('type').value;
+ const options=Object.keys(walletNames).map(w=>
+ `<option value="${w}">${walletNames[w]}</option>`).join('');
+ el('from').innerHTML=options;
+ el('to').innerHTML=options;
+ el('toWrap').style.display=type==='transfer'?'block':'none';
+ el('fromLabel').textContent=type==='income'?'ЗАЧИСЛЕНИЕ НА': 'СЧЁТ / ИСТОЧНИК';
+ if(p){
+  el('from').value=type==='income'?'cash':'cash';
+  el('to').value='savings';
+ }
+}
+el('type').onchange=updateWallets;
+el('person').onchange=updateWallets;
+
+el('txForm').onsubmit=e=>{
+ e.preventDefault();
+ const p=personById(el('person').value);
+ if(!p){alert('Сначала добавьте участника.');return}
+ const type=el('type').value;
+ const from=el('from').value;
+ const to=el('to').value;
+ const amount=Number(el('amount').value);
+ if(!Number.isFinite(amount)||amount<=0)return;
+ if(type==='transfer'&&from===to){
+  alert('Выберите разные счета.');return;
+ }
+
+ if(type==='income'){
+  if(from==='credit'){
+   alert('Доход нельзя зачислить на кредитный долг. Используйте наличные или копилку.');return;
+  }
+  p[from]+=amount;
+ }
+ if(type==='expense'){
+  if(from==='credit'){
+   if(p.limit<=0||p.credit+amount>p.limit){
+    alert('Превышен лимит кредитной карты или он не задан.');return;
+   }
+   p.credit+=amount;
   }else{
-    let name=$("#f-name").value.trim(),date=$("#f-date").value,typeVal=$("#f-type").value;
-    if(!name||!date)return alert("Заполни имя и дату.");
-    item={name,type:typeVal,date};
+   if(p[from]<amount){alert('Недостаточно средств на счёте.');return}
+   p[from]-=amount;
   }
-  if(index===null)data[type].push(item);
-  else data[type][index]=item;
-  persist();closeModal();render();
+ }
+ if(type==='transfer'){
+  if(from==='credit'){
+   if(p.credit<amount){alert('Нельзя перевести больше текущего долга.');return}
+   p.credit-=amount;
+  }else{
+   if(p[from]<amount){alert('Недостаточно средств на счёте.');return}
+   p[from]-=amount;
+  }
+  if(to==='credit'){
+   p.credit-=amount;
+   if(p.credit<0){
+    p[to]=0;
+    p[from]+=amount;
+    alert('Переплата по кредитке невозможна.');
+    return;
+   }
+  }else p[to]+=amount;
+ }
+
+ const details=type==='transfer'?
+ `${walletNames[from]} → ${walletNames[to]}`:
+ type==='income'?`Зачисление: ${walletNames[from]}`:
+ `Списание: ${walletNames[from]}`;
+
+ data.transactions.push({
+  id:crypto.randomUUID(),type,amount,
+  personId:p.id,personName:p.name,
+  category:el('category').value||'Без категории',
+  comment:el('comment').value,
+  details,
+  date:new Date().toLocaleDateString('ru-RU')
+ });
+ e.target.reset();
+ save();
 };
-document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{active=b.dataset.tab;search="";render()});
-function setGreeting(){
-  const h=new Date().getHours();
-  let g="Добрый день";
-  if(h<5||h>=23)g="Доброй ночи";
-  else if(h<12)g="Доброе утро";
-  else if(h>=18)g="Добрый вечер";
-  $("#greeting").textContent=g+", Дмитрий";
+
+function removePerson(id){
+ const p=personById(id);
+ if(!confirm(`Удалить ${p.name} и его операции?`))return;
+ data.people=data.people.filter(x=>x.id!==id);
+ data.transactions=data.transactions.filter(t=>t.personId!==id);
+ save();
 }
-$("#today").textContent=new Date().toLocaleDateString("ru-RU",{day:"2-digit",month:"long",year:"numeric"});
-setGreeting();
+function deleteTx(id){
+ if(!confirm('Удалить операцию? Баланс будет пересчитан.'))return;
+ const t=data.transactions.find(x=>x.id===id);
+ if(!t)return;
+ const p=personById(t.personId);
+ if(!p){data.transactions=data.transactions.filter(x=>x.id!==id);save();return}
+ const w=t.details.match(/(?:Зачисление: |Списание: )(.+)/);
+ const wallet=Object.keys(walletNames).find(k=>walletNames[k]===w?.[1]);
+ if(t.type==='income'){
+  if(wallet==='credit')return;
+  p[wallet]-=t.amount;
+ }
+ if(t.type==='expense'){
+  if(wallet==='credit')p.credit-=t.amount;
+  else p[wallet]+=t.amount;
+ }
+ if(t.type==='transfer'){
+  const parts=t.details.split(' → ');
+  const a=Object.keys(walletNames).find(k=>walletNames[k]===parts[0]);
+  const b=Object.keys(walletNames).find(k=>walletNames[k]===parts[1]);
+  if(a==='credit')p.credit+=t.amount;
+  else p[a]+=t.amount;
+  if(b==='credit')p.credit+=t.amount;
+  else p[b]-=t.amount;
+ }
+ data.transactions=data.transactions.filter(x=>x.id!==id);
+ save();
+}
+function clearHistory(){
+ if(!confirm('Очистить историю? Балансы останутся без изменений.'))return;
+ data.transactions=[];save();
+}
+
+function editAccount(id){
+ editingPerson=id;
+ const p=personById(id);
+ el('editWallet').innerHTML=`
+ <option value="cash">Наличные</option>
+ <option value="savings">Копилка</option>
+ <option value="credit">Долг по кредитке</option>
+ <option value="limit">Кредитный лимит</option>`;
+ el('editValue').value=0;
+ el('editLabel').textContent='НОВОЕ ЗНАЧЕНИЕ, ₽';
+ el('editModal').style.display='flex';
+}
+function closeEdit(){el('editModal').style.display='none'}
+el('editForm').onsubmit=e=>{
+ e.preventDefault();
+ const p=personById(editingPerson);
+ const w=el('editWallet').value;
+ const v=Number(el('editValue').value);
+ if(!p||!Number.isFinite(v)||v<0)return;
+ if(w==='credit'&&p.limit>0&&v>p.limit){
+  alert('Долг не может превышать кредитный лимит.');return;
+ }
+ if(w==='limit'&&v<p.credit){
+  alert('Лимит не может быть меньше текущего долга.');return;
+ }
+ p[w]=v;
+ closeEdit();save();
+};
+
+function exportData(){
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);
+ a.download='balance-backup.json';
+ a.click();
+ URL.revokeObjectURL(a.href);
+}
+el('importFile').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{
+  const d=JSON.parse(await file.text());
+  if(!Array.isArray(d.people)||!Array.isArray(d.transactions))throw Error();
+  if(!confirm('Заменить текущие данные импортированными?'))return;
+  data=d;save();
+ }catch{alert('Некорректный файл.')}
+ e.target.value='';
+};
+el('today').textContent=new Date().toLocaleDateString('ru-RU',{
+ day:'2-digit',month:'long',year:'numeric'
+}).toUpperCase();
 render();
 </script>
 </body>
