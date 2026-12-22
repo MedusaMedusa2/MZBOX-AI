@@ -3,882 +3,479 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#f6f6f4" id="themeColor">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#f7f7f5" id="themeColor">
 <title>INJECTUM LITE</title>
-
 <style>
 :root {
   color-scheme: light;
-  --bg: #f6f6f4;
-  --panel: #ffffff;
-  --text: #20201e;
-  --muted: #92928d;
-  --line: #e9e9e5;
-  --track: #e7e7e3;
-  --fill: #252523;
-  --control: #f1f1ee;
+  --bg:#f7f7f5; --surface:#fff; --text:#20201e;
+  --muted:#85857f; --line:#e7e7e2; --track:#e5e5e0;
+  --accent:#242421; --accentText:#fff; --field:#fff;
 }
-
-html[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #171716;
-  --panel: #222220;
-  --text: #f2f2ef;
-  --muted: #888883;
-  --line: #343431;
-  --track: #41413d;
-  --fill: #eeeeea;
-  --control: #2b2b28;
+:root[data-theme="dark"] {
+  color-scheme:dark;
+  --bg:#171716; --surface:#20201f; --text:#f1f1ed;
+  --muted:#92928b; --line:#353532; --track:#41413d;
+  --accent:#f1f1ed; --accentText:#171716; --field:#20201f;
 }
-
-* {
-  box-sizing: border-box;
-  -webkit-tap-highlight-color: transparent;
-}
-
-html {
-  background: var(--bg);
-  touch-action: pan-y;
-}
-
+* {box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html {background:var(--bg)}
 body {
-  margin: 0;
-  min-height: 100vh;
-  background: var(--bg);
-  color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  -webkit-text-size-adjust: 100%;
-  transition: background .2s, color .2s;
+  margin:0;min-height:100vh;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  -webkit-text-size-adjust:100%;transition:background .18s,color .18s
 }
-
-button, input {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-}
-
-.app {
-  max-width: 560px;
-  margin: 0 auto;
-  padding: 27px 22px 55px;
-}
-
+button,input {font:inherit}
+button {cursor:pointer}
+.app {width:min(calc(100% - 40px),540px);margin:0 auto;padding:26px 0 48px}
 header {
-  height: 42px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  height:40px;display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--line);padding-bottom:18px;box-sizing:content-box
 }
-
-.logo {
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 2px;
+.logo {font-size:14px;font-weight:700;letter-spacing:2px}
+.theme {
+  border:1px solid var(--line);border-radius:20px;padding:7px 12px;
+  background:transparent;color:var(--text);font-size:11px
 }
-
-.theme-switch {
-  border: 1px solid var(--line);
-  background: transparent;
-  color: var(--text);
-  border-radius: 30px;
-  padding: 8px 13px;
-  font-size: 11px;
-  letter-spacing: .3px;
+.balance {padding:42px 0 30px;border-bottom:1px solid var(--line)}
+.kicker {font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+.balance-value {
+  font-size:clamp(38px,10vw,50px);font-weight:550;letter-spacing:-2px;
+  line-height:1.15;margin-top:10px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere
 }
-
-.theme-switch:active {
-  opacity: .6;
-}
-
-.balance {
-  padding: 48px 0 34px;
-  border-bottom: 1px solid var(--line);
-}
-
-.overline {
-  color: var(--muted);
-  font-size: 10px;
-  letter-spacing: 1.6px;
-  text-transform: uppercase;
-}
-
-.balance-number {
-  margin-top: 12px;
-  font-size: clamp(40px, 11vw, 52px);
-  font-weight: 550;
-  letter-spacing: -2.7px;
-  line-height: 1.12;
-  overflow-wrap: anywhere;
-  font-variant-numeric: tabular-nums;
-}
-
-.balance-caption {
-  margin-top: 10px;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.section {
-  padding: 30px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.heading {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 20px;
-}
-
-.heading h2 {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 620;
-  letter-spacing: -.2px;
-}
-
-.heading span {
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.income-fields {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 9px;
-}
-
+.subtle {font-size:12px;color:var(--muted);margin-top:8px}
+.section {padding:27px 0;border-bottom:1px solid var(--line)}
+.section-head {display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:19px}
+.section-head h2 {font-size:14px;font-weight:650;margin:0}
+.section-head span {font-size:11px;color:var(--muted)}
+.income-grid {display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .field {
-  width: 100%;
-  min-width: 0;
-  height: 45px;
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  background: var(--panel);
-  color: var(--text);
-  padding: 0 12px;
-  font-size: 16px;
-  outline: none;
+  width:100%;min-width:0;height:44px;border:1px solid var(--line);
+  border-radius:7px;background:var(--field);color:var(--text);
+  padding:0 12px;font-size:16px;outline:none
 }
-
-.field:focus {
-  border-color: var(--muted);
-}
-
-.field::placeholder {
-  color: var(--muted);
-}
-
+.field::placeholder {color:var(--muted)}
+.field:focus {border-color:var(--muted)}
 .primary {
-  width: 100%;
-  height: 43px;
-  margin-top: 10px;
-  border: 0;
-  border-radius: 7px;
-  background: var(--fill);
-  color: var(--bg);
-  font-size: 12px;
-  font-weight: 600;
+  height:43px;width:100%;margin-top:9px;border:0;border-radius:7px;
+  background:var(--accent);color:var(--accentText);font-size:12px;font-weight:600
 }
-
-.primary:active {
-  opacity: .7;
-}
-
-.categories {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-
-.category {
-  padding: 15px 0 17px;
-  border-bottom: 1px solid var(--line);
-}
-
-.category:last-child {
-  border-bottom: 0;
-}
-
-.category-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 13px;
-}
-
-.category-name {
-  font-size: 13px;
-  font-weight: 550;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.category-amount {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
-}
-
-.amount-text {
-  font-size: 13px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  min-width: 74px;
-  text-align: right;
-}
-
-.remove-category {
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  font-size: 17px;
-  width: 23px;
-  height: 25px;
-  padding: 0;
-  line-height: 1;
-}
-
+.category {padding:15px 0 17px;border-bottom:1px solid var(--line)}
+.category:last-child {border-bottom:0}
+.cat-head {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.cat-name {font-size:13px;font-weight:550;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cat-right {display:flex;align-items:center;gap:7px;flex-shrink:0}
+.cat-value {min-width:76px;text-align:right;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.remove {width:25px;height:25px;border:0;background:transparent;color:var(--muted);font-size:17px;padding:0}
 .range {
-  appearance: none;
-  -webkit-appearance: none;
-  display: block;
-  width: 100%;
-  height: 4px;
-  border: 0;
-  border-radius: 10px;
-  outline: none;
-  background: linear-gradient(
-    to right,
-    var(--fill) 0%,
-    var(--fill) var(--progress, 0%),
-    var(--track) var(--progress, 0%),
-    var(--track) 100%
-  );
-  cursor: pointer;
-  touch-action: pan-y;
+  display:block;width:100%;height:4px;margin:0;border-radius:10px;
+  appearance:none;-webkit-appearance:none;outline:none;
+  background:linear-gradient(to right,var(--accent) 0%,var(--accent) var(--progress,0%),var(--track) var(--progress,0%),var(--track) 100%)
 }
-
 .range::-webkit-slider-thumb {
-  appearance: none;
-  -webkit-appearance: none;
-  width: 17px;
-  height: 17px;
-  border-radius: 50%;
-  background: var(--fill);
-  border: 3px solid var(--bg);
-  box-shadow: 0 0 0 1px var(--fill);
+  appearance:none;-webkit-appearance:none;width:17px;height:17px;
+  border-radius:50%;background:var(--accent);border:3px solid var(--bg);
+  box-shadow:0 0 0 1px var(--accent)
 }
-
 .range::-moz-range-thumb {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: var(--fill);
-  border: 3px solid var(--bg);
-  box-shadow: 0 0 0 1px var(--fill);
+  width:11px;height:11px;border-radius:50%;background:var(--accent);
+  border:3px solid var(--bg);box-shadow:0 0 0 1px var(--accent)
 }
-
-.range:disabled {
-  opacity: .3;
+.range:disabled {opacity:.35}
+.range-labels {display:flex;justify-content:space-between;margin-top:8px;font-size:10px;color:var(--muted)}
+.add-row {display:flex;gap:8px;margin-top:15px}
+.add-row .field {flex:1}
+.add-button,.minor {
+  height:43px;padding:0 14px;border:1px solid var(--line);
+  border-radius:7px;background:transparent;color:var(--text);
+  font-size:11px;white-space:nowrap
 }
-
-.range-hint {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 8px;
-  color: var(--muted);
-  font-size: 10px;
-}
-
-.add-category {
-  display: flex;
-  gap: 9px;
-  margin-top: 15px;
-}
-
-.add-category .field {
-  flex: 1;
-}
-
-.add-button {
-  flex-shrink: 0;
-  height: 45px;
-  padding: 0 16px;
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  color: var(--text);
-  background: transparent;
-  font-size: 12px;
-}
-
-.savings {
-  padding: 30px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.savings-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-}
-
-.savings-number {
-  margin-top: 8px;
-  font-size: 25px;
-  font-weight: 600;
-  letter-spacing: -.8px;
-  font-variant-numeric: tabular-nums;
-}
-
-.savings-buttons {
-  display: flex;
-  gap: 7px;
-}
-
-.small-button {
-  height: 35px;
-  padding: 0 11px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: transparent;
-  color: var(--text);
-  font-size: 11px;
-}
-
-.small-button:active {
-  background: var(--control);
-}
-
-.savings-slider {
-  margin-top: 21px;
-}
-
-.summary {
-  padding-top: 25px;
-}
-
-.summary-line {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 8px 0;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.summary-line strong {
-  color: var(--text);
-  font-size: 12px;
-  font-weight: 550;
-  font-variant-numeric: tabular-nums;
-}
-
-.summary-line.final {
-  margin-top: 8px;
-  padding-top: 17px;
-  border-top: 1px solid var(--line);
-  color: var(--text);
-  font-size: 13px;
-}
-
-.summary-line.final strong {
-  font-size: 15px;
-}
-
-footer {
-  padding-top: 42px;
-  text-align: center;
-  color: var(--muted);
-  font-size: 9px;
-  letter-spacing: 2px;
-}
-
-.notice {
-  min-height: 15px;
-  margin-top: 9px;
-  color: var(--muted);
-  font-size: 11px;
-}
-
-@media (max-width: 370px) {
-  .app {
-    padding-left: 17px;
-    padding-right: 17px;
-  }
-
-  .income-fields {
-    grid-template-columns: 1fr;
-  }
-
-  .savings-top {
-    align-items: flex-start;
-    flex-direction: column;
-  }
+.savings {padding:27px 0;border-bottom:1px solid var(--line)}
+.savings-top {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.savings-value {font-size:25px;font-weight:600;letter-spacing:-.7px;margin-top:7px;font-variant-numeric:tabular-nums}
+.savings-buttons {display:flex;gap:7px}
+.minor {height:34px;padding:0 11px}
+.summary {padding-top:23px}
+.summary-row {display:flex;justify-content:space-between;gap:12px;padding:8px 0;color:var(--muted);font-size:12px}
+.summary-row strong {color:var(--text);font-weight:550;font-variant-numeric:tabular-nums}
+.summary-row.total {margin-top:8px;padding-top:15px;border-top:1px solid var(--line);color:var(--text);font-size:13px}
+.summary-row.total strong {font-size:15px}
+footer {text-align:center;padding-top:38px;color:var(--muted);font-size:9px;letter-spacing:1.8px}
+.empty {padding:10px 0;color:var(--muted);font-size:12px}
+.dialog-backdrop {position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.35)}
+.dialog {width:100%;max-width:340px;padding:21px;border-radius:10px;background:var(--surface)}
+.dialog-title {font-size:14px;font-weight:600;margin-bottom:14px}
+.dialog-actions {display:flex;gap:8px;margin-top:10px}
+.dialog-actions button {flex:1;margin:0}
+@media(max-width:370px) {
+  .app {width:calc(100% - 32px)}
+  .income-grid {grid-template-columns:1fr}
+  .savings-top {align-items:flex-start;flex-direction:column}
 }
 </style>
 </head>
-
 <body>
 <div class="app">
-
 <header>
   <div class="logo">INJECTUM LITE</div>
-  <button class="theme-switch" id="themeButton" type="button">Тёмная тема</button>
+  <button class="theme" id="themeButton" type="button">Тёмная тема</button>
 </header>
 
 <main>
-  <section class="balance">
-    <div class="overline">Свободные средства</div>
-    <div class="balance-number" id="freeBalance">0 ₽</div>
-    <div class="balance-caption">Доступно для распределения</div>
-  </section>
+<section class="balance">
+  <div class="kicker">Свободный остаток</div>
+  <div class="balance-value" id="freeBalance">0 ₽</div>
+  <div class="subtle">Средства, которые ещё не распределены</div>
+</section>
 
-  <section class="section">
-    <div class="heading">
-      <h2>Доход</h2>
-      <span>Пополнение баланса</span>
+<section class="section">
+  <div class="section-head"><h2>Доход</h2><span>Новое поступление</span></div>
+  <form id="incomeForm">
+    <div class="income-grid">
+      <input class="field" id="incomeAmount" type="number" min="1" step="100" inputmode="numeric" placeholder="Сумма, ₽" required>
+      <input class="field" id="incomeSource" type="text" maxlength="40" placeholder="Источник" required>
     </div>
+    <button class="primary" type="submit">Добавить доход</button>
+  </form>
+</section>
 
-    <form id="incomeForm">
-      <div class="income-fields">
-        <input class="field" id="incomeAmount" type="number" min="1" step="100" placeholder="Сумма, ₽" inputmode="numeric" required>
-        <input class="field" id="incomeSource" type="text" maxlength="40" placeholder="Источник дохода" required>
-      </div>
-      <button class="primary" type="submit">Добавить доход</button>
-      <div class="notice" id="incomeNotice"></div>
-    </form>
-  </section>
+<section class="section">
+  <div class="section-head"><h2>Распределение</h2><span id="distributed">0 ₽</span></div>
+  <div id="categories"></div>
+  <form class="add-row" id="categoryForm">
+    <input class="field" id="categoryName" type="text" maxlength="24" placeholder="Новая категория" required>
+    <button class="add-button" type="submit">Добавить</button>
+  </form>
+</section>
 
-  <section class="section">
-    <div class="heading">
-      <h2>Распределение</h2>
-      <span id="distributedLabel">0 ₽</span>
+<section class="savings">
+  <div class="section-head"><h2>Копилка</h2><span>Накопления</span></div>
+  <div class="savings-top">
+    <div>
+      <div class="kicker">Всего накоплено</div>
+      <div class="savings-value" id="savingsValue">0 ₽</div>
     </div>
+    <div class="savings-buttons">
+      <button class="minor" id="savingsAdd" type="button">Пополнить</button>
+      <button class="minor" id="savingsTake" type="button">Снять</button>
+    </div>
+  </div>
+  <div style="margin-top:20px">
+    <input class="range" id="savingsRange" type="range" min="0" max="100" step="100" value="0">
+    <div class="range-labels"><span>0 ₽</span><span id="savingsMax">0 ₽</span></div>
+  </div>
+</section>
 
-    <div class="categories" id="categories"></div>
-
-    <form class="add-category" id="categoryForm">
-      <input class="field" id="newCategory" type="text" maxlength="24" placeholder="Название категории" required>
-      <button class="add-button" type="submit">+ Добавить</button>
-    </form>
-  </section>
-
-  <section class="savings">
-    <div class="heading">
-      <h2>Копилка</h2>
-      <span>Накопления</span>
-    </div>
-
-    <div class="savings-top">
-      <div>
-        <div class="overline">Всего накоплено</div>
-        <div class="savings-number" id="savingsValue">0 ₽</div>
-      </div>
-      <div class="savings-buttons">
-        <button class="small-button" id="savingsAdd" type="button">Пополнить</button>
-        <button class="small-button" id="savingsTake" type="button">Снять</button>
-      </div>
-    </div>
-
-    <div class="savings-slider">
-      <input class="range" id="savingsRange" type="range" min="0" max="0" step="100" value="0">
-      <div class="range-hint">
-        <span>0 ₽</span>
-        <span id="savingsMax">0 ₽</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="summary">
-    <div class="summary-line">
-      <span>Всего доходов</span>
-      <strong id="summaryIncome">0 ₽</strong>
-    </div>
-    <div class="summary-line">
-      <span>Распределено по категориям</span>
-      <strong id="summaryCategories">0 ₽</strong>
-    </div>
-    <div class="summary-line">
-      <span>В копилке</span>
-      <strong id="summarySavings">0 ₽</strong>
-    </div>
-    <div class="summary-line final">
-      <span>Остаток без копилки</span>
-      <strong id="summaryFree">0 ₽</strong>
-    </div>
-  </section>
+<section class="summary">
+  <div class="summary-row"><span>Всего доходов</span><strong id="sumIncome">0 ₽</strong></div>
+  <div class="summary-row"><span>В категориях</span><strong id="sumCategories">0 ₽</strong></div>
+  <div class="summary-row"><span>В копилке</span><strong id="sumSavings">0 ₽</strong></div>
+  <div class="summary-row total"><span>Свободно</span><strong id="sumFree">0 ₽</strong></div>
+</section>
 </main>
-
 <footer>STRUCTURE CREATES FREEDOM</footer>
 </div>
+<div id="dialogRoot"></div>
 
 <script>
-(function () {
-  'use strict';
+(function(){
+'use strict';
 
-  const $ = id => document.getElementById(id);
-  const KEY = 'injectum_lite_v2';
-  const THEME_KEY = 'injectum_lite_theme';
+const $ = id => document.getElementById(id);
+const DATA_KEY = 'injectum_lite_clean_v1';
+const THEME_KEY = 'injectum_lite_theme';
 
-  const initial = {
-    income: 0,
-    savings: 0,
-    categories: [
-      { id: 1, name: 'Еда', amount: 0 },
-      { id: 2, name: 'Шопинг', amount: 0 },
-      { id: 3, name: 'Транспорт', amount: 0 },
-      { id: 4, name: 'Дом', amount: 0 }
-    ]
-  };
+const defaults = {
+  income:0,
+  savings:0,
+  categories:[
+    {id:1,name:'Еда',amount:0},
+    {id:2,name:'Шопинг',amount:0},
+    {id:3,name:'Транспорт',amount:0},
+    {id:4,name:'Дом',amount:0}
+  ]
+};
 
-  let state = load();
-  let activeDialog = null;
+let state = load();
+let nextId = Math.max(0,...state.categories.map(x=>Number(x.id)||0))+1;
 
-  function load() {
-    try {
-      const data = JSON.parse(localStorage.getItem(KEY));
-      if (
-        data &&
-        Number.isFinite(data.income) &&
-        Number.isFinite(data.savings) &&
-        Array.isArray(data.categories)
-      ) {
-        return {
-          income: Math.max(0, data.income),
-          savings: Math.max(0, data.savings),
-          categories: data.categories
-            .filter(x => x && typeof x.name === 'string')
-            .map((x, i) => ({
-              id: Number.isFinite(x.id) ? x.id : i + 1,
-              name: x.name.slice(0, 24),
-              amount: Math.max(0, Number(x.amount) || 0)
-            }))
-        };
-      }
-    } catch (e) {}
-    return JSON.parse(JSON.stringify(initial));
-  }
-
-  function save() {
-    try {
-      localStorage.setItem(KEY, JSON.stringify(state));
-    } catch (e) {
-      alert('Не удалось сохранить данные.');
-    }
-  }
-
-  function format(n) {
-    return new Intl.NumberFormat('ru-RU', {
-      maximumFractionDigits: 0
-    }).format(Math.round(n)) + ' ₽';
-  }
-
-  function totalCategories() {
-    return state.categories.reduce((sum, item) => sum + item.amount, 0);
-  }
-
-  function available() {
-    return Math.max(0, state.income - totalCategories() - state.savings);
-  }
-
-  function setRangeProgress(input) {
-    const min = Number(input.min) || 0;
-    const max = Number(input.max) || 0;
-    const value = Number(input.value) || 0;
-    const percent = max > min ? ((value - min) / (max - min)) * 100 : 0;
-    input.style.setProperty('--progress', percent + '%');
-  }
-
-  function makeCategory(item) {
-    const row = document.createElement('div');
-    row.className = 'category';
-
-    const top = document.createElement('div');
-    top.className = 'category-top';
-
-    const name = document.createElement('span');
-    name.className = 'category-name';
-    name.textContent = item.name;
-
-    const amountBox = document.createElement('div');
-    amountBox.className = 'category-amount';
-
-    const amount = document.createElement('span');
-    amount.className = 'amount-text';
-    amount.textContent = format(item.amount);
-
-    const remove = document.createElement('button');
-    remove.className = 'remove-category';
-    remove.type = 'button';
-    remove.textContent = '×';
-    remove.setAttribute('aria-label', 'Удалить категорию');
-    remove.addEventListener('click', () => {
-      if (item.amount > 0) {
-        const accepted = confirm('Удалить категорию и вернуть сумму в свободный остаток?');
-        if (!accepted) return;
-      }
-      state.categories = state.categories.filter(c => c.id !== item.id);
-      save();
-      render();
-    });
-
-    amountBox.append(amount, remove);
-    top.append(name, amountBox);
-
-    const slider = document.createElement('input');
-    slider.type = 'range';
-    slider.className = 'range';
-    slider.min = '0';
-
-    const max = item.amount + Math.floor(available() / 100) * 100;
-    slider.max = String(Math.max(100, Math.ceil(max / 100) * 100));
-    slider.step = '100';
-    slider.value = String(Math.round(item.amount / 100) * 100);
-    slider.disabled = state.income < 100 && item.amount === 0;
-
-    slider.addEventListener('input', () => {
-      const next = Number(slider.value);
-      const difference = next - item.amount;
-
-      if (difference > available()) {
-        slider.value = String(item.amount);
-        setRangeProgress(slider);
-        return;
-      }
-
-      item.amount = next;
-      amount.textContent = format(next);
-      setRangeProgress(slider);
-      updateNumbers();
-      save();
-      updateSliderLimits();
-    });
-
-    const hint = document.createElement('div');
-    hint.className = 'range-hint';
-    const minLabel = document.createElement('span');
-    minLabel.textContent = '0 ₽';
-    const maxLabel = document.createElement('span');
-    maxLabel.textContent = format(Number(slider.max));
-
-    hint.append(minLabel, maxLabel);
-    row.append(top, slider, hint);
-
-    setRangeProgress(slider);
-    return row;
-  }
-
-  function updateSliderLimits() {
-    document.querySelectorAll('.category .range').forEach(slider => {
-      const row = slider.closest('.category');
-      const index = Array.from($('categories').children).indexOf(row);
-      const item = state.categories[index];
-      if (!item) return;
-
-      const max = item.amount + Math.floor(available() / 100) * 100;
-      slider.max = String(Math.max(100, Math.ceil(max / 100) * 100));
-      const hint = slider.parentElement.querySelector('.range-hint span:last-child');
-      if (hint) hint.textContent = format(Number(slider.max));
-      setRangeProgress(slider);
-    });
-  }
-
-  function updateNumbers() {
-    const distributed = totalCategories();
-    const free = available();
-
-    $('freeBalance').textContent = format(free);
-    $('distributedLabel').textContent = format(distributed);
-    $('savingsValue').textContent = format(state.savings);
-
-    $('summaryIncome').textContent = format(state.income);
-    $('summaryCategories').textContent = format(distributed);
-    $('summarySavings').textContent = format(state.savings);
-    $('summaryFree').textContent = format(free);
-
-    const range = $('savingsRange');
-    const max = state.savings + Math.floor(free / 100) * 100;
-    range.max = String(Math.max(100, Math.ceil(max / 100) * 100));
-    range.value = String(Math.round(state.savings / 100) * 100);
-    $('savingsMax').textContent = format(Number(range.max));
-    setRangeProgress(range);
-  }
-
-  function render() {
-    const container = $('categories');
-    container.innerHTML = '';
-
-    state.categories.forEach(item => {
-      container.appendChild(makeCategory(item));
-    });
-
-    updateNumbers();
-  }
-
-  $('incomeForm').addEventListener('submit', event => {
-    event.preventDefault();
-
-    const amount = Number($('incomeAmount').value);
-    const source = $('incomeSource').value.trim();
-
-    if (!Number.isFinite(amount) || amount <= 0 || !source) return;
-
-    state.income += amount;
-    save();
-    render();
-
-    $('incomeAmount').value = '';
-    $('incomeSource').value = '';
-    $('incomeNotice').textContent = 'Доход добавлен: ' + source;
-    setTimeout(() => $('incomeNotice').textContent = '', 2500);
-  });
-
-  $('categoryForm').addEventListener('submit', event => {
-    event.preventDefault();
-
-    const name = $('newCategory').value.trim();
-    if (!name) return;
-
-    if (state.categories.some(x => x.name.toLowerCase() === name.toLowerCase())) {
-      alert('Такая категория уже существует.');
-      return;
-    }
-
-    state.categories.push({
-      id: Date.now(),
-      name: name,
-      amount: 0
-    });
-
-    $('newCategory').value = '';
-    save();
-    render();
-  });
-
-  function savingsDialog(direction) {
-    const title = direction > 0 ? 'Сумма пополнения' : 'Сумма снятия';
-    const input = document.createElement('input');
-    input.type = 'number';
-    input.min = '100';
-    input.step = '100';
-    input.placeholder = 'Сумма, ₽';
-    input.inputMode = 'numeric';
-    input.className = 'field';
-
-    const wrapper = document.createElement('div');
-    wrapper.style.cssText = 'position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;padding:22px';
-
-    const panel = document.createElement('div');
-    panel.style.cssText = 'width:100%;max-width:340px;padding:22px;background:var(--panel);border-radius:10px';
-
-    const heading = document.createElement('div');
-    heading.textContent = title;
-    heading.style.cssText = 'font-size:15px;font-weight:600;margin-bottom:16px';
-
-    const buttons = document.createElement('div');
-    buttons.style.cssText = 'display:flex;gap:8px;margin-top:12px';
-
-    const cancel = document.createElement('button');
-    cancel.className = 'add-button';
-    cancel.textContent = 'Отмена';
-    cancel.style.flex = '1';
-
-    const confirmButton = document.createElement('button');
-    confirmButton.className = 'primary';
-    confirmButton.textContent = 'Продолжить';
-    confirmButton.style.cssText = 'flex:1;margin:0';
-
-    cancel.addEventListener('click', () => wrapper.remove());
-
-    confirmButton.addEventListener('click', () => {
-      const value = Number(input.value);
-      if (!Number.isFinite(value) || value <= 0 || value % 100 !== 0) {
-        alert('Введите сумму, кратную 100 ₽.');
-        return;
-      }
-
-      if (direction > 0) {
-        if (value > available()) {
-          alert('Недостаточно свободных средств.');
-          return;
-        }
-        state.savings += value;
-      } else {
-        if (value > state.savings) {
-          alert('В копилке недостаточно средств.');
-          return;
-        }
-        state.savings -= value;
-      }
-
-      wrapper.remove();
-      save();
-      render();
-    });
-
-    buttons.append(cancel, confirmButton);
-    panel.append(heading, input, buttons);
-    wrapper.appendChild(panel);
-    document.body.appendChild(wrapper);
-    input.focus();
-  }
-
-  $('savingsAdd').addEventListener('click', () => savingsDialog(1));
-  $('savingsTake').addEventListener('click', () => savingsDialog(-1));
-
-  $('savingsRange').addEventListener('input', event => {
-    const next = Number(event.target.value);
-    const difference = next - state.savings;
-
-    if (difference > available()) {
-      event.target.value = String(state.savings);
-      setRangeProgress(event.target);
-      return;
-    }
-
-    if (difference < 0 && Math.abs(difference) > state.savings) return;
-
-    state.savings = next;
-    setRangeProgress(event.target);
-    updateNumbers();
-    save();
-    updateSliderLimits();
-  });
-
-  function applyTheme(theme) {
-    const selected = theme === 'dark' ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', selected);
-    $('themeButton').textContent = selected === 'dark' ? 'Светлая тема' : 'Тёмная тема';
-    $('themeColor').setAttribute('content', selected === 'dark' ? '#171716' : '#f6f6f4');
-
-    try {
-      localStorage.setItem(THEME_KEY, selected);
-    } catch (e) {}
-  }
-
-  let theme = 'light';
+function load(){
   try {
-    theme = localStorage.getItem(THEME_KEY) || 'light';
-  } catch (e) {}
+    const d = JSON.parse(localStorage.getItem(DATA_KEY));
+    if(d && Number.isFinite(d.income) && Number.isFinite(d.savings) && Array.isArray(d.categories)){
+      return {
+        income:Math.max(0,d.income),
+        savings:Math.max(0,d.savings),
+        categories:d.categories.filter(x=>x && typeof x.name==='string').map((x,i)=>({
+          id:Number.isFinite(x.id)?x.id:i+1,
+          name:x.name.slice(0,24),
+          amount:Math.max(0,Math.floor((Number(x.amount)||0)/100)*100)
+        }))
+      };
+    }
+  } catch(e){}
+  return JSON.parse(JSON.stringify(defaults));
+}
 
-  applyTheme(theme);
+function save(){
+  try {localStorage.setItem(DATA_KEY,JSON.stringify(state));}
+  catch(e){alert('Не удалось сохранить данные на устройстве.');}
+}
 
-  $('themeButton').addEventListener('click', () => {
-    const current = document.documentElement.getAttribute('data-theme');
-    applyTheme(current === 'dark' ? 'light' : 'dark');
+function fmt(n){
+  return new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0}).format(Math.round(n))+' ₽';
+}
+
+function spent(){return state.categories.reduce((s,c)=>s+c.amount,0);}
+function free(){return Math.max(0,state.income-spent()-state.savings);}
+function maxFor(current){return current+Math.floor(free()/100)*100;}
+
+function progress(el){
+  const min=Number(el.min)||0;
+  const max=Number(el.max)||0;
+  const value=Number(el.value)||0;
+  el.style.setProperty('--progress',(max>min?100*(value-min)/(max-min):0)+'%');
+}
+
+function updateNumbers(){
+  const f=free(),s=spent();
+  $('freeBalance').textContent=fmt(f);
+  $('distributed').textContent=fmt(s);
+  $('savingsValue').textContent=fmt(state.savings);
+  $('sumIncome').textContent=fmt(state.income);
+  $('sumCategories').textContent=fmt(s);
+  $('sumSavings').textContent=fmt(state.savings);
+  $('sumFree').textContent=fmt(f);
+}
+
+function makeCategory(c){
+  const row=document.createElement('div');
+  row.className='category';
+
+  const head=document.createElement('div');
+  head.className='cat-head';
+
+  const name=document.createElement('span');
+  name.className='cat-name';
+  name.textContent=c.name;
+
+  const right=document.createElement('div');
+  right.className='cat-right';
+
+  const value=document.createElement('span');
+  value.className='cat-value';
+  value.textContent=fmt(c.amount);
+
+  const remove=document.createElement('button');
+  remove.className='remove';
+  remove.type='button';
+  remove.textContent='×';
+  remove.setAttribute('aria-label','Удалить категорию');
+
+  remove.addEventListener('click',()=>{
+    if(c.amount && !confirm('Удалить категорию? Сумма вернётся в свободный остаток.'))return;
+    state.categories=state.categories.filter(x=>x.id!==c.id);
+    save();
+    render();
   });
 
+  right.append(value,remove);
+  head.append(name,right);
+
+  const slider=document.createElement('input');
+  slider.className='range';
+  slider.type='range';
+  slider.min='0';
+  slider.step='100';
+  slider.max=String(Math.max(100,maxFor(c.amount)));
+  slider.value=String(c.amount);
+
+  const labels=document.createElement('div');
+  labels.className='range-labels';
+
+  const zero=document.createElement('span');
+  zero.textContent='0 ₽';
+
+  const maxLabel=document.createElement('span');
+  maxLabel.textContent=fmt(Number(slider.max));
+
+  labels.append(zero,maxLabel);
+
+  slider.addEventListener('input',()=>{
+    const v=Number(slider.value);
+    c.amount=v;
+    value.textContent=fmt(v);
+    progress(slider);
+    updateNumbers();
+  });
+
+  slider.addEventListener('change',()=>{
+    save();
+    render();
+  });
+
+  row.append(head,slider,labels);
+  progress(slider);
+  return row;
+}
+
+function render(){
+  const root=$('categories');
+  root.replaceChildren();
+
+  if(!state.categories.length){
+    const e=document.createElement('div');
+    e.className='empty';
+    e.textContent='Добавьте первую категорию';
+    root.append(e);
+  } else {
+    state.categories.forEach(c=>root.append(makeCategory(c)));
+  }
+
+  const sr=$('savingsRange');
+  sr.max=String(Math.max(100,maxFor(state.savings)));
+  sr.value=String(state.savings);
+  $('savingsMax').textContent=fmt(Number(sr.max));
+  progress(sr);
+  updateNumbers();
+}
+
+$('incomeForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const amount=Number($('incomeAmount').value);
+  const source=$('incomeSource').value.trim();
+
+  if(!Number.isFinite(amount)||amount<=0||!source)return;
+
+  state.income+=amount;
+  save();
+  $('incomeAmount').value='';
+  $('incomeSource').value='';
   render();
+});
+
+$('categoryForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('categoryName').value.trim();
+  if(!name)return;
+
+  if(state.categories.some(c=>c.name.toLocaleLowerCase()===name.toLocaleLowerCase())){
+    alert('Такая категория уже есть.');
+    return;
+  }
+
+  state.categories.push({id:nextId++,name,amount:0});
+  $('categoryName').value='';
+  save();
+  render();
+});
+
+$('savingsRange').addEventListener('input',e=>{
+  state.savings=Number(e.target.value);
+  progress(e.target);
+  updateNumbers();
+});
+
+$('savingsRange').addEventListener('change',()=>{
+  save();
+  render();
+});
+
+function amountDialog(title,callback){
+  const root=$('dialogRoot');
+  root.replaceChildren();
+
+  const backdrop=document.createElement('div');
+  backdrop.className='dialog-backdrop';
+
+  const box=document.createElement('div');
+  box.className='dialog';
+
+  const h=document.createElement('div');
+  h.className='dialog-title';
+  h.textContent=title;
+
+  const input=document.createElement('input');
+  input.className='field';
+  input.type='number';
+  input.min='100';
+  input.step='100';
+  input.inputMode='numeric';
+  input.placeholder='Сумма, ₽';
+
+  const actions=document.createElement('div');
+  actions.className='dialog-actions';
+
+  const cancel=document.createElement('button');
+  cancel.className='add-button';
+  cancel.textContent='Отмена';
+
+  const ok=document.createElement('button');
+  ok.className='primary';
+  ok.textContent='Продолжить';
+
+  cancel.addEventListener('click',()=>root.replaceChildren());
+
+  backdrop.addEventListener('click',e=>{
+    if(e.target===backdrop)root.replaceChildren();
+  });
+
+  ok.addEventListener('click',()=>{
+    const n=Number(input.value);
+
+    if(!Number.isFinite(n)||n<=0||n%100!==0){
+      alert('Укажите сумму, кратную 100 ₽.');
+      return;
+    }
+
+    if(callback(n)){
+      root.replaceChildren();
+      save();
+      render();
+    }
+  });
+
+  actions.append(cancel,ok);
+  box.append(h,input,actions);
+  backdrop.append(box);
+  root.append(backdrop);
+  input.focus();
+}
+
+$('savingsAdd').addEventListener('click',()=>{
+  amountDialog('Пополнить копилку',n=>{
+    if(n>free()){alert('Недостаточно свободных средств.');return false;}
+    state.savings+=n;
+    return true;
+  });
+});
+
+$('savingsTake').addEventListener('click',()=>{
+  amountDialog('Снять из копилки',n=>{
+    if(n>state.savings){alert('В копилке недостаточно средств.');return false;}
+    state.savings-=n;
+    return true;
+  });
+});
+
+function setTheme(theme){
+  const t=theme==='dark'?'dark':'light';
+  document.documentElement.setAttribute('data-theme',t);
+  $('themeButton').textContent=t==='dark'?'Светлая тема':'Тёмная тема';
+  $('themeColor').setAttribute('content',t==='dark'?'#171716':'#f7f7f5');
+  try{localStorage.setItem(THEME_KEY,t);}catch(e){}
+}
+
+let theme='light';
+try{theme=localStorage.getItem(THEME_KEY)||'light';}catch(e){}
+setTheme(theme);
+
+$('themeButton').addEventListener('click',()=>{
+  setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');
+});
+
+render();
 })();
 </script>
 </body>
