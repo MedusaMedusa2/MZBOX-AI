@@ -3,31 +3,33 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#f7f7f5" id="theme-color">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#f6f6f4" id="themeColor">
 <title>INJECTUM LITE</title>
 
 <style>
 :root {
   color-scheme: light;
-  --bg: #f7f7f5;
-  --surface: #ffffff;
-  --text: #171717;
-  --muted: #898989;
-  --line: #e9e9e6;
-  --soft: #f1f1ef;
-  --accent: #171717;
+  --bg: #f6f6f4;
+  --panel: #ffffff;
+  --text: #20201e;
+  --muted: #92928d;
+  --line: #e9e9e5;
+  --track: #e7e7e3;
+  --fill: #252523;
+  --control: #f1f1ee;
 }
 
-[data-theme="dark"] {
+html[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #151515;
-  --surface: #1d1d1d;
-  --text: #f3f3f1;
-  --muted: #858585;
-  --line: #303030;
-  --soft: #252525;
-  --accent: #f3f3f1;
+  --bg: #171716;
+  --panel: #222220;
+  --text: #f2f2ef;
+  --muted: #888883;
+  --line: #343431;
+  --track: #41413d;
+  --fill: #eeeeea;
+  --control: #2b2b28;
 }
 
 * {
@@ -36,9 +38,8 @@
 }
 
 html {
-  min-height: 100%;
   background: var(--bg);
-  touch-action: manipulation;
+  touch-action: pan-y;
 }
 
 body {
@@ -47,9 +48,8 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 15px;
   -webkit-text-size-adjust: 100%;
-  transition: background .15s ease, color .15s ease;
+  transition: background .2s, color .2s;
 }
 
 button, input {
@@ -58,158 +58,145 @@ button, input {
 
 button {
   cursor: pointer;
-  touch-action: manipulation;
-}
-
-button:focus-visible,
-input:focus-visible {
-  outline: 2px solid var(--muted);
-  outline-offset: 3px;
 }
 
 .app {
-  width: 100%;
-  max-width: 620px;
+  max-width: 560px;
   margin: 0 auto;
-  padding: 28px 22px 50px;
+  padding: 27px 22px 55px;
 }
 
 header {
+  height: 42px;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding-bottom: 27px;
-  border-bottom: 1px solid var(--line);
+  justify-content: space-between;
 }
 
-.brand {
-  font-size: 17px;
-  font-weight: 650;
-  letter-spacing: 1.8px;
+.logo {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 2px;
 }
 
-.theme-button {
-  border: 0;
+.theme-switch {
+  border: 1px solid var(--line);
   background: transparent;
-  color: var(--muted);
-  padding: 8px 0 8px 12px;
-  font-size: 12px;
-  letter-spacing: .2px;
+  color: var(--text);
+  border-radius: 30px;
+  padding: 8px 13px;
+  font-size: 11px;
+  letter-spacing: .3px;
 }
 
-.theme-button:active {
+.theme-switch:active {
   opacity: .6;
 }
 
 .balance {
-  padding: 37px 0 32px;
+  padding: 48px 0 34px;
   border-bottom: 1px solid var(--line);
 }
 
-.eyebrow {
+.overline {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 10px;
+  letter-spacing: 1.6px;
   text-transform: uppercase;
-  letter-spacing: 1.4px;
 }
 
-.amount {
+.balance-number {
   margin-top: 12px;
-  font-size: clamp(36px, 10vw, 48px);
+  font-size: clamp(40px, 11vw, 52px);
   font-weight: 550;
-  letter-spacing: -2px;
-  line-height: 1.1;
+  letter-spacing: -2.7px;
+  line-height: 1.12;
   overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
 }
 
 .balance-caption {
-  margin-top: 11px;
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.section {
-  padding: 28px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.section-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 20px;
-}
-
-.section-title {
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.section-note {
+  margin-top: 10px;
   color: var(--muted);
   font-size: 12px;
 }
 
-.form-row {
+.section {
+  padding: 30px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.heading {
   display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.heading h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 620;
+  letter-spacing: -.2px;
+}
+
+.heading span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.income-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 9px;
-  align-items: stretch;
 }
 
 .field {
-  min-width: 0;
   width: 100%;
-  height: 46px;
+  min-width: 0;
+  height: 45px;
   border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--surface);
+  border-radius: 7px;
+  background: var(--panel);
   color: var(--text);
-  padding: 0 13px;
+  padding: 0 12px;
   font-size: 16px;
   outline: none;
-}
-
-.field::placeholder {
-  color: var(--muted);
 }
 
 .field:focus {
   border-color: var(--muted);
 }
 
-.action {
-  min-height: 46px;
+.field::placeholder {
+  color: var(--muted);
+}
+
+.primary {
+  width: 100%;
+  height: 43px;
+  margin-top: 10px;
   border: 0;
-  border-radius: 8px;
-  padding: 0 17px;
-  background: var(--accent);
+  border-radius: 7px;
+  background: var(--fill);
   color: var(--bg);
-  font-size: 13px;
-  font-weight: 550;
-  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 600;
 }
 
-.action:active {
-  opacity: .75;
+.primary:active {
+  opacity: .7;
 }
 
-.income-form {
-  display: grid;
-  grid-template-columns: 1fr 1fr auto;
-  gap: 8px;
-}
-
-.category-list {
+.categories {
   display: flex;
   flex-direction: column;
+  gap: 0;
 }
 
 .category {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 58px;
+  padding: 15px 0 17px;
   border-bottom: 1px solid var(--line);
 }
 
@@ -217,204 +204,225 @@ header {
   border-bottom: 0;
 }
 
-.category-left {
-  min-width: 0;
+.category-top {
   display: flex;
+  justify-content: space-between;
   align-items: center;
-  gap: 11px;
+  gap: 10px;
+  margin-bottom: 13px;
 }
 
 .category-name {
+  font-size: 13px;
+  font-weight: 550;
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 14px;
 }
 
-.category-right {
+.category-amount {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
   flex-shrink: 0;
 }
 
-.category-value {
-  font-size: 14px;
-  font-weight: 550;
+.amount-text {
+  font-size: 13px;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
+  min-width: 74px;
+  text-align: right;
 }
 
-.icon-button {
-  width: 30px;
-  height: 30px;
+.remove-category {
   border: 0;
   background: transparent;
   color: var(--muted);
   font-size: 17px;
-  border-radius: 6px;
+  width: 23px;
+  height: 25px;
+  padding: 0;
+  line-height: 1;
 }
 
-.icon-button:active {
-  background: var(--soft);
+.range {
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  width: 100%;
+  height: 4px;
+  border: 0;
+  border-radius: 10px;
+  outline: none;
+  background: linear-gradient(
+    to right,
+    var(--fill) 0%,
+    var(--fill) var(--progress, 0%),
+    var(--track) var(--progress, 0%),
+    var(--track) 100%
+  );
+  cursor: pointer;
+  touch-action: pan-y;
 }
 
-.category-add {
+.range::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--fill);
+  border: 3px solid var(--bg);
+  box-shadow: 0 0 0 1px var(--fill);
+}
+
+.range::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--fill);
+  border: 3px solid var(--bg);
+  box-shadow: 0 0 0 1px var(--fill);
+}
+
+.range:disabled {
+  opacity: .3;
+}
+
+.range-hint {
   display: flex;
-  gap: 8px;
+  justify-content: space-between;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.add-category {
+  display: flex;
+  gap: 9px;
   margin-top: 15px;
 }
 
-.category-add .field {
+.add-category .field {
   flex: 1;
 }
 
-.category-add .action {
-  padding: 0 14px;
-}
-
-.savings-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-}
-
-.savings-value {
-  margin-top: 8px;
-  font-size: 25px;
-  font-weight: 550;
-  letter-spacing: -.7px;
-}
-
-.savings-actions {
-  display: flex;
-  gap: 7px;
-}
-
-.secondary {
-  height: 38px;
+.add-button {
+  flex-shrink: 0;
+  height: 45px;
+  padding: 0 16px;
   border: 1px solid var(--line);
   border-radius: 7px;
-  padding: 0 12px;
   color: var(--text);
   background: transparent;
   font-size: 12px;
 }
 
-.secondary:active {
-  background: var(--soft);
+.savings {
+  padding: 30px 0;
+  border-bottom: 1px solid var(--line);
 }
 
-.summary {
-  padding-top: 24px;
-}
-
-.summary-row {
+.savings-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 9px 0;
-  color: var(--muted);
-  font-size: 13px;
+  gap: 12px;
 }
 
-.summary-row strong {
+.savings-number {
+  margin-top: 8px;
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: -.8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.savings-buttons {
+  display: flex;
+  gap: 7px;
+}
+
+.small-button {
+  height: 35px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: transparent;
   color: var(--text);
+  font-size: 11px;
+}
+
+.small-button:active {
+  background: var(--control);
+}
+
+.savings-slider {
+  margin-top: 21px;
+}
+
+.summary {
+  padding-top: 25px;
+}
+
+.summary-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.summary-line strong {
+  color: var(--text);
+  font-size: 12px;
   font-weight: 550;
   font-variant-numeric: tabular-nums;
 }
 
-.summary-row.total {
-  margin-top: 5px;
-  padding-top: 16px;
+.summary-line.final {
+  margin-top: 8px;
+  padding-top: 17px;
   border-top: 1px solid var(--line);
   color: var(--text);
-  font-size: 14px;
+  font-size: 13px;
 }
 
-.summary-row.total strong {
-  font-size: 17px;
+.summary-line.final strong {
+  font-size: 15px;
 }
 
 footer {
-  padding-top: 35px;
-  color: var(--muted);
+  padding-top: 42px;
   text-align: center;
-  font-size: 10px;
-  letter-spacing: 1.5px;
-}
-
-.empty {
   color: var(--muted);
-  font-size: 13px;
-  padding: 12px 0;
+  font-size: 9px;
+  letter-spacing: 2px;
 }
 
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 10;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  background: rgba(0,0,0,.35);
+.notice {
+  min-height: 15px;
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: 11px;
 }
 
-.modal-backdrop.open {
-  display: flex;
-}
-
-.modal {
-  width: 100%;
-  max-width: 360px;
-  padding: 23px;
-  border-radius: 12px;
-  background: var(--surface);
-}
-
-.modal-title {
-  margin-bottom: 18px;
-  font-size: 16px;
-  font-weight: 600;
-}
-
-.modal .field {
-  margin-bottom: 10px;
-}
-
-.modal-actions {
-  display: flex;
-  gap: 8px;
-  margin-top: 5px;
-}
-
-.modal-actions button {
-  flex: 1;
-}
-
-@media (max-width: 420px) {
+@media (max-width: 370px) {
   .app {
-    padding: 22px 18px 40px;
+    padding-left: 17px;
+    padding-right: 17px;
   }
 
-  .income-form {
-    grid-template-columns: 1fr 1fr;
+  .income-fields {
+    grid-template-columns: 1fr;
   }
 
-  .income-form .action {
-    grid-column: 1 / -1;
-  }
-
-  .savings-row {
+  .savings-top {
     align-items: flex-start;
     flex-direction: column;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    transition-duration: 0.01ms !important;
   }
 }
 </style>
@@ -423,104 +431,106 @@ footer {
 <body>
 <div class="app">
 
-  <header>
-    <div class="brand">INJECTUM LITE</div>
-    <button class="theme-button" id="themeButton" type="button">Тёмная тема</button>
-  </header>
+<header>
+  <div class="logo">INJECTUM LITE</div>
+  <button class="theme-switch" id="themeButton" type="button">Тёмная тема</button>
+</header>
 
-  <main>
-    <section class="balance">
-      <div class="eyebrow">Свободный остаток</div>
-      <div class="amount" id="freeBalance">0 ₽</div>
-      <div class="balance-caption">Деньги, не распределённые по категориям</div>
-    </section>
+<main>
+  <section class="balance">
+    <div class="overline">Свободные средства</div>
+    <div class="balance-number" id="freeBalance">0 ₽</div>
+    <div class="balance-caption">Доступно для распределения</div>
+  </section>
 
-    <section class="section">
-      <div class="section-heading">
-        <div class="section-title">Новый доход</div>
-        <div class="section-note">Добавить средства</div>
-      </div>
-
-      <form class="income-form" id="incomeForm">
-        <input class="field" id="incomeAmount" type="number" min="0.01" step="0.01" placeholder="Сумма ₽" inputmode="decimal" required>
-        <input class="field" id="incomeSource" type="text" maxlength="40" placeholder="Источник" required>
-        <button class="action" type="submit">Добавить</button>
-      </form>
-    </section>
-
-    <section class="section">
-      <div class="section-heading">
-        <div class="section-title">Распределение</div>
-        <div class="section-note" id="allocatedLabel">0 ₽ распределено</div>
-      </div>
-
-      <div class="category-list" id="categoryList"></div>
-
-      <form class="category-add" id="categoryForm">
-        <input class="field" id="categoryName" type="text" maxlength="25" placeholder="Новая категория" required>
-        <button class="action" type="submit">Добавить</button>
-      </form>
-    </section>
-
-    <section class="section">
-      <div class="section-heading">
-        <div class="section-title">Копилка</div>
-        <div class="section-note">Отдельный резерв</div>
-      </div>
-
-      <div class="savings-row">
-        <div>
-          <div class="eyebrow">Накоплено</div>
-          <div class="savings-value" id="savingsValue">0 ₽</div>
-        </div>
-        <div class="savings-actions">
-          <button class="secondary" id="addSavings" type="button">Пополнить</button>
-          <button class="secondary" id="takeSavings" type="button">Снять</button>
-        </div>
-      </div>
-    </section>
-
-    <section class="summary">
-      <div class="summary-row">
-        <span>Всего получено</span>
-        <strong id="totalIncome">0 ₽</strong>
-      </div>
-      <div class="summary-row">
-        <span>Распределено</span>
-        <strong id="totalAllocated">0 ₽</strong>
-      </div>
-      <div class="summary-row">
-        <span>В копилке</span>
-        <strong id="totalSavings">0 ₽</strong>
-      </div>
-      <div class="summary-row total">
-        <span>Общий остаток</span>
-        <strong id="totalBalance">0 ₽</strong>
-      </div>
-    </section>
-  </main>
-
-  <footer>STRUCTURE CREATES FREEDOM</footer>
-</div>
-
-<div class="modal-backdrop" id="modalBackdrop">
-  <div class="modal">
-    <div class="modal-title" id="modalTitle">Изменить сумму</div>
-    <input class="field" id="modalInput" type="number" min="0" step="0.01" inputmode="decimal">
-    <div class="modal-actions">
-      <button class="secondary" id="modalCancel" type="button">Отмена</button>
-      <button class="action" id="modalSave" type="button">Сохранить</button>
+  <section class="section">
+    <div class="heading">
+      <h2>Доход</h2>
+      <span>Пополнение баланса</span>
     </div>
-  </div>
+
+    <form id="incomeForm">
+      <div class="income-fields">
+        <input class="field" id="incomeAmount" type="number" min="1" step="100" placeholder="Сумма, ₽" inputmode="numeric" required>
+        <input class="field" id="incomeSource" type="text" maxlength="40" placeholder="Источник дохода" required>
+      </div>
+      <button class="primary" type="submit">Добавить доход</button>
+      <div class="notice" id="incomeNotice"></div>
+    </form>
+  </section>
+
+  <section class="section">
+    <div class="heading">
+      <h2>Распределение</h2>
+      <span id="distributedLabel">0 ₽</span>
+    </div>
+
+    <div class="categories" id="categories"></div>
+
+    <form class="add-category" id="categoryForm">
+      <input class="field" id="newCategory" type="text" maxlength="24" placeholder="Название категории" required>
+      <button class="add-button" type="submit">+ Добавить</button>
+    </form>
+  </section>
+
+  <section class="savings">
+    <div class="heading">
+      <h2>Копилка</h2>
+      <span>Накопления</span>
+    </div>
+
+    <div class="savings-top">
+      <div>
+        <div class="overline">Всего накоплено</div>
+        <div class="savings-number" id="savingsValue">0 ₽</div>
+      </div>
+      <div class="savings-buttons">
+        <button class="small-button" id="savingsAdd" type="button">Пополнить</button>
+        <button class="small-button" id="savingsTake" type="button">Снять</button>
+      </div>
+    </div>
+
+    <div class="savings-slider">
+      <input class="range" id="savingsRange" type="range" min="0" max="0" step="100" value="0">
+      <div class="range-hint">
+        <span>0 ₽</span>
+        <span id="savingsMax">0 ₽</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="summary">
+    <div class="summary-line">
+      <span>Всего доходов</span>
+      <strong id="summaryIncome">0 ₽</strong>
+    </div>
+    <div class="summary-line">
+      <span>Распределено по категориям</span>
+      <strong id="summaryCategories">0 ₽</strong>
+    </div>
+    <div class="summary-line">
+      <span>В копилке</span>
+      <strong id="summarySavings">0 ₽</strong>
+    </div>
+    <div class="summary-line final">
+      <span>Остаток без копилки</span>
+      <strong id="summaryFree">0 ₽</strong>
+    </div>
+  </section>
+</main>
+
+<footer>STRUCTURE CREATES FREEDOM</footer>
 </div>
 
 <script>
-(() => {
-  const $ = id => document.getElementById(id);
-  const STORAGE = 'injectum_lite_v1';
-  const THEME_STORAGE = 'injectum_lite_theme';
+(function () {
+  'use strict';
 
-  const defaultState = {
+  const $ = id => document.getElementById(id);
+  const KEY = 'injectum_lite_v2';
+  const THEME_KEY = 'injectum_lite_theme';
+
+  const initial = {
     income: 0,
     savings: 0,
     categories: [
@@ -531,163 +541,193 @@ footer {
     ]
   };
 
-  let state = loadState();
-  let modalCallback = null;
+  let state = load();
+  let activeDialog = null;
 
-  function loadState() {
+  function load() {
     try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE));
+      const data = JSON.parse(localStorage.getItem(KEY));
       if (
-        saved &&
-        typeof saved.income === 'number' &&
-        typeof saved.savings === 'number' &&
-        Array.isArray(saved.categories)
+        data &&
+        Number.isFinite(data.income) &&
+        Number.isFinite(data.savings) &&
+        Array.isArray(data.categories)
       ) {
         return {
-          income: Math.max(0, saved.income),
-          savings: Math.max(0, saved.savings),
-          categories: saved.categories
-            .filter(c => c && typeof c.name === 'string')
-            .map((c, i) => ({
-              id: Number.isFinite(c.id) ? c.id : i + 1,
-              name: c.name.slice(0, 25),
-              amount: Math.max(0, Number(c.amount) || 0)
+          income: Math.max(0, data.income),
+          savings: Math.max(0, data.savings),
+          categories: data.categories
+            .filter(x => x && typeof x.name === 'string')
+            .map((x, i) => ({
+              id: Number.isFinite(x.id) ? x.id : i + 1,
+              name: x.name.slice(0, 24),
+              amount: Math.max(0, Number(x.amount) || 0)
             }))
         };
       }
     } catch (e) {}
-    return structuredCloneSafe(defaultState);
-  }
-
-  function structuredCloneSafe(obj) {
-    return JSON.parse(JSON.stringify(obj));
+    return JSON.parse(JSON.stringify(initial));
   }
 
   function save() {
     try {
-      localStorage.setItem(STORAGE, JSON.stringify(state));
+      localStorage.setItem(KEY, JSON.stringify(state));
     } catch (e) {
-      alert('Не удалось сохранить данные на устройстве.');
+      alert('Не удалось сохранить данные.');
     }
   }
 
-  function money(value) {
+  function format(n) {
     return new Intl.NumberFormat('ru-RU', {
-      maximumFractionDigits: 2
-    }).format(value) + ' ₽';
+      maximumFractionDigits: 0
+    }).format(Math.round(n)) + ' ₽';
   }
 
-  function allocated() {
+  function totalCategories() {
     return state.categories.reduce((sum, item) => sum + item.amount, 0);
   }
 
-  function free() {
-    return state.income - allocated() - state.savings;
+  function available() {
+    return Math.max(0, state.income - totalCategories() - state.savings);
   }
 
-  function render() {
-    $('freeBalance').textContent = money(free());
-    $('savingsValue').textContent = money(state.savings);
-    $('totalIncome').textContent = money(state.income);
-    $('totalAllocated').textContent = money(allocated());
-    $('totalSavings').textContent = money(state.savings);
-    $('totalBalance').textContent = money(state.income - allocated());
-    $('allocatedLabel').textContent = money(allocated()) + ' распределено';
-
-    const list = $('categoryList');
-    list.innerHTML = '';
-
-    if (!state.categories.length) {
-      const empty = document.createElement('div');
-      empty.className = 'empty';
-      empty.textContent = 'Категорий пока нет';
-      list.appendChild(empty);
-    }
-
-    state.categories.forEach(item => {
-      const row = document.createElement('div');
-      row.className = 'category';
-
-      const left = document.createElement('div');
-      left.className = 'category-left';
-
-      const name = document.createElement('span');
-      name.className = 'category-name';
-      name.textContent = item.name;
-
-      left.appendChild(name);
-
-      const right = document.createElement('div');
-      right.className = 'category-right';
-
-      const value = document.createElement('span');
-      value.className = 'category-value';
-      value.textContent = money(item.amount);
-
-      const edit = document.createElement('button');
-      edit.className = 'icon-button';
-      edit.type = 'button';
-      edit.textContent = '···';
-      edit.setAttribute('aria-label', 'Изменить категорию');
-      edit.addEventListener('click', () => editCategory(item.id));
-
-      right.append(value, edit);
-      row.append(left, right);
-      list.appendChild(row);
-    });
+  function setRangeProgress(input) {
+    const min = Number(input.min) || 0;
+    const max = Number(input.max) || 0;
+    const value = Number(input.value) || 0;
+    const percent = max > min ? ((value - min) / (max - min)) * 100 : 0;
+    input.style.setProperty('--progress', percent + '%');
   }
 
-  function editCategory(id) {
-    const item = state.categories.find(c => c.id === id);
-    if (!item) return;
+  function makeCategory(item) {
+    const row = document.createElement('div');
+    row.className = 'category';
 
-    const backdrop = $('modalBackdrop');
-    $('modalTitle').textContent = item.name;
-    $('modalInput').value = item.amount;
+    const top = document.createElement('div');
+    top.className = 'category-top';
 
-    openModal(value => {
-      if (!Number.isFinite(value) || value < 0) return;
-      const difference = value - item.amount;
-      if (difference > free()) {
-        alert('Недостаточно свободных средств.');
-        return;
+    const name = document.createElement('span');
+    name.className = 'category-name';
+    name.textContent = item.name;
+
+    const amountBox = document.createElement('div');
+    amountBox.className = 'category-amount';
+
+    const amount = document.createElement('span');
+    amount.className = 'amount-text';
+    amount.textContent = format(item.amount);
+
+    const remove = document.createElement('button');
+    remove.className = 'remove-category';
+    remove.type = 'button';
+    remove.textContent = '×';
+    remove.setAttribute('aria-label', 'Удалить категорию');
+    remove.addEventListener('click', () => {
+      if (item.amount > 0) {
+        const accepted = confirm('Удалить категорию и вернуть сумму в свободный остаток?');
+        if (!accepted) return;
       }
-      item.amount = value;
+      state.categories = state.categories.filter(c => c.id !== item.id);
       save();
       render();
     });
+
+    amountBox.append(amount, remove);
+    top.append(name, amountBox);
+
+    const slider = document.createElement('input');
+    slider.type = 'range';
+    slider.className = 'range';
+    slider.min = '0';
+
+    const max = item.amount + Math.floor(available() / 100) * 100;
+    slider.max = String(Math.max(100, Math.ceil(max / 100) * 100));
+    slider.step = '100';
+    slider.value = String(Math.round(item.amount / 100) * 100);
+    slider.disabled = state.income < 100 && item.amount === 0;
+
+    slider.addEventListener('input', () => {
+      const next = Number(slider.value);
+      const difference = next - item.amount;
+
+      if (difference > available()) {
+        slider.value = String(item.amount);
+        setRangeProgress(slider);
+        return;
+      }
+
+      item.amount = next;
+      amount.textContent = format(next);
+      setRangeProgress(slider);
+      updateNumbers();
+      save();
+      updateSliderLimits();
+    });
+
+    const hint = document.createElement('div');
+    hint.className = 'range-hint';
+    const minLabel = document.createElement('span');
+    minLabel.textContent = '0 ₽';
+    const maxLabel = document.createElement('span');
+    maxLabel.textContent = format(Number(slider.max));
+
+    hint.append(minLabel, maxLabel);
+    row.append(top, slider, hint);
+
+    setRangeProgress(slider);
+    return row;
   }
 
-  function openModal(callback) {
-    modalCallback = callback;
-    $('modalBackdrop').classList.add('open');
-    $('modalInput').focus();
+  function updateSliderLimits() {
+    document.querySelectorAll('.category .range').forEach(slider => {
+      const row = slider.closest('.category');
+      const index = Array.from($('categories').children).indexOf(row);
+      const item = state.categories[index];
+      if (!item) return;
+
+      const max = item.amount + Math.floor(available() / 100) * 100;
+      slider.max = String(Math.max(100, Math.ceil(max / 100) * 100));
+      const hint = slider.parentElement.querySelector('.range-hint span:last-child');
+      if (hint) hint.textContent = format(Number(slider.max));
+      setRangeProgress(slider);
+    });
   }
 
-  function closeModal() {
-    $('modalBackdrop').classList.remove('open');
-    modalCallback = null;
+  function updateNumbers() {
+    const distributed = totalCategories();
+    const free = available();
+
+    $('freeBalance').textContent = format(free);
+    $('distributedLabel').textContent = format(distributed);
+    $('savingsValue').textContent = format(state.savings);
+
+    $('summaryIncome').textContent = format(state.income);
+    $('summaryCategories').textContent = format(distributed);
+    $('summarySavings').textContent = format(state.savings);
+    $('summaryFree').textContent = format(free);
+
+    const range = $('savingsRange');
+    const max = state.savings + Math.floor(free / 100) * 100;
+    range.max = String(Math.max(100, Math.ceil(max / 100) * 100));
+    range.value = String(Math.round(state.savings / 100) * 100);
+    $('savingsMax').textContent = format(Number(range.max));
+    setRangeProgress(range);
   }
 
-  $('modalCancel').addEventListener('click', closeModal);
+  function render() {
+    const container = $('categories');
+    container.innerHTML = '';
 
-  $('modalSave').addEventListener('click', () => {
-    const value = Number($('modalInput').value);
-    if (!Number.isFinite(value) || value < 0) {
-      alert('Введите корректную сумму.');
-      return;
-    }
-    const callback = modalCallback;
-    closeModal();
-    if (callback) callback(value);
-  });
+    state.categories.forEach(item => {
+      container.appendChild(makeCategory(item));
+    });
 
-  $('modalBackdrop').addEventListener('click', event => {
-    if (event.target === $('modalBackdrop')) closeModal();
-  });
+    updateNumbers();
+  }
 
   $('incomeForm').addEventListener('submit', event => {
     event.preventDefault();
+
     const amount = Number($('incomeAmount').value);
     const source = $('incomeSource').value.trim();
 
@@ -699,40 +739,76 @@ footer {
 
     $('incomeAmount').value = '';
     $('incomeSource').value = '';
+    $('incomeNotice').textContent = 'Доход добавлен: ' + source;
+    setTimeout(() => $('incomeNotice').textContent = '', 2500);
   });
 
   $('categoryForm').addEventListener('submit', event => {
     event.preventDefault();
-    const name = $('categoryName').value.trim();
 
+    const name = $('newCategory').value.trim();
     if (!name) return;
-    if (state.categories.some(c => c.name.toLowerCase() === name.toLowerCase())) {
+
+    if (state.categories.some(x => x.name.toLowerCase() === name.toLowerCase())) {
       alert('Такая категория уже существует.');
       return;
     }
 
     state.categories.push({
       id: Date.now(),
-      name: name.slice(0, 25),
+      name: name,
       amount: 0
     });
 
-    $('categoryName').value = '';
+    $('newCategory').value = '';
     save();
     render();
   });
 
-  function changeSavings(direction) {
-    const title = direction > 0 ? 'Пополнить копилку' : 'Снять из копилки';
+  function savingsDialog(direction) {
+    const title = direction > 0 ? 'Сумма пополнения' : 'Сумма снятия';
+    const input = document.createElement('input');
+    input.type = 'number';
+    input.min = '100';
+    input.step = '100';
+    input.placeholder = 'Сумма, ₽';
+    input.inputMode = 'numeric';
+    input.className = 'field';
 
-    $('modalTitle').textContent = title;
-    $('modalInput').value = '';
+    const wrapper = document.createElement('div');
+    wrapper.style.cssText = 'position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;padding:22px';
 
-    openModal(value => {
-      if (value <= 0) return;
+    const panel = document.createElement('div');
+    panel.style.cssText = 'width:100%;max-width:340px;padding:22px;background:var(--panel);border-radius:10px';
+
+    const heading = document.createElement('div');
+    heading.textContent = title;
+    heading.style.cssText = 'font-size:15px;font-weight:600;margin-bottom:16px';
+
+    const buttons = document.createElement('div');
+    buttons.style.cssText = 'display:flex;gap:8px;margin-top:12px';
+
+    const cancel = document.createElement('button');
+    cancel.className = 'add-button';
+    cancel.textContent = 'Отмена';
+    cancel.style.flex = '1';
+
+    const confirmButton = document.createElement('button');
+    confirmButton.className = 'primary';
+    confirmButton.textContent = 'Продолжить';
+    confirmButton.style.cssText = 'flex:1;margin:0';
+
+    cancel.addEventListener('click', () => wrapper.remove());
+
+    confirmButton.addEventListener('click', () => {
+      const value = Number(input.value);
+      if (!Number.isFinite(value) || value <= 0 || value % 100 !== 0) {
+        alert('Введите сумму, кратную 100 ₽.');
+        return;
+      }
 
       if (direction > 0) {
-        if (value > free()) {
+        if (value > available()) {
           alert('Недостаточно свободных средств.');
           return;
         }
@@ -745,39 +821,61 @@ footer {
         state.savings -= value;
       }
 
+      wrapper.remove();
       save();
       render();
     });
+
+    buttons.append(cancel, confirmButton);
+    panel.append(heading, input, buttons);
+    wrapper.appendChild(panel);
+    document.body.appendChild(wrapper);
+    input.focus();
   }
 
-  $('addSavings').addEventListener('click', () => changeSavings(1));
-  $('takeSavings').addEventListener('click', () => changeSavings(-1));
+  $('savingsAdd').addEventListener('click', () => savingsDialog(1));
+  $('savingsTake').addEventListener('click', () => savingsDialog(-1));
 
-  function setTheme(theme) {
-    document.documentElement.dataset.theme = theme;
-    $('themeButton').textContent =
-      theme === 'dark' ? 'Светлая тема' : 'Тёмная тема';
-    $('theme-color').setAttribute(
-      'content',
-      theme === 'dark' ? '#151515' : '#f7f7f5'
-    );
+  $('savingsRange').addEventListener('input', event => {
+    const next = Number(event.target.value);
+    const difference = next - state.savings;
+
+    if (difference > available()) {
+      event.target.value = String(state.savings);
+      setRangeProgress(event.target);
+      return;
+    }
+
+    if (difference < 0 && Math.abs(difference) > state.savings) return;
+
+    state.savings = next;
+    setRangeProgress(event.target);
+    updateNumbers();
+    save();
+    updateSliderLimits();
+  });
+
+  function applyTheme(theme) {
+    const selected = theme === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', selected);
+    $('themeButton').textContent = selected === 'dark' ? 'Светлая тема' : 'Тёмная тема';
+    $('themeColor').setAttribute('content', selected === 'dark' ? '#171716' : '#f6f6f4');
+
     try {
-      localStorage.setItem(THEME_STORAGE, theme);
+      localStorage.setItem(THEME_KEY, selected);
     } catch (e) {}
   }
 
-  let savedTheme = 'light';
+  let theme = 'light';
   try {
-    savedTheme = localStorage.getItem(THEME_STORAGE) || 'light';
+    theme = localStorage.getItem(THEME_KEY) || 'light';
   } catch (e) {}
 
-  setTheme(savedTheme === 'dark' ? 'dark' : 'light');
+  applyTheme(theme);
 
   $('themeButton').addEventListener('click', () => {
-    const next = document.documentElement.dataset.theme === 'dark'
-      ? 'light'
-      : 'dark';
-    setTheme(next);
+    const current = document.documentElement.getAttribute('data-theme');
+    applyTheme(current === 'dark' ? 'light' : 'dark');
   });
 
   render();
